@@ -1,0 +1,11 @@
+{
+  "name": "nef-to-jpg",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "set-domain": "node set-domain.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.11"
+  }
+}

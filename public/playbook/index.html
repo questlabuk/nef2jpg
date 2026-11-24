@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Traffic playbook · NEF2JPG</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light;--mint:#f6f0fa;--mint2:#ecdff5;--peach:#fde9e3;--salmon:#f08f7a;--deep:#5b3f7a;--ink:#2e2140;--mute:#86719b;--line:#efe6f5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1100px;margin:0 auto;padding:12px max(4vw,16px);display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--deep);font:800 21px/1 system-ui,sans-serif;letter-spacing:-.03em}
+.logo svg{width:32px;height:32px}.logo b{color:var(--salmon)}
+nav{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav a{flex:none;font-size:14px;font-weight:600;color:var(--deep);text-decoration:none;padding:7px 12px;border-radius:999px;background:var(--mint)}
+nav a:hover{background:var(--peach)}
+main{max-width:780px;margin:0 auto;padding:clamp(28px,5vw,56px) max(4vw,16px) 80px}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.08;color:var(--deep);margin:0 0 10px;letter-spacing:-.02em;text-wrap:balance}
+h1+p{color:var(--mute);font-size:15px;margin:0 0 8px}
+h2{font-size:clamp(22px,3vw,27px);line-height:1.2;color:var(--deep);margin:56px 0 14px;padding-top:24px;border-top:1px solid var(--line);scroll-margin-top:90px}
+p strong:only-child{color:var(--deep)}
+a{color:var(--deep);text-decoration-color:var(--salmon);text-underline-offset:3px}
+code{background:var(--mint);padding:1px 6px;border-radius:6px;font-size:.88em;overflow-wrap:anywhere}
+ul,ol{padding-left:1.3em}li{margin:6px 0}
+li.task{list-style:none;margin-left:-1.3em;display:flex;gap:10px}
+.box{flex:none;width:18px;height:18px;margin-top:5px;border:2px solid var(--salmon);border-radius:5px}
+.scroll{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--mint);color:var(--deep);font-weight:700;white-space:nowrap}
+td:first-child{font-weight:600;color:var(--deep)}
+.foot{margin-top:56px;font-size:14px;color:var(--mute)}
+@media(max-width:600px){body{font-size:16px}nav{flex-basis:100%}table{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="/" aria-label="NEF2JPG home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ecdff5"/><rect x="12" y="16" width="40" height="32" rx="5" fill="none" stroke="#5b3f7a" stroke-width="4"/><circle cx="25" cy="27" r="4" fill="#f08f7a"/><path d="M14 44l12-11 8 7 6-5 10 9" fill="none" stroke="#5b3f7a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>NEF<b>2</b>JPG</span></a>
+<nav aria-label="Sections"><a href="#summary">Summary</a><a href="#steps-12-deploy-then-get-indexed">Steps 1–2</a><a href="#step-3-keywords-and-landing-pages">Step 3</a><a href="#step-4-content-plan">Step 4</a><a href="#step-5-distribution-and-backlinks">Step 5</a><a href="#step-6-technical-upkeep">Step 6</a><a href="#step-7-track-progress-with-stats">Step 7</a><a href="#privacy-and-compliance-uk">Privacy and compliance (UK)</a><a href="/stats/">Stats →</a></nav>
+</div></header>
+<main>
+<h1 id="nef2jpg-organic-traffic-playbook">NEF2JPG: organic traffic playbook</h1>
+<p>Last updated 24 November 2026. The editable version lives in Claude Docs; this page is a copy for quick access.</p>
+<h2 id="summary">Summary</h2>
+<p>The site ships with its on-page SEO already done. Organic traffic now depends on three things: getting indexed fast, publishing more pages that answer specific searches, and earning links from photography communities.</p>
+<p><strong>Already built into the site</strong></p>
+<ul>
+<li>Search-focused title, meta description, canonical URL, Open Graph and Twitter cards, plus a 1200×630 share image.</li>
+<li>Structured data: WebApplication (free, runs in the browser), HowTo and FAQPage. Google stopped showing FAQ rich results on 7 May 2026, but the markup is still valid and still helps search engines and AI answers understand the page.</li>
+<li>A crawlable guide and FAQ below the icon-only tool. Google ranks text, so an icon-only page would have almost nothing to rank on.</li>
+<li>robots.txt, sitemap.xml, web app manifest, icons, a 404 page, security and caching headers.</li>
+<li>A private, cookie-free analytics dashboard at /stats.</li>
+</ul>
+<p><strong>The order to work in</strong></p>
+<ol>
+<li>Deploy with functions turned on, and set your domain and stats password (Step 1).</li>
+<li>Verify in Google Search Console and Bing Webmaster Tools, and submit the sitemap (Step 2).</li>
+<li>Build the long-tail landing pages (Step 3) and guides (Step 4), about one a week.</li>
+<li>Promote in communities and directories to earn links (Step 5).</li>
+<li>Run a weekly and monthly review using /stats and Search Console (Steps 6–7).</li>
+</ol>
+<p>Expect a new site to take 2–6 months to rank for competitive terms. Long-tail pages like "NEF to JPG for Unsplash" usually start bringing visits first.</p>
+<h2 id="steps-12-deploy-then-get-indexed">Steps 1–2: Deploy, then get indexed</h2>
+<p>Deploy through GitHub or the Netlify CLI, not plain drag-and-drop. Netlify's own forum notes that <a href="https://answers.netlify.com/t/edge-functions-not-detected-during-deploys/124223/2" target="_blank" rel="noopener">drag-and-drop deploys don't build functions</a>, and /stats depends on them. Full commands are in README.md in the repo.</p>
+<p><strong>Step 1: Deploy and configure (about 20 minutes)</strong></p>
+<ol>
+<li>The code is in <a href="https://github.com/questlabuk/nef2jpg" target="_blank" rel="noopener">github.com/questlabuk/nef2jpg</a>. In Netlify choose Add new project → Import an existing project → GitHub, and pick that repo. The settings come from netlify.toml.</li>
+<li>Add the environment variable <code>STATS_KEY</code> (your dashboard password), then trigger a new deploy.</li>
+<li>Buy a short custom domain if you can, for example nef2jpg.com or neftojpg.app. Exact-match domains no longer get a ranking boost, but they earn more clicks and links. Add it under Domain management, then redeploy: the build fills in the canonical URL, sitemap and share tags automatically.</li>
+<li>Check the page source: <code>canonical</code> should show your real address, not <code>__SITE__</code>.</li>
+</ol>
+<p><strong>Step 2: Tell the search engines (day 1)</strong></p>
+<ol>
+<li><a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a>: add a Domain property, verify it with a DNS TXT record, then submit <code>/sitemap.xml</code> under Sitemaps.</li>
+<li>Use URL Inspection on your home page, then Request indexing.</li>
+<li><a href="https://www.bing.com/webmasters" target="_blank" rel="noopener">Bing Webmaster Tools</a>: choose Import from Google Search Console. Bing also feeds DuckDuckGo, Yahoo and Ecosia, and powers some AI search answers.</li>
+<li>Run the home page through <a href="https://pagespeed.web.dev/" target="_blank" rel="noopener">PageSpeed Insights</a> and the <a href="https://search.google.com/test/rich-results" target="_blank" rel="noopener">Rich Results Test</a>, and fix anything flagged.</li>
+<li>Share the link once in a few places (Step 5) so crawlers find it through real links, not only the sitemap.</li>
+</ol>
+<h2 id="step-3-keywords-and-landing-pages">Step 3: Keywords and landing pages</h2>
+<p>The home page targets the head terms. Each new page should answer one specific search, include the converter, and add something the home page doesn't. Near-copies with swapped keywords count as thin content and can hurt the whole site.</p>
+<p>I don't have search-volume data here. Before building each page, check demand in Google Keyword Planner (free with a Google Ads account) or with a tool like Ahrefs' free keyword generator. After 4–6 weeks, Search Console's Queries report shows exactly what people typed to find you.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Page (URL)</th>
+<th>Main search target</th>
+<th>What makes it unique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Built</td>
+<td>/</td>
+<td>nef to jpg, convert nef to jpg, nef to jpeg converter</td>
+<td>The tool, plus a how-to and FAQ</td>
+</tr>
+<tr>
+<td>1</td>
+<td>/nef-to-jpg-for-unsplash/</td>
+<td>upload nef to unsplash, raw to unsplash</td>
+<td>Each stock site's rules, recommended settings, and a checklist</td>
+</tr>
+<tr>
+<td>2</td>
+<td>/nef-to-jpg-mac/ and /nef-to-jpg-windows/</td>
+<td>convert nef to jpg mac / windows 11</td>
+<td>Built-in options (Photos, Preview) compared with the browser tool</td>
+</tr>
+<tr>
+<td>3</td>
+<td>/nef-to-jpg-iphone/</td>
+<td>open nef on iphone, nef to jpg android</td>
+<td>Using Files or Photos on a phone with this tool</td>
+</tr>
+<tr>
+<td>4</td>
+<td>/nikon-z8-nef-to-jpg/ (one page per popular model)</td>
+<td>z8 nef to jpg, d850 raw to jpeg</td>
+<td>Real preview size for that model, tested on a sample file</td>
+</tr>
+<tr>
+<td>5</td>
+<td>/what-is-a-nef-file/</td>
+<td>what is a nef file, nef vs jpg</td>
+<td>Plain explainer that earns links from beginners' guides</td>
+</tr>
+<tr>
+<td>6</td>
+<td>/nrw-to-jpg/</td>
+<td>nrw to jpg, coolpix raw to jpg</td>
+<td>Coolpix NRW specifics</td>
+</tr>
+<tr>
+<td>7</td>
+<td>/batch-convert-nef-to-jpg/</td>
+<td>batch convert nef to jpg</td>
+<td>Bulk workflow, ZIP, and large shoots</td>
+</tr>
+</tbody>
+</table></div>
+<p>For every new page:</p>
+<ul>
+<li>Write a unique title (under 60 characters) and meta description (under 155), and use one H1.</li>
+<li>Link to it from the home page footer, and link back to the home page tool.</li>
+<li>Add it to <code>public/sitemap.xml</code> with today's date.</li>
+<li>Only publish model pages after testing a real NEF from that camera, and state the actual JPEG size it gave.</li>
+</ul>
+<h2 id="step-4-content-plan">Step 4: Content plan</h2>
+<p>Publish one genuinely useful guide a week for the first three months, then two a month. Guides earn links and AI citations; the tool page converts them into users.</p>
+<p><strong>Pillar guide (write first):</strong> "How to upload Nikon RAW photos to Unsplash, Pexels and stock sites". Cover each site's limits:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Site</th>
+<th>Accepts</th>
+<th>Minimum size</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unsplash</td>
+<td>.jpg and .jpeg only</td>
+<td>5 MP</td>
+<td><a href="https://help.unsplash.com/articles/2646387-why-can-t-my-photo-upload" target="_blank" rel="noopener">Unsplash help</a></td>
+</tr>
+<tr>
+<td>Pexels</td>
+<td>JPEG only</td>
+<td>4 MP (2592 × 1520)</td>
+<td><a href="https://help.pexels.com/hc/en-us/articles/360042795073-What-are-the-requirements-for-uploading-photos" target="_blank" rel="noopener">Pexels help</a></td>
+</tr>
+<tr>
+<td>Adobe Stock</td>
+<td>JPEG, sRGB</td>
+<td>4 MP; max 100 MP, 45 MB</td>
+<td><a href="https://helpx.adobe.com/stock/contributor/help/photography-illustrations.html" target="_blank" rel="noopener">Adobe help</a></td>
+</tr>
+<tr>
+<td>Shutterstock</td>
+<td>JPEG</td>
+<td>4 MP; 50 MB max in the browser</td>
+<td><a href="https://submit.shutterstock.com/help/en/articles/10617390-what-are-the-technical-requirements-for-images" target="_blank" rel="noopener">Shutterstock help</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Next guides, in order:</strong></p>
+<ol>
+<li>What is a NEF file? (explainer with diagrams of RAW vs JPEG)</li>
+<li>NEF vs JPG: which should you shoot? (comparison with sample crops)</li>
+<li>Why does my NEF look different in Lightroom than on my camera? (very common question)</li>
+<li>Best free NEF viewers and converters (an honest comparison that includes yours)</li>
+<li>Nikon camera settings for stock photography (sRGB, Picture Control, file naming)</li>
+<li>How to batch rename and convert a Nikon shoot</li>
+</ol>
+<p><strong>Make every guide citable:</strong></p>
+<ul>
+<li>Put the answer in the first two sentences. AI Overviews and chat assistants quote short, direct answers.</li>
+<li>Use your own photos and screenshots, never stock images. Original images can rank in Google Images.</li>
+<li>Add an author line with real photography experience, plus a last-updated date. Google's guidelines reward first-hand experience (E-E-A-T).</li>
+<li>Link each guide to the converter with descriptive anchor text such as "convert your NEF files to JPG".</li>
+</ul>
+<h2 id="step-5-distribution-and-backlinks">Step 5: Distribution and backlinks</h2>
+<p>Links from photography sites are what move a new tool up the rankings. Aim for 10–20 genuine links in the first three months. Tag every link you share with <code>?utm_source=&lt;place&gt;</code> so /stats shows which ones work.</p>
+<p><strong>Week 1: launch posts</strong></p>
+<ul>
+<li class="task"><span class="box" aria-hidden="true"></span>Reddit: r/Nikon, r/photography and r/AskPhotography. Answer existing "how do I convert NEF" threads first; post the tool only where rules allow, and say you built it.</li>
+<li class="task"><span class="box" aria-hidden="true"></span>Product Hunt launch (Tuesday to Thursday), framed as "private RAW converter, nothing uploaded".</li>
+<li class="task"><span class="box" aria-hidden="true"></span>Hacker News "Show HN". Lead with the technical angle: it pulls the embedded JPEG out client-side with no server.</li>
+<li class="task"><span class="box" aria-hidden="true"></span>Nikon forums: DPReview Nikon forums, NikonCafe and Nikonians, in their software sections.</li>
+</ul>
+<p><strong>Weeks 2–4: directories and listings</strong></p>
+<ul>
+<li class="task"><span class="box" aria-hidden="true"></span>Free-tool directories: AlternativeTo (list it as an alternative to NX Studio and online converters), SaaSHub, There's An AI For That only if relevant, and Toolify-style lists.</li>
+<li class="task"><span class="box" aria-hidden="true"></span>GitHub: the code is already public at github.com/questlabuk/nef2jpg. Add a link to the live site in the repo's About box. Developer links carry weight.</li>
+<li class="task"><span class="box" aria-hidden="true"></span>Unsplash and Pexels: put the tool link in your own contributor profile or bio where allowed.</li>
+</ul>
+<p><strong>Ongoing: earn links</strong></p>
+<ul>
+<li class="task"><span class="box" aria-hidden="true"></span>Answer questions on Quora, Stack Exchange (Photography) and Reddit with a real answer first and the link second.</li>
+<li class="task"><span class="box" aria-hidden="true"></span>Email bloggers who wrote "how to convert NEF to JPG" posts and offer your tool as a free, private option.</li>
+<li class="task"><span class="box" aria-hidden="true"></span>Pitch a guest post ("Shooting Nikon for stock: settings that pass review") to photography blogs.</li>
+<li class="task"><span class="box" aria-hidden="true"></span>Make short YouTube or TikTok screen recordings of a 3-second batch convert. Video results often appear for "how to" searches.</li>
+</ul>
+<p>Avoid paid link schemes and mass directory submissions: Google can ignore or penalise them.</p>
+<h2 id="step-6-technical-upkeep">Step 6: Technical upkeep</h2>
+<p>The site is a single light page with no external scripts or fonts, so it should pass Core Web Vitals from day one. Keep it that way.</p>
+<ul>
+<li><strong>Monthly:</strong> run PageSpeed Insights on mobile and aim for 90+ in every category. Check Search Console's Core Web Vitals and Pages reports for errors.</li>
+<li><strong>After every change:</strong> run the Rich Results Test and the <a href="https://validator.schema.org/" target="_blank" rel="noopener">Schema.org validator</a>. Google stopped showing FAQ rich results on <a href="https://www.searchenginejournal.com/google-drops-faq-rich-results-from-search/574429/" target="_blank" rel="noopener">7 May 2026</a>, and HowTo rich results went in 2023. Keep both markups anyway: they're still valid and help search engines and AI tools understand the page.</li>
+<li><strong>When you add a page:</strong> update <code>sitemap.xml</code>, link it internally, and request indexing in Search Console.</li>
+<li><strong>Keep facts current:</strong> stock-site rules change. Re-check the size table every six months and update the "last updated" date.</li>
+<li><strong>Don't add heavy extras.</strong> Third-party chat widgets, ad scripts and cookie banners slow the page. The built-in stats need no cookie banner because they store nothing on the visitor's device.</li>
+<li><strong>Watch for test failures:</strong> if users report a camera that doesn't work, fix it and say so on that model's page. Fixes like that earn trust and links.</li>
+</ul>
+<h2 id="step-7-track-progress-with-stats">Step 7: Track progress with /stats</h2>
+<p>Open <a href="/stats/">/stats/</a> and enter your <code>STATS_KEY</code> password. It shows today, 7 days, 30 days, 90 days or 12 months, and can export everything as CSV.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Dashboard panel</th>
+<th>What it tells you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unique visitors, page views</td>
+<td>Overall growth</td>
+</tr>
+<tr>
+<td>Returning visitors</td>
+<td>People who came back on another day: a sign the tool is worth bookmarking</td>
+</tr>
+<tr>
+<td>Files converted, photos downloaded</td>
+<td>Whether visitors actually use it</td>
+</tr>
+<tr>
+<td>Daily visitors chart</td>
+<td>Spikes from launches and posts, and the slow organic climb</td>
+</tr>
+<tr>
+<td>Countries, cities</td>
+<td>Where to focus (e.g. translate the page if one non-English country grows)</td>
+</tr>
+<tr>
+<td>Devices, browsers, operating systems</td>
+<td>Whether to prioritise the phone or desktop experience</td>
+</tr>
+<tr>
+<td>Came from</td>
+<td>Which sites send visitors: google.com, reddit.com and so on</td>
+</tr>
+<tr>
+<td>Campaigns (utm_source)</td>
+<td>Which of your own shared links worked</td>
+</tr>
+<tr>
+<td>Latest visits</td>
+<td>The last 50 visits, with time, place, device and source</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Weekly (10 minutes):</strong> check visitors and "Came from"; note which posts worked; reply in any thread that sent traffic.</p>
+<p><strong>Monthly (30 minutes):</strong> in Search Console, open Performance → Queries. Find searches with many impressions but a position of 8–20, and improve or create the page that best matches each one. Compare with /stats to see conversions per source.</p>
+<p><strong>Limits to know:</strong> a visitor is counted from a hashed network address plus browser, so the same person on home Wi-Fi and mobile data counts twice. Visitors with Do Not Track or Global Privacy Control turned on aren't counted. Location is approximate. Search Console is the source of truth for Google search terms, which /stats can't see.</p>
+<h2 id="privacy-and-compliance-uk">Privacy and compliance (UK)</h2>
+<p>The stats are built to need no cookie banner, but they still count as processing personal data, so keep a short privacy notice. I'm not a lawyer; check the <a href="https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guide-to-pecr/cookies-and-similar-technologies/" target="_blank" rel="noopener">ICO's guidance on cookies and analytics</a> if you add anything more.</p>
+<ul>
+<li><strong>No cookies or device storage</strong> for tracking, so the PECR consent rules for cookies don't apply to the stats.</li>
+<li><strong>Pseudonymous, not anonymous:</strong> a salted hash of IP address and browser is still personal data under UK GDPR. The legitimate-interest basis (understanding how a free tool is used) is a reasonable fit; the footer notice explains it.</li>
+<li><strong>No IP addresses are stored</strong>, and visitors with Do Not Track or Global Privacy Control are skipped.</li>
+<li><strong>Photos are never uploaded</strong>, which is also your strongest selling point. Say it everywhere.</li>
+<li><strong>Change <code>STATS_SALT</code> once a year</strong> if you want older visitor hashes to become unlinkable.</li>
+<li>Keep the "Not affiliated with Nikon" line in the footer, and don't use Nikon's logo.</li>
+</ul>
+<p class="foot">Source: <code>docs/playbook.md</code> in the repo. Rebuild with <code>python3 scripts/build-playbook.py</code>.</p>
+</main>
+</body>
+</html>

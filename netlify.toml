@@ -1,0 +1,55 @@
+# NEF to JPG — Netlify configuration
+[build]
+  publish = "public"
+  command = "node set-domain.mjs \"$URL\""
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Old/alternative URLs people may type → home (keeps link equity in one place)
+[[redirects]]
+  from = "/nef-to-jpeg"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/playbook"
+  to = "/playbook/"
+  status = 301
+[[redirects]]
+  from = "/stats"
+  to = "/stats/"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+[[headers]]
+  for = "/stats/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/playbook/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+[[headers]]
+  for = "/favicon.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

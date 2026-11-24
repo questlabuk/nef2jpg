@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Visitor stats · NEF2JPG</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+/* VOICE: plain, calm numbers. IDEA: a mint ledger. PICTURE: daily visitors chart.
+   COLOUR and TYPE: white, mint, deep green; system UI. LAYOUT: KPIs, chart, breakdown cards, recent visits. */
+:root{color-scheme:light;--mint:#f6f0fa;--mint2:#ecdff5;--sage:#f4a99a;--deep:#5b3f7a;--ink:#2e2140;--mute:#86719b;--line:#efe6f5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.5 system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1200px;margin:0 auto;padding:24px max(4vw,16px) 56px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
+h1{font-size:clamp(24px,3.5vw,32px);line-height:1.1;margin:0;color:var(--deep)}
+h1 a{color:inherit;text-decoration:none}
+.seg{display:inline-flex;background:var(--mint);border-radius:999px;padding:4px;gap:2px}
+.seg button,.btn{font:600 14px system-ui,sans-serif;border:0;border-radius:999px;min-height:40px;padding:0 14px;background:transparent;color:var(--deep);cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px rgba(91,63,122,.2)}
+.btn{background:var(--mint);}
+.btn:hover{background:var(--mint2)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--mint);border-radius:18px;padding:16px 18px}
+.kpi b{display:block;font-size:clamp(26px,4vw,36px);line-height:1.1;color:var(--deep);font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mute);font-size:14px}
+.card{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:#fff}
+.card h2{font-size:15px;margin:0 0 10px;color:var(--deep)}
+.fig{position:relative;height:280px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;margin-top:12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 0;position:relative}
+.row .bar{position:absolute;left:0;top:3px;bottom:3px;background:var(--mint);border-radius:6px;z-index:0}
+.row span{position:relative;z-index:1;padding-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row em{position:relative;z-index:1;font-style:normal;font-variant-numeric:tabular-nums;color:var(--deep);font-weight:600;padding-right:4px}
+.none{color:var(--mute)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.login{max-width:380px;margin:12vh auto;text-align:center}
+.login input{width:100%;font:16px system-ui;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin:14px 0 10px;min-height:48px}
+.login .btn{width:100%;min-height:48px;background:var(--deep);color:#fff}
+.err{color:#b5534a;min-height:1.5em;margin-top:8px}
+.note{color:var(--mute);font-size:13px;margin-top:20px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <form class="login" id="login">
+    <h1>Visitor stats</h1>
+    <input type="password" id="pw" autocomplete="current-password" placeholder="Stats password" aria-label="Stats password" required>
+    <button class="btn" type="submit">Open dashboard</button>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+
+  <main id="dash" hidden>
+    <header>
+      <h1><a href="/">NEF<span style="color:#f08f7a">2</span>JPG</a> · visitors</h1>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div class="seg" role="group" aria-label="Date range" id="range">
+          <button type="button" data-d="1">Today</button><button type="button" data-d="7">7 days</button><button type="button" data-d="30" aria-pressed="true">30 days</button><button type="button" data-d="90">90 days</button><button type="button" data-d="365">12 months</button>
+        </div>
+        <button class="btn" type="button" id="csv">Export CSV</button>
+        <button class="btn" type="button" id="out">Sign out</button>
+      </div>
+    </header>
+    <div class="kpis" id="kpis"></div>
+    <section class="card">
+      <h2>Daily visitors</h2>
+      <div class="fig"><svg id="chart" role="img" aria-label="Unique visitors and page views per day"></svg></div>
+      <div class="legend"><span><i style="background:var(--sage)"></i>Unique visitors</span><span><i style="background:var(--deep);height:3px;vertical-align:3px"></i>Page views</span></div>
+    </section>
+    <div class="grid" id="lists"></div>
+    <section class="card" style="margin-top:12px">
+      <h2>Latest visits</h2>
+      <div class="scroll"><table><thead><tr><th>When</th><th>Location</th><th>Device</th><th>Browser</th><th>OS</th><th>Came from</th><th>Page</th></tr></thead><tbody id="recent"></tbody></table></div>
+    </section>
+    <p class="note">Cookie-free. A visitor is a salted hash of network address and browser, so the same person on a new network counts again. Bots and Do Not Track visitors are excluded. Location comes from Netlify's network data and is approximate.</p>
+  </main>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=new Intl.NumberFormat();
+let regionNames;try{regionNames=new Intl.DisplayNames(['en'],{type:'region'})}catch(e){}
+const country=c=>{if(!c)return 'Unknown';try{return regionNames?regionNames.of(c):c}catch(e){return c}};
+let key='',days=30,data=null;
+try{key=sessionStorage.getItem('statsKey')||''}catch(e){}
+
+async function load(){
+  const r=await fetch(`/api/stats?days=${days}`,{headers:{authorization:'Bearer '+key}});
+  const j=await r.json().catch(()=>({error:'Unexpected response'}));
+  if(!r.ok)throw new Error(j.error||('Error '+r.status));
+  return j;
+}
+async function open(){
+  $('#err').textContent='';
+  try{data=await load();try{sessionStorage.setItem('statsKey',key)}catch(e){}$('#login').hidden=true;$('#dash').hidden=false;render()}
+  catch(e){$('#login').hidden=false;$('#dash').hidden=true;$('#err').textContent=e.message}
+}
+const count=(arr,f)=>{const m=new Map();for(const x of arr){const k=f(x);m.set(k,(m.get(k)||0)+1)}return [...m].sort((a,b)=>b[1]-a[1])};
+const uniqCount=(arr,f)=>{const m=new Map();for(const x of arr){const k=f(x);if(!m.has(k))m.set(k,new Set());m.get(k).add(x.v)}return [...m].map(([k,s])=>[k,s.size]).sort((a,b)=>b[1]-a[1])};
+const dayOf=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+function render(){
+  const ev=data.events,pv=ev.filter(e=>e.e==='pv');
+  const visitors=new Set(pv.map(e=>e.v));
+  const daysPer=new Map();for(const e of pv){if(!daysPer.has(e.v))daysPer.set(e.v,new Set());daysPer.get(e.v).add(dayOf(e.t))}
+  const returning=[...daysPer.values()].filter(s=>s.size>1).length;
+  const sum=t=>ev.filter(e=>e.e===t).reduce((a,e)=>a+(e.n||1),0);
+  const k=[[visitors.size,'Unique visitors'],[pv.length,'Page views'],[returning,'Returning visitors'],[sum('convert'),'Files converted'],[sum('download'),'Photos downloaded']];
+  $('#kpis').innerHTML=k.map(([n,l])=>`<div class="kpi"><b>${nf.format(n)}</b><span>${l}</span></div>`).join('');
+
+  const lists=[
+    ['Countries',uniqCount(pv,e=>country(e.c))],
+    ['Cities',uniqCount(pv,e=>e.ci?[e.ci,e.rg,e.c].filter(Boolean).join(', '):'Unknown')],
+    ['Devices',uniqCount(pv,e=>e.d)],
+    ['Browsers',uniqCount(pv,e=>e.b)],
+    ['Operating systems',uniqCount(pv,e=>e.o)],
+    ['Came from',uniqCount(pv,e=>e.r||'Direct / none')],
+    ['Campaigns (utm_source)',uniqCount(pv.filter(e=>e.s),e=>e.s)],
+    ['Languages',uniqCount(pv,e=>e.l||'Unknown')],
+    ['Pages',count(pv,e=>e.p||'/')]
+  ];
+  $('#lists').innerHTML=lists.map(([t,rows])=>{
+    const max=rows[0]?rows[0][1]:1;
+    return `<section class="card"><h2>${t}</h2>${rows.length?rows.slice(0,10).map(([k,n])=>`<div class="row"><div class="bar" style="width:${(n/max*100).toFixed(1)}%"></div><span title="${esc(k)}">${esc(k)}</span><em>${nf.format(n)}</em></div>`).join(''):'<div class="none">No data yet</div>'}</section>`;
+  }).join('');
+
+  $('#recent').innerHTML=pv.slice(-50).reverse().map(e=>`<tr><td>${esc(new Date(e.t).toLocaleString())}</td><td>${esc([e.ci,country(e.c)].filter(Boolean).join(', '))}</td><td>${esc(e.d)}</td><td>${esc(e.b)}</td><td>${esc(e.o)}</td><td>${esc(e.r||'Direct')}</td><td>${esc(e.p)}</td></tr>`).join('')||'<tr><td colspan="7" class="none">No visits yet</td></tr>';
+  draw();
+}
+function draw(){
+  const s=$('#chart');if(!data||!s.clientWidth)return;
+  const W=s.clientWidth,H=s.clientHeight,pad={l:36,r:10,t:12,b:26};
+  const n=Math.max(1,data.days),dates=[];
+  for(let i=n-1;i>=0;i--)dates.push(dayOf(Date.now()-i*864e5));
+  const pv=data.events.filter(e=>e.e==='pv'),U=new Map(),P=new Map();
+  for(const e of pv){const d=dayOf(e.t);P.set(d,(P.get(d)||0)+1);if(!U.has(d))U.set(d,new Set());U.get(d).add(e.v)}
+  const u=dates.map(d=>U.has(d)?U.get(d).size:0),p=dates.map(d=>P.get(d)||0);
+  const max=Math.max(1,...p),iw=W-pad.l-pad.r,ih=H-pad.t-pad.b,bw=iw/n;
+  const y=v=>pad.t+ih-v/max*ih,x=i=>pad.l+i*bw;
+  const ticks=[0,Math.round(max/2),max];
+  let g=ticks.map(t=>`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(t)}" y2="${y(t)}" stroke="#efe6f5"/><text x="${pad.l-6}" y="${y(t)+4}" text-anchor="end" font-size="11" fill="#86719b">${t}</text>`).join('');
+  g+=u.map((v,i)=>`<rect x="${x(i)+bw*.15}" y="${y(v)}" width="${Math.max(1,bw*.7)}" height="${pad.t+ih-y(v)}" rx="${Math.min(4,bw*.2)}" fill="#f4a99a"><title>${dates[i]}: ${v} visitors, ${p[i]} page views</title></rect>`).join('');
+  g+=`<polyline fill="none" stroke="#5b3f7a" stroke-width="2" stroke-linejoin="round" points="${p.map((v,i)=>`${x(i)+bw/2},${y(v)}`).join(' ')}"/>`;
+  const every=Math.ceil(n/(W<520?4:8));
+  g+=dates.map((d,i)=>i%every===0||i===n-1?`<text x="${x(i)+bw/2}" y="${H-8}" text-anchor="middle" font-size="11" fill="#86719b">${d.slice(5)}</text>`:'').join('');
+  s.innerHTML=g;
+}
+const ro=new ResizeObserver(draw);ro.observe($('#chart'));
+
+$('#login').addEventListener('submit',e=>{e.preventDefault();key=$('#pw').value;open()});
+$('#range').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  days=+b.dataset.d;document.querySelectorAll('#range button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  try{data=await load();render()}catch(err){$('#err').textContent=err.message}
+});
+$('#out').addEventListener('click',()=>{key='';try{sessionStorage.removeItem('statsKey')}catch(e){}location.reload()});
+$('#csv').addEventListener('click',()=>{
+  const cols=['time','event','visitor','page','country','region','city','device','browser','os','referrer','language','utm_source','utm_campaign','count'];
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const rows=data.events.map(e=>[new Date(e.t).toISOString(),e.e,e.v,e.p,e.c,e.rg,e.ci,e.d,e.b,e.o,e.r,e.l,e.s,e.u,e.n].map(q).join(','));
+  const blob=new Blob([cols.join(',')+'\n'+rows.join('\n')],{type:'text/csv'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`nef-to-jpg-stats-${days}d.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+});
+if(key)open();
+}
+</script>
+</body>
+</html>
