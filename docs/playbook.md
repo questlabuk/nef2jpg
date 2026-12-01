@@ -16,7 +16,7 @@ The site ships with its on-page SEO already done. Organic traffic now depends on
 
 **The order to work in**
 
-1. Deploy with functions turned on, and set your domain and stats password (Step 1).
+1. Deploy with functions turned on, and set your domain (Step 1).
 2. Verify in Google Search Console and Bing Webmaster Tools, and submit the sitemap (Step 2).
 3. Build the long-tail landing pages (Step 3) and guides (Step 4), about one a week.
 4. Promote in communities and directories to earn links (Step 5).
