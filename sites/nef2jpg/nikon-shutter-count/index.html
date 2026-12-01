@@ -131,6 +131,14 @@
     </div>
   </div>
 
+  <section class="extras" aria-label="Inspiration">
+    <figure class="potd" id="potd" hidden>
+      <a id="potdLink" target="_blank" rel="noopener" class="potd-img"><img id="potdImg" alt="" loading="lazy" decoding="async"></a>
+      <figcaption><span class="tag">Photo of the day</span><span class="by" id="potdBy"></span><span class="ex" id="potdExif"></span></figcaption>
+    </figure>
+    <blockquote class="qotw" id="qotw"><span class="tag">Quote of the week</span><p id="qText"></p><footer id="qBy"></footer></blockquote>
+  </section>
+
   <input type="file" id="file" accept=".nef,.NEF,.nrw,.NRW,.zip,.ZIP,application/zip" multiple aria-label="Choose NEF or ZIP files">
   <input type="file" id="dir" webkitdirectory multiple aria-label="Choose a folder">
   <input type="file" id="zipIn" accept=".zip,.ZIP,application/zip" multiple aria-label="Choose ZIP files">
@@ -160,7 +168,8 @@
   <section aria-labelledby="faq"><h2 id="faq">Frequently asked questions</h2><details><summary>Are my photos uploaded to a server?</summary><p>No. Everything runs in your browser, so your NEF files and JPGs never leave your device.</p></details><details><summary>Is it free?</summary><p>Yes. It&#x27;s free with no sign-up, no watermark of ours and no limit on the number of files.</p></details><details><summary>Which Nikon cameras does this work with?</summary><p>Most Nikon DSLRs and Z-series mirrorless cameras record a shutter count in every NEF. Some models don’t record it, and then the details say “Not recorded in this file”.</p></details><details><summary>Why does it say the shutter count is not recorded?</summary><p>Either the camera doesn’t store it, or the file was edited or exported by another app that removed Nikon’s maker notes. Try a NEF copied straight from the memory card.</p></details><details><summary>Can I use a JPG instead of a NEF?</summary><p>This page reads NEF and NRW files. Take a RAW photo for the most reliable result.</p></details><details><summary>Does the count include electronic-shutter shots?</summary><p>It depends on the model. Treat the number as a guide to how much the camera has been used, alongside its overall condition.</p></details></section>
   <footer class="foot">
     <nav aria-label="More tools"><a href="../">Converter</a><a href="../nikon-shutter-count/">Shutter count</a><a href="../nef-exif-viewer/">EXIF viewer</a><a href="../nef-to-jpg-for-unsplash/">For Unsplash & stock</a><a href="../#privacy">Privacy</a></nav>
-    <p id="privacy"><strong>Privacy.</strong> Photos never leave your device. To count visits, this site records anonymous, cookie-free statistics: the page, approximate location from your network, device type and browser. Your IP address is not stored.</p>
+    <p id="privacy"><strong>Privacy.</strong> Photos never leave your device. To count visits, this site records anonymous, cookie-free statistics: the page, approximate location from your network, device type and browser. Your IP address is not stored. The photo of the day is loaded from Unsplash.</p>
+    <p class="sister">More free converters: <a href="https://arw2jpg.com/">ARW2JPG</a> · <a href="https://crw2jpg.com/">CRW2JPG</a> · <a href="https://dng2jpg.com/">DNG2JPG</a> · <a href="https://raf2jpg.com/">RAF2JPG</a> · <a href="https://orf2jpg.com/">ORF2JPG</a> · <a href="https://pef2jpg.com/">PEF2JPG</a></p>
     <p>© <span id="yr">2026</span> NEF2JPG · Not affiliated with Nikon Corporation. Nikon is a trademark of its owner.</p>
   </footer>
 </article>

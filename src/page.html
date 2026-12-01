@@ -121,6 +121,14 @@
     </div>
   </div>
 
+  <section class="extras" aria-label="Inspiration">
+    <figure class="potd" id="potd" hidden>
+      <a id="potdLink" target="_blank" rel="noopener" class="potd-img"><img id="potdImg" alt="" loading="lazy" decoding="async"></a>
+      <figcaption><span class="tag">Photo of the day</span><span class="by" id="potdBy"></span><span class="ex" id="potdExif"></span></figcaption>
+    </figure>
+    <blockquote class="qotw" id="qotw"><span class="tag">Quote of the week</span><p id="qText"></p><footer id="qBy"></footer></blockquote>
+  </section>
+
   <input type="file" id="file" accept="{{ACCEPT}},.zip,.ZIP,application/zip" multiple aria-label="Choose {{LABEL}} or ZIP files">
   <input type="file" id="dir" webkitdirectory multiple aria-label="Choose a folder">
   <input type="file" id="zipIn" accept=".zip,.ZIP,application/zip" multiple aria-label="Choose ZIP files">

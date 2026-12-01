@@ -1,8 +1,10 @@
-# NEF to JPG — Netlify configuration
+# NEF2JPG family (7 sites, one repo) — Netlify configuration
 [build]
-  # One repo, three sites: SITE_NAME (the Netlify project name) picks sites/<name>/
+  # One repo, seven sites: SITE_NAME (the Netlify project name) picks sites/<name>/
   publish = "dist"
   command = "node scripts/assemble.mjs"
+  # skip a site when neither shared code nor sites/<name>/ changed (saves a deploy per untouched site)
+  ignore = "node scripts/ignore-build.mjs"
 
 [functions]
   directory = "netlify/functions"

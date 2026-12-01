@@ -43,11 +43,12 @@ const cacheSet = (id, j) => { cache.delete(id); cache.set(id, j); while (cache.s
 
 /* ---------- TIFF / EXIF reading ---------- */
 const SZ = {1:1,2:1,3:2,4:4,5:8,6:1,7:1,8:2,9:4,10:8,11:4,12:8,13:4};
-function tiff(u, base) {
+function tiff(u, base, loose) {
   const dv = new DataView(u.buffer, u.byteOffset, u.byteLength), N = u.length;
   if (base + 8 > N) return null;
   const bo = dv.getUint16(base), le = bo === 0x4949 ? true : bo === 0x4D4D ? false : null;
-  if (le === null || dv.getUint16(base + 2, le) !== 42) return null;
+  const magic = le === null ? 0 : dv.getUint16(base + 2, le);
+  if (le === null || !(magic === 42 || (loose && (magic === 0x4F52 || magic === 0x5352 || magic === 0x55)))) return null;
   const T = {le, u, base, first: dv.getUint32(base + 4, le)};
   T.ifd = off => {
     const a = base + off, n = dv.getUint16(a, le), tags = new Map();
@@ -193,10 +194,21 @@ function extract(buf) {
     };
     heap(g32(2), N, 0);
   };
+  /* Fujifilm RAF: big-endian header points at the JPEG (which carries the EXIF) and at the CFA header (sensor size) */
+  const raf = () => {
+    meta.fmt = 'raf'; const dv = new DataView(u.buffer, u.byteOffset, N), be = o => dv.getUint32(o, false);
+    add(be(84), be(88));
+    try { let p = be(92), n = be(p); p += 4;
+      for (let i = 0; i < n && i < 200 && p + 4 <= N; i++) { const tag = dv.getUint16(p, false), size = dv.getUint16(p + 2, false);
+        if ((tag === 0x100 || tag === 0x121) && size >= 4) { const h = dv.getUint16(p + 4, false), w = dv.getUint16(p + 6, false); if (w && h && (!meta.raw || tag === 0x100)) meta.raw = {w, h}; }
+        p += 4 + size; }
+    } catch (e) {}
+  };
   const s4 = String.fromCharCode(...u.subarray(4, 8));
   if (s4 === 'ftyp') cr3();
   else if (N > 14 && String.fromCharCode(...u.subarray(6, 14)) === 'HEAPCCDR') crw();
-  else { const T = tiff(u, 0); if (T) { meta.le = T.le; walk(T, T.first, 0, true); } }
+  else if (N > 100 && String.fromCharCode(...u.subarray(0, 15)) === 'FUJIFILMCCD-RAW') raf();
+  else { const T = tiff(u, 0, true); if (T) { meta.le = T.le; walk(T, T.first, 0, true); } }
   if (!meta.raw && meta.ex.pxW > 0 && meta.ex.pxH > 0) meta.raw = {w: meta.ex.pxW, h: meta.ex.pxH};
   /* Some cameras (e.g. newer Sony bodies, CR3) keep their biggest JPEG outside the usual places: scan the file when needed */
   const big = () => cands.reduce((a, c) => !a || c.w * c.h > a.w * a.h ? c : a, null);
@@ -206,6 +218,10 @@ function extract(buf) {
       if (u[i] === 0xFF && u[i + 1] === 0xD8 && u[i + 2] === 0xFF) { hits++; const j = jpegInfo(u, i); if (okSof(j)) { cands.push({off: i, end: j.end, w: j.w, h: j.h}); i = j.end - 1; } }
     }
     b0 = big();
+  }
+  if (b0 && !meta.make) { // camera details live inside the embedded JPEG
+    const j = u.subarray(b0.off, b0.end), sg = segs(j).find(x => isExifSeg(j, x));
+    if (sg) { const T = tiff(j, sg.start + 10); if (T) { const keep = meta.copy; meta.le = T.le; try { ifd0(T, T.ifd(T.first).tags); } catch (e) { meta.copy = keep; } } }
   }
   if (!meta.serial) meta.serial = meta.ex.serial || '';
   if (!b0) { if (meta.make || meta.raw || meta.fmt !== 'tiff') return {jpeg: null, w: 0, h: 0, meta}; throw new Error(`No photo found inside this file. It may not be a ${LABEL} file this site can read.`); }
@@ -470,7 +486,7 @@ async function process(it) {
     if (!r.jpeg) return await processRawOnly(it, r.meta);
     cacheSet(it.id, r.jpeg);
     Object.assign(it, {w: r.w, h: r.h, meta: r.meta, orient: r.meta.orient});
-    if (r.meta.fmt === 'crw' || (!r.meta.ex.exp && !r.meta.ex.iso)) { try { await rawMeta(it); } catch (e) {} }
+    if (r.meta.fmt === 'crw' || !r.meta.raw || (!r.meta.ex.exp && !r.meta.ex.iso)) { try { await rawMeta(it); } catch (e) {} }
     crwFocal(r.meta);
     synthExif(r.meta);
     it.small = !!(r.meta.raw && r.w * r.h < r.meta.raw.w * r.meta.raw.h * .8);
@@ -527,7 +543,7 @@ async function build(it) {
 }
 function outName(it, i, ext) {
   const d = it.meta?.ex?.dto || '', map = {name: it.name.replace(/\.[^.]+$/, ''), date: d ? d.slice(0, 10).replace(/:/g, '-') : '', time: d ? d.slice(11, 19).replace(/:/g, '') : '',
-    camera: (it.meta?.model || '').replace(/^(NIKON|Canon|SONY)\s+/i, '').replace(/\s+/g, '-'), seq: String(i + 1).padStart(4, '0'), rating: String(it.rating || 0), shutter: String(it.meta?.shutter ?? '')};
+    camera: (it.meta?.model || '').replace(/^(NIKON|Canon|SONY|FUJIFILM|OLYMPUS|OM Digital Solutions|PENTAX|RICOH|Apple|DJI|LEICA)\s+/i, '').replace(/\s+/g, '-'), seq: String(i + 1).padStart(4, '0'), rating: String(it.rating || 0), shutter: String(it.meta?.shutter ?? '')};
   let s = (opt.pattern || '{name}').replace(/\{(\w+)\}/g, (m, k) => k in map ? map[k] : m);
   s = s.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '-').replace(/\s+/g, ' ').replace(/-{2,}/g, '-').replace(/^[-_. ]+|[-_. ]+$/g, '') || map.name || 'photo';
   return s + '.' + ext;
@@ -735,13 +751,14 @@ async function showMask() {
   }
   if (cur() === it) m.src = it.mask;
 }
+const MAKES = {nikon: 'Nikon', canon: 'Canon', sony: 'Sony', fujifilm: 'Fujifilm', olympus: 'Olympus', 'om digital': 'OM System', pentax: 'Pentax', ricoh: 'Ricoh', apple: 'Apple', dji: 'DJI', leica: 'Leica', google: 'Google', samsung: 'Samsung', hasselblad: 'Hasselblad', panasonic: 'Panasonic'};
+function makeName(s) { const l = (s || '').toLowerCase(); for (const k in MAKES) if (l.startsWith(k)) return MAKES[k]; const t = (s || '').trim().split(/\s+/)[0] || ''; return t ? t[0].toUpperCase() + t.slice(1).toLowerCase() : ''; }
 function fmtExp(r) { if (!r || !r[1]) return ''; const v = r[0] / r[1]; return v >= 1 ? `${+v.toFixed(1)} s` : `1/${Math.round(r[1] / r[0])} s`; }
 const PROG = {1: 'Manual', 2: 'Program', 3: 'Aperture priority', 4: 'Shutter priority', 5: 'Creative', 6: 'Action', 7: 'Portrait', 8: 'Landscape'};
 const METER = {1: 'Average', 2: 'Centre-weighted', 3: 'Spot', 5: 'Matrix', 6: 'Partial', 0: ''};
 function details(it) {
   const m = it.meta, x = m.ex, o = it.effO, sw = o >= 5 && o <= 8, W = sw ? it.h : it.w, H = sw ? it.w : it.h, rows = [];
-  const mk = (m.make || '').replace(/\s*(CORPORATION|Inc\.?)\s*/i, '').trim(), make = mk ? mk[0].toUpperCase() + mk.slice(1).toLowerCase() : '';
-  const model = (m.model || '').replace(new RegExp('^' + mk + '\\s*', 'i'), '');
+  const make = makeName(m.make), model = (m.model || '').replace(new RegExp('^(' + (m.make || '').split(/\s/)[0] + '|' + make + ')\\s*', 'i'), '').trim();
   if (m.shutter != null || BRAND === 'nikon') rows.push(['Shutter count', m.shutter != null ? nf.format(m.shutter) : 'Not recorded in this file', m.shutter != null ? 'big' : '']);
   rows.push(['Camera', [make, model].filter(Boolean).join(' ') || 'Unknown']);
   if (m.serial) rows.push(['Serial number', m.serial]);
@@ -902,6 +919,52 @@ addEventListener('beforeunload', e => { if (items.some(i => i.status === 'done' 
   for (const f of ['webp', 'avif']) { try { const c = document.createElement('canvas'); c.width = c.height = 2; const b = await toBlob(c, 'image/' + f, .8); enc[f] = b.type === 'image/' + f; } catch (e) {} }
   syncControls();
 })();
+/* ---------- quote of the week + Unsplash photo of the day ---------- */
+const QUOTES = [
+  ['If your pictures aren’t good enough, you’re not close enough.', 'Robert Capa'],
+  ['There is nothing worse than a sharp image of a fuzzy concept.', 'Ansel Adams'],
+  ['The camera is an instrument that teaches people how to see without a camera.', 'Dorothea Lange'],
+  ['Which of my photographs is my favourite? The one I’m going to take tomorrow.', 'Imogen Cunningham'],
+  ['You can’t use up creativity. The more you use, the more you have.', 'Maya Angelou'],
+  ['Twelve significant photographs in any one year is a good crop.', 'Ansel Adams'],
+  ['Inspiration exists, but it has to find you working.', 'Pablo Picasso'],
+  ['Look and think before opening the shutter. The heart and mind are the true lens of the camera.', 'Yousuf Karsh'],
+  ['The best camera is the one that’s with you.', 'Chase Jarvis'],
+  ['Seeing is not enough; you have to feel what you photograph.', 'André Kertész'],
+  ['Photography takes an instant out of time, altering life by holding it still.', 'Dorothea Lange'],
+  ['Creativity takes courage.', 'Henri Matisse'],
+  ['Don’t shoot what it looks like. Shoot what it feels like.', 'David Alan Harvey'],
+  ['Your first 10,000 photographs are your worst.', 'Henri Cartier-Bresson'],
+  ['Have no fear of perfection — you’ll never reach it.', 'Salvador Dalí'],
+  ['In photography there is a reality so subtle that it becomes more real than reality.', 'Alfred Stieglitz'],
+  ['Creativity is just connecting things.', 'Steve Jobs'],
+  ['Taking pictures is savouring life intensely, every hundredth of a second.', 'Marc Riboud'],
+  ['I never have taken a picture I’ve intended. They’re always better or worse.', 'Diane Arbus'],
+  ['To me, photography is an art of observation.', 'Elliott Erwitt'],
+  ['The world just does not fit conveniently into the format of a 35mm camera.', 'W. Eugene Smith'],
+  ['Photography is the simplest thing in the world, but it is incredibly complicated to make it really work.', 'Martin Parr'],
+  ['A photograph is a secret about a secret. The more it tells you the less you know.', 'Diane Arbus'],
+  ['Photography is a way of feeling, of touching, of loving.', 'Aaron Siskind'],
+];
+{ const d = new Date(), t = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()), wk = Math.floor((t / 864e5 + 3) / 7); // weeks since the epoch, changes on Mondays
+  const [q, by] = QUOTES[((wk % QUOTES.length) + QUOTES.length) % QUOTES.length]; if ($('#qText')) { $('#qText').textContent = q; $('#qBy').textContent = by; } }
+(async () => {
+  const box = $('#potd'); if (!box) return;
+  const api = (/(^|\.)nef2jpg\.com$/.test(location.hostname) ? '' : 'https://nef2jpg.com') + '/api/photo-of-the-day';
+  try {
+    const r = await fetch(api); if (!r.ok) return; const p = await r.json(); if (!p || !p.img) return;
+    const a = $('#potdLink'), img = $('#potdImg'); a.href = p.link; a.style.background = p.color;
+    img.src = p.img; img.srcset = `${p.img2} 700w, ${p.img} 1400w`; img.sizes = '(max-width:900px) 100vw, 60vw'; img.alt = p.alt;
+    const by = $('#potdBy'); by.textContent = 'Photo by ';
+    const n = document.createElement('a'); n.href = p.profile; n.target = '_blank'; n.rel = 'noopener'; n.textContent = p.name;
+    const u = document.createElement('a'); u.href = p.unsplash; u.target = '_blank'; u.rel = 'noopener'; u.textContent = 'Unsplash';
+    by.append(n, ' on ', u);
+    const e = p.exif || {}, cam = [e.make && !String(e.model).toLowerCase().startsWith(String(e.make).toLowerCase().split(' ')[0]) ? makeName(e.make) : '', e.model].filter(Boolean).join(' ');
+    $('#potdExif').textContent = [cam, e.focal ? `${e.focal} mm` : '', e.aperture ? `f/${e.aperture}` : '', e.exposure ? `${e.exposure} s` : '', e.iso ? `ISO ${e.iso}` : '', p.location].filter(Boolean).join(' · ');
+    box.hidden = false;
+  } catch (err) {}
+})();
+
 if (/[?&]debug\b/.test(location.search)) window.__app = {extract, items, develop, build, render};
 const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
 render();

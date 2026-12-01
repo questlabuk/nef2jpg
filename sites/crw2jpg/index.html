@@ -131,6 +131,14 @@
     </div>
   </div>
 
+  <section class="extras" aria-label="Inspiration">
+    <figure class="potd" id="potd" hidden>
+      <a id="potdLink" target="_blank" rel="noopener" class="potd-img"><img id="potdImg" alt="" loading="lazy" decoding="async"></a>
+      <figcaption><span class="tag">Photo of the day</span><span class="by" id="potdBy"></span><span class="ex" id="potdExif"></span></figcaption>
+    </figure>
+    <blockquote class="qotw" id="qotw"><span class="tag">Quote of the week</span><p id="qText"></p><footer id="qBy"></footer></blockquote>
+  </section>
+
   <input type="file" id="file" accept=".crw,.CRW,.cr2,.CR2,.cr3,.CR3,.zip,.ZIP,application/zip" multiple aria-label="Choose Canon RAW or ZIP files">
   <input type="file" id="dir" webkitdirectory multiple aria-label="Choose a folder">
   <input type="file" id="zipIn" accept=".zip,.ZIP,application/zip" multiple aria-label="Choose ZIP files">
@@ -166,7 +174,8 @@
   <section aria-labelledby="faq"><h2 id="faq">Frequently asked questions</h2><details><summary>Are my photos uploaded to a server?</summary><p>No. Everything runs in your browser, so your RAW files and JPGs never leave your device.</p></details><details><summary>Is it free?</summary><p>Yes. It&#x27;s free with no sign-up, no watermark of ours and no limit on the number of files.</p></details><details><summary>Can it open old CRW files from my first Canon DSLR?</summary><p>Yes. CRW files from cameras like the EOS 10D and 300D are developed from the RAW data at full size, so old archives become normal JPGs.</p></details><details><summary>Why are some photos marked RAW?</summary><p>Those files only contain a small camera preview, so the converter develops the RAW sensor data itself, at full size, using the open-source LibRaw engine. It takes a few seconds per photo and gives natural, neutral colours. Switch off Full RAW to use the small preview instead.</p></details><details><summary>Will the JPG be full resolution?</summary><p>Yes. CR2 and CR3 files contain a full-size JPEG from the camera, and CRW files are developed at full size.</p></details><details><summary>Does it keep EXIF data like shutter speed and lens?</summary><p>Yes, when Camera info is switched on (the default). GPS location is removed unless you turn off No location.</p></details><details><summary>Can I convert a whole folder or a ZIP?</summary><p>Yes. Drop a folder or ZIP onto the page, or use the Folder or ZIP buttons. Every CRW, CR2 and CR3 file inside is found, including subfolders.</p></details></section>
   <footer class="foot">
     <nav aria-label="More tools"><a href="./">Converter</a><a href="cr2-to-jpg/">CR2 to JPG</a><a href="cr3-to-jpg/">CR3 to JPG</a><a href="canon-raw-exif-viewer/">EXIF viewer</a><a href="#privacy">Privacy</a></nav>
-    <p id="privacy"><strong>Privacy.</strong> Photos never leave your device. To count visits, this site records anonymous, cookie-free statistics: the page, approximate location from your network, device type and browser. Your IP address is not stored.</p>
+    <p id="privacy"><strong>Privacy.</strong> Photos never leave your device. To count visits, this site records anonymous, cookie-free statistics: the page, approximate location from your network, device type and browser. Your IP address is not stored. The photo of the day is loaded from Unsplash.</p>
+    <p class="sister">More free converters: <a href="https://nef2jpg.com/">NEF2JPG</a> · <a href="https://arw2jpg.com/">ARW2JPG</a> · <a href="https://dng2jpg.com/">DNG2JPG</a> · <a href="https://raf2jpg.com/">RAF2JPG</a> · <a href="https://orf2jpg.com/">ORF2JPG</a> · <a href="https://pef2jpg.com/">PEF2JPG</a></p>
     <p>© <span id="yr">2026</span> CRW2JPG · Not affiliated with Canon. Canon is a trademark of its owner. RAW development uses <a href="raw/LICENSE.txt">LibRaw</a> (LGPL 2.1).</p>
   </footer>
 </article>

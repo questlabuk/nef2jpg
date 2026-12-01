@@ -1,15 +1,19 @@
-# NEF2JPG · ARW2JPG · CRW2JPG
+# NEF2JPG family
 
-Three free, private RAW-to-JPG converters that run entirely in the browser, built from one codebase:
+Seven free, private RAW-to-JPG converters that run entirely in the browser, built from one codebase:
 
 | Site | Formats | Netlify project |
 | --- | --- | --- |
 | https://nef2jpg.com | Nikon NEF, NRW | nef2jpg |
 | https://arw2jpg.com | Sony ARW (SRF, SR2) | arw2jpg |
 | https://crw2jpg.com | Canon CRW, CR2, CR3 | crw2jpg |
+| https://dng2jpg.com | Adobe DNG (iPhone ProRAW, Pixel, DJI, Leica, Ricoh/Pentax) | dng2jpg |
+| https://raf2jpg.com | Fujifilm RAF | raf2jpg |
+| https://orf2jpg.com | Olympus / OM System ORF | orf2jpg |
+| https://pef2jpg.com | Pentax PEF | pef2jpg |
 
 Each site uses the camera's full-size JPEG inside the RAW file when there is one. When the camera only stored a small preview
-(most Sony bodies, old Canon CRW), it develops the RAW data at full size with LibRaw (WebAssembly, LGPL 2.1), in the browser.
+(many Sony bodies, old Canon CRW, often Fujifilm), it develops the RAW data at full size with LibRaw (WebAssembly, LGPL 2.1), in the browser.
 
 ## How the repo is laid out
 
@@ -27,15 +31,27 @@ scripts/
   make-assets.py        icons, share images, manifest, robots and 404 per site (needs Playwright)
   build-playbook.py     /playbook from docs/playbook.md
   assemble.mjs          Netlify build: shared/ + sites/$SITE_NAME/ -> dist/, fills in the site address
-netlify/functions/      track.mjs (POST /api/track), stats.mjs (GET /api/stats) — shared; each site keeps its own data
+netlify/functions/      track.mjs (POST /api/track), stats.mjs (GET /api/stats), photo.mjs (GET /api/photo-of-the-day) — shared; each site keeps its own data
 netlify.toml            build, headers, redirects (shared)
 ```
 
 ## Deploying
 
-All three Netlify projects are linked to this repository with the default settings: Netlify runs
+All seven Netlify projects are linked to this repository with the default settings: Netlify runs
 `node scripts/assemble.mjs`, which uses the project name (`SITE_NAME`) to pick `sites/<name>/`, and publishes `dist/`.
-Every push to `main` redeploys all three.
+`scripts/ignore-build.mjs` skips a site's build when neither shared code nor its own `sites/<name>/` folder changed,
+so a push that only touches one site deploys (and bills) only that site.
+
+To add another site: create a Netlify project named `<fmt>2jpg`, link it to this repo, add its entry to
+`scripts/build-pages.py` and `scripts/make-assets.py`, and to `SITES` in `shared/analytics/index.html`.
+
+## Photo of the day
+
+Below the drop box every site shows an Unsplash "Photo of the day" and a "Quote of the week".
+The photo comes from `netlify/functions/photo.mjs` on **nef2jpg.com only** (the other sites read it from there), which needs
+`UNSPLASH_ACCESS_KEY` (an Unsplash developer Access Key) set on the nef2jpg project. Without it the photo is hidden and the quote fills the space.
+The photo is fetched once a day and cached, so Unsplash's free demo limit (50 requests an hour) is plenty.
+Quotes live in `shared/app.js` (`QUOTES`) and change every Monday.
 
 The stats pages (`/stats`, `/analytics`) are open to anyone with the address; they're hidden from search engines and store no IP addresses or cookies.
 

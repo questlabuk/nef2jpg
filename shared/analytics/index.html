@@ -92,6 +92,10 @@ const SITES=[
   {id:'nef2jpg',name:'NEF2JPG',url:'https://nef2jpg.com',color:'var(--nef)',hex:'#5b3f7a'},
   {id:'arw2jpg',name:'ARW2JPG',url:'https://arw2jpg.com',color:'var(--arw)',hex:'#f08f7a'},
   {id:'crw2jpg',name:'CRW2JPG',url:'https://crw2jpg.com',color:'var(--crw)',hex:'#6f9fc8'},
+  {id:'dng2jpg',name:'DNG2JPG',url:'https://dng2jpg.com',color:'#7fb594',hex:'#7fb594'},
+  {id:'raf2jpg',name:'RAF2JPG',url:'https://raf2jpg.com',color:'#e0b35a',hex:'#e0b35a'},
+  {id:'orf2jpg',name:'ORF2JPG',url:'https://orf2jpg.com',color:'#c487c8',hex:'#c487c8'},
+  {id:'pef2jpg',name:'PEF2JPG',url:'https://pef2jpg.com',color:'#7d8b99',hex:'#7d8b99'},
 ];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -128,7 +132,7 @@ const stat=ev=>{const pv=ev.filter(e=>e.e==='pv'),per=new Map();for(const e of p
   return {pv,visitors:new Set(pv.map(e=>e.v)).size,returning:[...per.values()].filter(s=>s.size>1).length,conv:sum('convert'),dl:sum('download')}};
 
 function render(){
-  $('#filter').innerHTML=[['all','All sites','linear-gradient(90deg,#5b3f7a,#f08f7a,#6f9fc8)'],...SITES.map(s=>[s.id,s.name,s.color])]
+  $('#filter').innerHTML=[['all','All sites','conic-gradient(#5b3f7a,#f08f7a,#6f9fc8,#7fb594,#e0b35a,#c487c8,#7d8b99)'],...SITES.map(s=>[s.id,s.name,s.color])]
     .map(([id,n,c])=>`<button type="button" data-f="${id}" aria-pressed="${filter===id}"><span class="dot" style="background:${c}"></span>${n}</button>`).join('');
   $('#sites').innerHTML=SITES.map(s=>{const d=data[s.id]||{};const st=d.events?stat(d.events):null;
     return `<button type="button" class="site" data-f="${s.id}" aria-pressed="${filter===s.id}"><b><span class="dot" style="background:${s.color}"></span>${s.name}</b>${st?`<span class="num">${nf.format(st.visitors)}</span><small>visitors · ${nf.format(st.pv.length)} page views · ${nf.format(st.conv)} files converted</small>`:`<span class="bad">${esc(d.error||'')}</span>`}</button>`}).join('');

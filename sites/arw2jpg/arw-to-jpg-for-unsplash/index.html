@@ -131,6 +131,14 @@
     </div>
   </div>
 
+  <section class="extras" aria-label="Inspiration">
+    <figure class="potd" id="potd" hidden>
+      <a id="potdLink" target="_blank" rel="noopener" class="potd-img"><img id="potdImg" alt="" loading="lazy" decoding="async"></a>
+      <figcaption><span class="tag">Photo of the day</span><span class="by" id="potdBy"></span><span class="ex" id="potdExif"></span></figcaption>
+    </figure>
+    <blockquote class="qotw" id="qotw"><span class="tag">Quote of the week</span><p id="qText"></p><footer id="qBy"></footer></blockquote>
+  </section>
+
   <input type="file" id="file" accept=".arw,.ARW,.srf,.SRF,.sr2,.SR2,.zip,.ZIP,application/zip" multiple aria-label="Choose ARW or ZIP files">
   <input type="file" id="dir" webkitdirectory multiple aria-label="Choose a folder">
   <input type="file" id="zipIn" accept=".zip,.ZIP,application/zip" multiple aria-label="Choose ZIP files">
@@ -165,7 +173,8 @@
   <section aria-labelledby="faq"><h2 id="faq">Frequently asked questions</h2><details><summary>Why are my Sony JPGs only 1.7 MP elsewhere?</summary><p>Many Sony cameras store just a 1616 × 1080 preview in each ARW. Here those files are developed from the RAW data at full size instead.</p></details><details><summary>What size do Unsplash photos need to be?</summary><p>Unsplash asks for JPG photos of at least 5 megapixels.</p></details><details><summary>Do stock sites accept ARW files?</summary><p>No. They take JPEG uploads for photos, so ARWs must be converted first.</p></details></section>
   <footer class="foot">
     <nav aria-label="More tools"><a href="../">Converter</a><a href="../sony-arw-exif-viewer/">EXIF viewer</a><a href="../arw-to-jpg-for-unsplash/">For Unsplash & stock</a><a href="../#privacy">Privacy</a></nav>
-    <p id="privacy"><strong>Privacy.</strong> Photos never leave your device. To count visits, this site records anonymous, cookie-free statistics: the page, approximate location from your network, device type and browser. Your IP address is not stored.</p>
+    <p id="privacy"><strong>Privacy.</strong> Photos never leave your device. To count visits, this site records anonymous, cookie-free statistics: the page, approximate location from your network, device type and browser. Your IP address is not stored. The photo of the day is loaded from Unsplash.</p>
+    <p class="sister">More free converters: <a href="https://nef2jpg.com/">NEF2JPG</a> · <a href="https://crw2jpg.com/">CRW2JPG</a> · <a href="https://dng2jpg.com/">DNG2JPG</a> · <a href="https://raf2jpg.com/">RAF2JPG</a> · <a href="https://orf2jpg.com/">ORF2JPG</a> · <a href="https://pef2jpg.com/">PEF2JPG</a></p>
     <p>© <span id="yr">2026</span> ARW2JPG · Not affiliated with Sony. Sony is a trademark of its owner. RAW development uses <a href="../raw/LICENSE.txt">LibRaw</a> (LGPL 2.1).</p>
   </footer>
 </article>

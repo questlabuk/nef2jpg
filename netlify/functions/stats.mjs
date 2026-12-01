@@ -3,7 +3,7 @@
 // The combined /analytics/ page on any of the three sites may read every site's stats, so those origins are allowed (CORS).
 import { getStore } from "@netlify/blobs";
 
-const ORIGIN = /^https:\/\/((www\.)?(nef|arw|crw)2jpg\.com|([a-z0-9-]+--)?(nef|arw|crw)2jpg\.netlify\.app)$/;
+const ORIGIN = /^https:\/\/((www\.)?(nef|arw|crw|dng|raf|orf|pef)2jpg\.com|([a-z0-9-]+--)?(nef|arw|crw|dng|raf|orf|pef)2jpg\.netlify\.app)$/;
 let cors = {};
 const json = (o, status = 200) =>
   new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", "cache-control": "no-store", ...cors } });

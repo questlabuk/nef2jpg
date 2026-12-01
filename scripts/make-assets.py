@@ -8,6 +8,10 @@ INFO = {
   "nef2jpg": ("NEF", "Nikon", "NEF", "Free Nikon RAW to JPEG converter."),
   "arw2jpg": ("ARW", "Sony", "ARW", "Free Sony RAW to JPEG converter."),
   "crw2jpg": ("CRW", "Canon", "CRW · CR2 · CR3", "Free Canon RAW to JPEG converter."),
+  "dng2jpg": ("DNG", "DNG", "DNG", "Free DNG RAW to JPEG converter."),
+  "raf2jpg": ("RAF", "Fujifilm", "RAF", "Free Fujifilm RAW to JPEG converter."),
+  "orf2jpg": ("ORF", "Olympus", "ORF", "Free Olympus RAW to JPEG converter."),
+  "pef2jpg": ("PEF", "Pentax", "PEF", "Free Pentax RAW to JPEG converter."),
 }
 def og(L, line):
     return f'''<html><body style="margin:0;width:1200px;height:630px;background:#fff;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:56px">

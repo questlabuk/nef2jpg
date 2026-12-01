@@ -370,10 +370,134 @@ CRW_PAGES = [
       ("Can I remove GPS from my photos?", "Yes. Keep No location switched on and download your photos: the location is removed from every JPG.")], mode="exif"),
 ]
 
+# ---------------- DNG, RAF, ORF, PEF: generated from one brand description each ----------------
+def brand_pages(b):
+    L, X = b["L"], b["label"]
+    feats = [f"Convert {b['fmtname']} files to JPG, WebP or AVIF", "Full-resolution output: uses the camera's full-size JPEG when present, otherwise develops the RAW with LibRaw",
+             "Runs entirely in the browser; files are never uploaded", "Whole folders and ZIP files", "Keeps camera details (EXIF) and can remove GPS location",
+             "Copyright, watermark and file renaming", "Presets for Unsplash, Pexels, Adobe Stock, Shutterstock, Instagram and the web",
+             "Viewer with zoom, star ratings, pick and reject, histogram and clipping warnings", "Burst grouping with automatic sharpest-photo pick", "XMP sidecars for Lightroom, Capture One and Bridge"]
+    how = [(f"Add your {X} files", f"Drag {X} files, a folder or a ZIP onto the page, or use the Files, Folder or ZIP buttons."),
+           ("Choose the output", "Pick a preset such as Original, Unsplash or Instagram, and decide whether to keep camera details, remove location, add copyright or a watermark."),
+           ("Review and download", "Optionally rate and pick photos in the viewer, then download each JPG or press Download all for one ZIP.")]
+    common = [("Are my photos uploaded to a server?", f"No. Everything runs in your browser, so your {X} files and JPGs never leave your device."),
+              ("Is it free?", "Yes. It's free with no sign-up, no watermark of ours and no limit on the number of files.")]
+    tools = f"""
+  <section aria-labelledby="why">
+    <h2 id="why">Everything around the drop box</h2>
+    <ul class="ticks">
+      <li><strong>Private.</strong> Photos are processed on your own device and never sent to a server.</li>
+      <li><strong>Full size.</strong> {b['fullsize']}</li>
+      <li><strong>Camera details kept.</strong> Shutter speed, aperture, ISO, lens and date are copied into each JPG; GPS is removed unless you switch it back on.</li>
+      <li><strong>Presets.</strong> Unsplash, Pexels, Adobe Stock, Shutterstock, Instagram 4:5 or a 2048 px WebP, with size warnings.</li>
+      <li><strong>Copyright, watermark and rename.</strong> Your name in every file, an optional watermark, and names like <code>{b['rename']}</code>.</li>
+      <li><strong>Cull fast.</strong> Viewer with 100% zoom, stars, pick and reject, histogram, clipping warnings, burst grouping and XMP sidecars.</li>
+    </ul>
+  </section>"""
+    main = dict(path="", mode="", preset="", features=feats, howto=how, app=f"{L} to JPG Converter",
+      title=f"{L} to JPG Converter – Free, Full Size &amp; Private | {L}2JPG",
+      desc=f"Convert {b['fmtname']} files to full-size JPG in your browser. Free and private: nothing is uploaded. Folders and ZIPs, EXIF kept, stock presets, culling and ratings.",
+      og=f"{L} to JPG – free {b['brand']} RAW to JPEG converter", ogd=f"Drop {X} files, folders or ZIPs and get full-size JPGs. Runs in your browser — nothing is uploaded.",
+      lead=f"Convert {b['fmtname']} files to full-size JPGs, free and right in your browser. Nothing is uploaded and there’s no sign-up. Add single files, whole folders or ZIPs, then cull, rename, watermark and download the lot in one ZIP.",
+      body=b["about"] + tools, faq=common + b["faq"] + [RAW_FAQ])
+    exif = dict(path=b["exifpath"], mode="exif", preset="", app=f"{b['brand']} {X} EXIF Viewer",
+      features=[f"Camera, lens, exposure, focal length and date for {X} files", "GPS location with map link, and removal before sharing", "Histogram with clipping warnings", "Shows the embedded preview size against the sensor size", "Runs in the browser; files are never uploaded"],
+      howto=[(f"Drop your {X} files", f"Drag {X} files, a folder or a ZIP onto the page."), ("Open the viewer", "Click any photo to see its camera, lens, settings, location and histogram."), ("Copy or clean", "Copy the details as text, or download JPGs with location removed.")],
+      title=f"{b['brand']} {X} EXIF Viewer – Camera, Lens, Settings &amp; GPS | {L}2JPG",
+      desc=f"See the EXIF data inside {b['fmtname']} files: camera, lens, exposure, date, GPS location, histogram and preview size. Free, private, nothing uploaded.",
+      og=f"{b['brand']} {X} EXIF viewer", ogd=f"Camera, lens, exposure, GPS and a histogram for every {X} file. Runs in your browser — nothing is uploaded.",
+      lead=f"See what’s inside your {b['fmtname']} files: camera, lens, exposure, focal length, date and GPS location, with a histogram and clipping warnings. Drop the files and click any photo. Nothing is uploaded.",
+      body=f"""
+  <section aria-labelledby="what">
+    <h2 id="what">What the viewer shows</h2>
+    <ul class="ticks">
+      <li><strong>Camera and lens.</strong> Model, serial number where recorded, firmware and lens.</li>
+      <li><strong>Exposure.</strong> Shutter speed, aperture, ISO, exposure compensation, mode, metering and flash.</li>
+      <li><strong>Location.</strong> GPS coordinates and altitude, with a map link, removed from downloads by default.</li>
+      <li><strong>Preview size.</strong> Whether the {X} holds a full-size JPEG or only a smaller preview.</li>
+      <li><strong>Histogram and clipping.</strong> Blown highlights in red and crushed shadows in blue, right on the photo.</li>
+    </ul>
+  </section>""",
+      faq=[("What is EXIF data?", "EXIF is information your camera saves inside each photo: the camera and lens, exposure settings, date and time, and sometimes the location."),
+           ("Are my photos uploaded?", "No. Everything happens in your browser."),
+           ("Can I remove GPS from my photos?", "Yes. Keep No location switched on and download your photos: the location is removed from every JPG, and the other camera details are kept.")])
+    stock = dict(path=b["stockpath"], mode="", preset="unsplash", app=f"{L} to JPG for Unsplash and Stock Sites",
+      features=["Presets for Unsplash, Pexels, Adobe Stock and Shutterstock", f"Full-size output from {X} files", "Warns when a photo is below a site’s minimum size", "Keeps camera details, removes GPS, adds copyright", "Runs in the browser; files are never uploaded"],
+      howto=[("Pick your site", "The Unsplash preset is selected; choose Pexels, Adobe Stock or Shutterstock from the preset button if you need another."), (f"Add your {X} files", "Drop files, a folder or a ZIP. Any photo too small for the site gets a warning badge."), ("Download and upload", "Press Download all, unzip, and upload the JPGs to the site.")],
+      title=f"{L} to JPG for Unsplash &amp; Stock Sites – Free Converter | {L}2JPG",
+      desc=f"Convert {b['fmtname']} files to full-size JPGs that pass Unsplash, Pexels, Adobe Stock and Shutterstock checks. Size warnings, EXIF kept, location removed.",
+      og=f"{L} to JPG for Unsplash and stock sites", ogd="Presets for Unsplash, Pexels, Adobe Stock and Shutterstock that check every photo’s size. Runs in your browser.",
+      lead=f"Stock and free-photo sites only take JPEGs. This page starts with the Unsplash preset selected: drop your {X} files and you get full-size, high-quality JPGs with camera details kept and location removed.",
+      body=f"""
+  <section aria-labelledby="rules">
+    <h2 id="rules">What each site accepts</h2>
+    {STOCK_TABLE}
+    <p class="small">Rules from each site’s contributor help pages; check them before a big upload, as they change. Keep <strong>Full RAW</strong> on so small camera previews are developed at full size.</p>
+  </section>
+  <section aria-labelledby="tips">
+    <h2 id="tips">Tips for photos that get accepted</h2>
+    <ul class="ticks">
+      <li><strong>Keep camera details.</strong> Unsplash shows camera, lens and settings on your photo page. Camera info is on by default.</li>
+      <li><strong>Remove your location.</strong> No location is on by default.</li>
+      <li><strong>Add your copyright.</strong> Use the Copyright button so your name travels with every file.</li>
+      <li><strong>No watermarks for stock.</strong> Stock and free-photo sites reject watermarked images.</li>
+    </ul>
+  </section>""",
+      faq=[("What size do Unsplash photos need to be?", "Unsplash asks for JPG photos of at least 5 megapixels."),
+           (f"Do stock sites accept {X} files?", f"No. They take JPEG uploads for photos, so {X} files must be converted first.")])
+    return [main, exif, stock]
+
+DNG = dict(L="DNG", label="DNG", brand="Adobe", fmtname="DNG RAW", rename="2026-11-24_iPhone15Pro_0042",
+  fullsize="Most DNGs include a large preview that’s used directly; when the preview is small, or missing, the RAW data is developed at full size with LibRaw.",
+  exifpath="dng-exif-viewer/", stockpath="dng-to-jpg-for-unsplash/",
+  about="""
+  <section aria-labelledby="who">
+    <h2 id="who">DNG files from phones, drones and cameras</h2>
+    <p>DNG is Adobe’s open RAW format. You’ll get DNG files from iPhone ProRAW and Android phones such as Google Pixel and Samsung (Expert RAW), from DJI drones, from Leica and Ricoh/Pentax cameras, and from Adobe’s DNG Converter. Many apps and computers still won’t open them; this turns them into ordinary JPGs in seconds.</p>
+  </section>""",
+  faq=[("Does it work with iPhone ProRAW?", "Yes. ProRAW files are DNGs. The large preview inside is used, or the RAW data is developed when needed. Very new ProRAW files that use JPEG XL compression may fall back to the preview."),
+       ("Can I convert DJI drone DNGs?", "Yes. DNGs from DJI Mavic, Air and Mini drones work the same way, and the drone’s GPS location is removed from downloads unless you switch No location off.")])
+RAF = dict(L="RAF", label="RAF", brand="Fujifilm", fmtname="Fujifilm RAF RAW", rename="2026-11-24_X-T5_0042",
+  fullsize="The camera’s JPEG inside each RAF keeps your Film Simulation look. When it’s smaller than the sensor, you can develop the RAW data at full size instead (neutral colours, no Film Simulation).",
+  exifpath="fujifilm-raf-exif-viewer/", stockpath="raf-to-jpg-for-unsplash/",
+  about="""
+  <section aria-labelledby="fuji">
+    <h2 id="fuji">Keep your Film Simulation, or go full size</h2>
+    <p>RAF is the RAW format of Fujifilm X-series and GFX cameras, such as the X-T5, X-T50, X-H2, X-S20, X100VI and GFX100S II. Each RAF carries a JPEG rendered by the camera with your Film Simulation applied. If that preview is smaller than the sensor, each photo is marked <strong>RAW</strong> and developed at full size from the sensor data; switch off <strong>Full RAW</strong> in the top bar to keep the camera’s Film Simulation JPEG instead.</p>
+  </section>""",
+  faq=[("Will my Film Simulation be kept?", "In the camera’s own JPEG, yes. Photos developed from the RAW data use neutral colours, so turn off Full RAW if you prefer the Film Simulation look at the preview’s size."),
+       ("Does it work with X-Trans sensors?", "Yes. X-Trans and Bayer RAF files are both supported, including compressed RAF.")])
+ORF = dict(L="ORF", label="ORF", brand="Olympus", fmtname="Olympus and OM System ORF RAW", rename="2026-11-24_OM-1_0042",
+  fullsize="The camera’s own JPEG is used when it’s full size; otherwise the RAW data is developed at full size with LibRaw.",
+  exifpath="olympus-orf-exif-viewer/", stockpath="orf-to-jpg-for-unsplash/",
+  about="""
+  <section aria-labelledby="oly">
+    <h2 id="oly">For Olympus and OM System cameras</h2>
+    <p>ORF is the RAW format of Olympus and OM System cameras: the OM-1, OM-5 and OM-3, the OM-D E-M1, E-M5 and E-M10 series, and PEN models such as the E-P7 and PEN-F. Older ORF files can be hard to open in current apps; this converts them in your browser without installing anything.</p>
+  </section>""",
+  faq=[("Does it support OM System cameras?", "Yes. OM System bodies such as the OM-1 and OM-5 still save ORF files, and they work the same way as older Olympus files."),
+       ("Can it open High Res Shot files?", "Yes, if your browser has enough memory: very large High Res Shot RAWs are developed at full size and can take longer.")])
+PEF = dict(L="PEF", label="PEF", brand="Pentax", fmtname="Pentax PEF RAW", rename="2026-11-24_K-3III_0042",
+  fullsize="The camera’s own JPEG is used when it’s full size; otherwise the RAW data is developed at full size with LibRaw.",
+  exifpath="pentax-pef-exif-viewer/", stockpath="pef-to-jpg-for-unsplash/",
+  about="""
+  <section aria-labelledby="pentax">
+    <h2 id="pentax">For Pentax DSLRs</h2>
+    <p>PEF is Pentax’s own RAW format, used by DSLRs such as the K-1 Mark II, K-3 Mark III, KF, K-70 and the 645Z medium-format camera. Pentax cameras can also save DNG instead; for those files, use our sister site <a href="https://dng2jpg.com/">DNG2JPG</a>.</p>
+  </section>""",
+  faq=[("My Pentax saves DNG, not PEF. What should I use?", "Use DNG2JPG.com, which works the same way for DNG files."),
+       ("Does it work with the 645Z?", "Yes. Large medium-format PEF files are supported; developing them from RAW takes longer.")])
+DNG_PAGES, RAF_PAGES, ORF_PAGES, PEF_PAGES = brand_pages(DNG), brand_pages(RAF), brand_pages(ORF), brand_pages(PEF)
+nav3 = lambda b: [("", "Converter"), (b["exifpath"], "EXIF viewer"), (b["stockpath"], "For Unsplash & stock")]
+
 SITES = {
   "nef2jpg": dict(name="NEF2JPG", L="NEF", label="NEF", brand="nikon", brandtxt="Nikon", exts="nef,nrw", exttxt="NEF or NRW", nav=NEF_NAV, pages=NEF_PAGES, alt="NEF to JPG"),
   "arw2jpg": dict(name="ARW2JPG", L="ARW", label="ARW", brand="sony", brandtxt="Sony", exts="arw,srf,sr2", exttxt="ARW", nav=ARW_NAV, pages=ARW_PAGES, alt="ARW to JPG"),
   "crw2jpg": dict(name="CRW2JPG", L="CRW", label="Canon RAW", brand="canon", brandtxt="Canon", exts="crw,cr2,cr3", exttxt="CRW, CR2 or CR3", nav=CRW_NAV, pages=CRW_PAGES, alt="CRW to JPG"),
+  "dng2jpg": dict(name="DNG2JPG", L="DNG", label="DNG", brand="dng", brandtxt="DNG", legal="Not affiliated with Adobe. DNG is a trademark of Adobe.", exts="dng", exttxt="DNG", nav=nav3(DNG), pages=DNG_PAGES, alt="DNG to JPG"),
+  "raf2jpg": dict(name="RAF2JPG", L="RAF", label="RAF", brand="fujifilm", brandtxt="Fujifilm", exts="raf", exttxt="RAF", nav=nav3(RAF), pages=RAF_PAGES, alt="RAF to JPG"),
+  "orf2jpg": dict(name="ORF2JPG", L="ORF", label="ORF", brand="olympus", brandtxt="Olympus", legal="Not affiliated with OM Digital Solutions or Olympus. Olympus and OM System are trademarks of their owners.", exts="orf,ori", exttxt="ORF", nav=nav3(ORF), pages=ORF_PAGES, alt="ORF to JPG"),
+  "pef2jpg": dict(name="PEF2JPG", L="PEF", label="PEF", brand="pentax", brandtxt="Pentax", legal="Not affiliated with Ricoh Imaging. Pentax is a trademark of its owner.", exts="pef", exttxt="PEF", nav=nav3(PEF), pages=PEF_PAGES, alt="PEF to JPG"),
 }
 
 def jsonld(S, p):
@@ -418,10 +542,12 @@ def build(key, S, p):
   <section aria-labelledby="faq"><h2 id="faq">Frequently asked questions</h2>{faq}</section>
   <footer class="foot">
     <nav aria-label="More tools">{footnav}</nav>
-    <p id="privacy"><strong>Privacy.</strong> Photos never leave your device. To count visits, this site records anonymous, cookie-free statistics: the page, approximate location from your network, device type and browser. Your IP address is not stored.</p>
-    <p>© <span id="yr">2026</span> {S['name']} · Not affiliated with {S['brandtxt']}. {S['brandtxt']} is a trademark of its owner.""" + ("" if key == "nef2jpg" else """ RAW development uses <a href="{R}raw/LICENSE.txt">LibRaw</a> (LGPL 2.1).""".replace("{R}", R)) + """</p>
+    <p id="privacy"><strong>Privacy.</strong> Photos never leave your device. To count visits, this site records anonymous, cookie-free statistics: the page, approximate location from your network, device type and browser. Your IP address is not stored. The photo of the day is loaded from Unsplash.</p>
+    <p class="sister">More free converters: {{SISTERS}}</p>
+    <p>© <span id="yr">2026</span> {S['name']} · {S.get('legal') or ('Not affiliated with ' + S['brandtxt'] + '. ' + S['brandtxt'] + ' is a trademark of its owner.')}""" + ("" if key == "nef2jpg" else """ RAW development uses <a href="{R}raw/LICENSE.txt">LibRaw</a> (LGPL 2.1).""".replace("{R}", R)) + """</p>
   </footer>
 </article>"""
+    article = article.replace("{SISTERS}", " · ".join(f'<a href="https://{k}.com/">{v["name"]}</a>' for k, v in SITES.items() if k != key))
     if key == "nef2jpg": article = article.replace("Not affiliated with Nikon. Nikon is a trademark of its owner.", "Not affiliated with Nikon Corporation. Nikon is a trademark of its owner.")
     body = f' data-brand="{S["brand"]}" data-ext="{S["exts"]}" data-label="{S["label"]}"' + (f' data-mode="{p["mode"]}"' if p["mode"] else "") + (f' data-preset="{p["preset"]}"' if p["preset"] else "")
     accept = ",".join(f".{e},.{e.upper()}" for e in S["exts"].split(","))
