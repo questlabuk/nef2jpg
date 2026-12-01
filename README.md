@@ -6,7 +6,11 @@ A free, in-browser Nikon NEF/NRW → JPG converter with built-in SEO and a priva
 
 ```
 public/                  ← the website Netlify serves
-  index.html             converter + SEO guide, FAQ, structured data
+  index.html             converter page (generated — see below)
+  app.js, app.css        the whole app, shared by every tool page
+  nikon-shutter-count/   shutter count checker page (generated)
+  nef-exif-viewer/       EXIF viewer page (generated)
+  nef-to-jpg-for-unsplash/  stock-site page with the Unsplash preset (generated)
   stats/index.html       password-protected visitor dashboard
   playbook/index.html    your organic-traffic playbook (built from docs/playbook.md)
   404.html, robots.txt, sitemap.xml, site.webmanifest
@@ -14,6 +18,8 @@ public/                  ← the website Netlify serves
 netlify/functions/
   track.mjs              POST /api/track  – records an anonymous visit
   stats.mjs              GET  /api/stats  – returns visits to the dashboard
+src/page.html            the page template all tool pages are built from
+scripts/build-pages.py   builds the tool pages: titles, descriptions, articles, FAQs, structured data, sitemap
 netlify.toml             build, headers, redirects
 package.json             one dependency: @netlify/blobs
 set-domain.mjs           fills in your site address (runs on every build)
@@ -58,3 +64,9 @@ Add `?utm_source=reddit` (or `?ref=reddit`) to links you share. The dashboard gr
 No cookies, no local storage for tracking, no IP addresses stored. Visitors are counted with a salted
 hash of network address + browser. Do Not Track / Global Privacy Control visitors and bots are skipped.
 Photos are never uploaded — conversion happens in the visitor's browser.
+
+## Editing the tool pages
+
+Page text, FAQs and search data live in `scripts/build-pages.py`; the shared layout is `src/page.html`.
+After a change run `python3 scripts/build-pages.py` and commit the regenerated files in `public/`.
+The app itself is `public/app.js` and `public/app.css`.

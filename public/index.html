@@ -4,11 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEF to JPG Converter – Free, Private &amp; In-Browser | NEF2JPG</title>
-<meta name="description" content="Convert Nikon NEF and NRW RAW files to full-resolution JPG in your browser. Free, no upload, no sign-up. Add single files, whole folders or ZIPs. Ready for Unsplash, Pexels, Adobe Stock and Instagram.">
-<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="description" content="Convert Nikon NEF and NRW RAW files to full-resolution JPG in your browser. Free and private. Folders and ZIPs, camera details kept, stock-site presets, culling and ratings.">
 <link rel="canonical" href="__SITE__/">
 <link rel="alternate" hreflang="en" href="__SITE__/">
 <link rel="alternate" hreflang="x-default" href="__SITE__/">
+<meta property="og:url" content="__SITE__/">
+<meta property="og:title" content="NEF to JPG – free Nikon RAW to JPEG converter">
+<meta property="og:description" content="Drop your Nikon NEF files, folders or ZIPs and get full-resolution JPGs. Runs in your browser — nothing is uploaded.">
+<meta name="twitter:title" content="NEF to JPG – free Nikon RAW to JPEG converter">
+<meta name="twitter:description" content="Drop your Nikon NEF files, folders or ZIPs and get full-resolution JPGs. Runs in your browser — nothing is uploaded.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "__SITE__/#website", "url": "__SITE__/", "name": "NEF2JPG", "alternateName": "NEF to JPG", "inLanguage": "en-GB"}, {"@type": "WebApplication", "@id": "__SITE__/#app", "name": "NEF to JPG Converter", "url": "__SITE__/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript and a modern browser", "isAccessibleForFree": true, "inLanguage": "en-GB", "image": "__SITE__/og-image.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "featureList": ["Convert Nikon NEF and NRW RAW files to JPG, WebP or AVIF", "Full-resolution output from the camera's embedded JPEG", "Runs entirely in the browser; files are never uploaded", "Whole folders and ZIP files", "Keeps camera details (EXIF) and can remove GPS location", "Copyright, watermark and file renaming", "Presets for Unsplash, Pexels, Adobe Stock, Shutterstock, Instagram and the web", "Viewer with zoom, star ratings, pick and reject, histogram and clipping warnings", "Burst grouping with automatic sharpest-photo pick", "XMP sidecars for Lightroom, Capture One and Bridge"], "isPartOf": {"@id": "__SITE__/#website"}}, {"@type": "HowTo", "name": "NEF to JPG Converter", "totalTime": "PT1M", "step": [{"@type": "HowToStep", "position": 1, "name": "Add your NEF files", "text": "Drag NEF or NRW files, a folder or a ZIP onto the page, or use the Files, Folder or ZIP buttons."}, {"@type": "HowToStep", "position": 2, "name": "Choose the output", "text": "Pick a preset such as Original, Unsplash or Instagram, and decide whether to keep camera details, remove location, add copyright or a watermark."}, {"@type": "HowToStep", "position": 3, "name": "Review and download", "text": "Optionally rate and pick photos in the viewer, then download each JPG or press Download all for one ZIP."}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my photos uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser, so your NEF files and JPGs never leave your device."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It's free with no sign-up, no watermark of ours and no limit on the number of files."}}, {"@type": "Question", "name": "Will the JPG be full resolution?", "acceptedAnswer": {"@type": "Answer", "text": "Usually, yes. Most Nikon DSLRs and Z-series cameras store a full-size JPEG inside every NEF, and the Original preset saves it untouched. The viewer shows the embedded size next to the sensor size, and small previews are flagged."}}, {"@type": "Question", "name": "Does it keep EXIF data like shutter speed and lens?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, when Camera info is switched on (the default). Exposure, ISO, lens, focal length, date and camera serial are written into each JPG. GPS location is removed unless you turn off No location."}}, {"@type": "Question", "name": "Can I convert a whole folder or a ZIP of NEF files?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Drop a folder or ZIP onto the page, or use the Folder or ZIP buttons. Every NEF and NRW file inside is found, including subfolders, and other files are skipped."}}, {"@type": "Question", "name": "Can I rate photos and send the ratings to Lightroom?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the viewer to give stars or pick and reject, then press Ratings (XMP) to download sidecar files. Put them next to your NEFs and use Read Metadata from Files in Lightroom Classic."}}, {"@type": "Question", "name": "How do I check my Nikon shutter count?", "acceptedAnswer": {"@type": "Answer", "text": "Open a NEF in the viewer: the shutter count is shown at the top of the details when the camera recorded it. There’s also a dedicated shutter count page."}}, {"@type": "Question", "name": "Can I change exposure or white balance?", "acceptedAnswer": {"@type": "Answer", "text": "No. This tool uses the JPEG your camera already processed. To re-develop the RAW data, use a RAW editor such as Nikon NX Studio, Lightroom, Capture One or darktable."}}]}]}</script>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="author" content="NEF2JPG">
 <meta name="application-name" content="NEF2JPG">
 <meta name="apple-mobile-web-app-title" content="NEF2JPG">
@@ -22,141 +28,18 @@
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NEF2JPG">
 <meta property="og:locale" content="en_GB">
-<meta property="og:url" content="__SITE__/">
-<meta property="og:title" content="NEF to JPG – free Nikon RAW to JPEG converter">
-<meta property="og:description" content="Drop your Nikon NEF files, get full-resolution JPGs. Runs in your browser — nothing is uploaded.">
 <meta property="og:image" content="__SITE__/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="NEF to JPG converter: a RAW file turning into a JPG">
-<!-- Twitter / X -->
+<meta property="og:image:alt" content="NEF2JPG: free Nikon RAW tools in your browser">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="NEF to JPG – free Nikon RAW to JPEG converter">
-<meta name="twitter:description" content="Full-resolution JPGs from Nikon NEF files, converted privately in your browser.">
 <meta name="twitter:image" content="__SITE__/og-image.png">
-<meta name="twitter:image:alt" content="NEF to JPG converter: a RAW file turning into a JPG">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
-{"@type":"WebSite","@id":"__SITE__/#website","url":"__SITE__/","name":"NEF2JPG","alternateName":"NEF to JPG","inLanguage":"en-GB","description":"Free in-browser converter for Nikon NEF and NRW RAW files to JPG."},
-{"@type":"WebApplication","@id":"__SITE__/#app","name":"NEF to JPG Converter","url":"__SITE__/","applicationCategory":"MultimediaApplication","applicationSubCategory":"Image converter","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript and a modern browser (Chrome, Edge, Firefox, Safari)","isAccessibleForFree":true,"inLanguage":"en-GB","image":"__SITE__/og-image.png","screenshot":"__SITE__/og-image.png","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"featureList":["Convert Nikon NEF and NRW RAW files to JPG","Full-resolution output from the camera's embedded JPEG","Runs entirely in the browser; files are never uploaded","Batch conversion of whole folders and ZIP files, with one ZIP download","Automatic rotation","Optional resize and JPEG quality control for the web and stock sites"],"isPartOf":{"@id":"__SITE__/#website"}},
-{"@type":"HowTo","name":"How to convert NEF to JPG","description":"Convert Nikon NEF RAW photos to JPG files in your browser.","totalTime":"PT1M","tool":[{"@type":"HowToTool","name":"A web browser"}],"supply":[{"@type":"HowToSupply","name":"Nikon NEF or NRW files"}],"step":[
-{"@type":"HowToStep","position":1,"name":"Add your NEF files","text":"Drag NEF or NRW files, a whole folder or a ZIP file anywhere onto the page, or click the upload button to choose them."},
-{"@type":"HowToStep","position":2,"name":"Choose the output","text":"Keep original quality for the full-size JPEG, or switch to resize and compress to set quality and maximum size."},
-{"@type":"HowToStep","position":3,"name":"Download","text":"Download each JPG, or use Download all to save every photo in one ZIP file."}]},
-{"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Can I convert a whole folder or a ZIP of NEF files?","acceptedAnswer":{"@type":"Answer","text":"Yes. Drop a folder or a ZIP file onto the page, or use the Folder button. The converter finds every NEF and NRW file inside, including subfolders, and skips everything else. ZIPs are unpacked in your browser."}},
-{"@type":"Question","name":"Is this NEF to JPG converter free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free with no sign-up, no watermark and no limit on the number of files."}},
-{"@type":"Question","name":"Are my photos uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The conversion runs in your browser, so your NEF files and JPGs never leave your device."}},
-{"@type":"Question","name":"Will the JPG be full resolution?","acceptedAnswer":{"@type":"Answer","text":"Usually, yes. Most Nikon DSLRs and Z-series mirrorless cameras store a full-size JPEG inside every NEF, and the converter saves that image. Some older models and Coolpix NRW files only store a smaller preview; the converter flags these."}},
-{"@type":"Question","name":"Will the colours match my camera?","acceptedAnswer":{"@type":"Answer","text":"Yes. The JPG is the image your camera already processed, with your Picture Control, white balance and lens corrections, so it looks like the photo on your camera's screen."}},
-{"@type":"Question","name":"Can I upload the JPGs to Unsplash, Pexels or Adobe Stock?","acceptedAnswer":{"@type":"Answer","text":"Yes. Those sites accept JPEG only and need at least 4–5 megapixels. Keep original quality to send the full-size photo."}},
-{"@type":"Question","name":"Does it work on iPhone, iPad and Android?","acceptedAnswer":{"@type":"Answer","text":"Yes, in any modern mobile browser. Very large photos are best saved in original-quality mode on phones."}},
-{"@type":"Question","name":"Can I change exposure or white balance?","acceptedAnswer":{"@type":"Answer","text":"No. This tool extracts the camera's JPEG. To re-develop the RAW data, use a RAW editor such as Nikon NX Studio, Lightroom, Capture One or darktable."}}]}
-]}
-</script>
-<style>
-/* VOICE: wordless, quiet, precise — icons only.
-   IDEA: a sheet of clean white paper with soft mint mounts for prints.
-   PICTURE: one large mint drop tile; then a grid of mounted photos.
-   COLOUR and TYPE: white, pastel mint #ecdff5, sage #f4a99a, deep green #5b3f7a for icons; no text.
-   LAYOUT: floating tool pill top centre, drop tile centred, grid fills the window. */
-:root{color-scheme:light;--bg:#fff;--mint:#f6f0fa;--mint2:#ecdff5;--sage:#f4a99a;--deep:#5b3f7a;--line:#efe6f5;--peach:#fde9e3}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--deep);font:16px/1.5 system-ui,sans-serif;overflow-x:clip}
-svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-main{min-height:100%;display:flex;flex-direction:column;padding:20px max(4vw,16px) 40px;max-width:1400px;margin:0 auto}
-/* tool pill */
-.top{position:sticky;top:12px;z-index:5;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:24px}
-.pill{display:flex;align-items:stretch;gap:2px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:22px;padding:5px;box-shadow:0 6px 24px -12px rgba(91,63,122,.35)}
-.ib{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--deep);display:grid;place-items:center;cursor:pointer;transition:background .15s}
-.ib:hover{background:var(--mint)}
-.ib[aria-pressed=true]{background:var(--mint2)}
-.ib:disabled{opacity:.3;cursor:default;background:transparent}
-.ib:focus-visible,.drop:focus-visible,.add:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
-.sl{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 10px 5px 8px;min-height:52px}.slr{display:flex;align-items:center;gap:6px;height:32px}
-.sl[hidden]{display:none}
-input[type=range]{-webkit-appearance:none;appearance:none;width:110px;height:32px;background:transparent;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--mint2)}
-input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--mint2)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:var(--deep);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.2)}
-input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--deep);border:3px solid #fff}
-input[type=range]:focus-visible{outline:3px solid var(--sage);outline-offset:-6px;border-radius:8px}
-.top{transition:opacity .2s,transform .2s}.top.away{opacity:0;transform:translateY(-12px);pointer-events:none}
-.sep{width:1px;height:24px;background:var(--line);margin:0 4px}
-/* hero drop tile */
-.drop{flex:1;min-height:min(62vh,520px);border-radius:32px;background:linear-gradient(135deg,var(--mint) 0%,var(--peach) 100%);border:2px dashed var(--sage);display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .2s}
-.drop:hover{background:linear-gradient(135deg,var(--mint2) 0%,#fbdcd2 100%)}
-.drop .disc{width:clamp(120px,18vw,168px);aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 18px 40px -18px rgba(91,63,122,.5)}
-.drop .disc svg{width:46%;height:46%;stroke-width:1.5}
-.drop[hidden]{display:none}
-input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-/* grid */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px}
-.card,.add{position:relative;aspect-ratio:4/3;border-radius:20px;background:var(--mint);overflow:hidden;animation:in .5s ease-out}
-.card img{width:100%;height:100%;object-fit:contain;display:block;padding:10px}
-.add{border:2px dashed var(--sage);display:grid;place-items:center;cursor:pointer;color:var(--deep)}
-.add:hover{background:var(--mint2)}
-.add svg{width:40px;height:40px}
-.ctr{position:absolute;inset:0;display:grid;place-items:center}
-.acts{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}
-.acts .ib,.badge{background:rgba(255,255,255,.94);box-shadow:0 2px 10px -4px rgba(91,63,122,.45)}
-.acts .ib:hover{background:#fff;color:#432c5c}
-.badge{position:absolute;left:8px;top:8px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#b7791f}
-.badge svg{width:18px;height:18px}
-.card.bad{background:#faf7fb}.card.bad .ctr{color:#b5534a}
-.card.bad .ctr svg{width:40px;height:40px}
-.spin{width:36px;height:36px;animation:sp 1s linear infinite}
-.spin circle{stroke:var(--sage);stroke-dasharray:44 100}
-.done svg{animation:pop .5s ease-out}
-/* window-wide drop overlay */
-.over{position:fixed;inset:0;z-index:20;background:linear-gradient(135deg,rgba(246,240,250,.92),rgba(253,233,227,.92));backdrop-filter:blur(4px);display:grid;place-items:center;border:4px dashed var(--sage);pointer-events:none;opacity:0;transition:opacity .15s}
-.over.on{opacity:1}
-.over svg{width:96px;height:96px;stroke-width:1.4;color:var(--deep)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px;box-shadow:0 8px 30px -12px rgba(91,63,122,.5);opacity:0;transition:.2s;display:grid;place-items:center;color:#b5534a}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-/* below-the-fold guide: quiet, readable, same palette */
-.seo{width:100%;max-width:760px;margin:72px auto 0;padding-top:40px;border-top:1px solid var(--line);color:#3f2c55;font-size:17px;line-height:1.65}
-.seo h1{font-size:clamp(30px,4.5vw,42px);line-height:1.1;margin:0 0 12px;color:var(--deep);letter-spacing:-.01em;text-wrap:balance}
-.seo h2{font-size:22px;line-height:1.25;margin:44px 0 12px;color:var(--deep)}
-.seo .lead{font-size:19px;color:#6a5283;margin:0}
-.seo ol.steps{padding-left:1.3em}.seo ol.steps li{margin:8px 0;padding-left:4px}
-.seo ul.ticks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 24px}
-.seo ul.ticks li{background:var(--mint);border-radius:14px;padding:14px 16px}
-.seo table{width:100%;border-collapse:collapse;font-size:16px}
-.seo th,.seo td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
-.seo th{font-weight:600;background:var(--mint)}
-.seo .scroll{overflow-x:auto}
-.seo .small{font-size:15px;color:#7a6390}
-.seo details{border-bottom:1px solid var(--line)}
-.seo summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:44px;list-style-position:outside}
-.seo details p{margin:0 0 16px}
-.seo .foot{margin-top:56px;font-size:14px;color:#86719b}
-.seo a{color:var(--deep)}
-.logo{position:absolute;left:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--deep);border-radius:12px;padding:4px 6px 4px 0}
-.logo svg{width:36px;height:36px;flex:none}
-.logo span{font:800 23px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.03em}
-.logo b{color:#f08f7a;font-weight:800}
-.logo:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
-@media(max-width:1020px){.logo{position:static;transform:none;flex-basis:100%;justify-content:flex-start}}
-.tb[hidden]{display:none}
-.tb{min-width:64px;min-height:52px;padding:6px 10px 5px;border:0;border-radius:16px;background:transparent;color:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;transition:background .15s}
-.tb:hover{background:var(--mint)}.tb[aria-pressed=true]{background:var(--peach);color:#4a2f66}
-.tb:disabled{opacity:.35;cursor:default;background:transparent}
-.tb:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
-.tb small,.sl small{font:600 11px/1.1 system-ui,sans-serif;letter-spacing:.01em;white-space:nowrap;color:var(--deep)}
-@keyframes in{from{opacity:0;transform:scale(.97)}}
-@keyframes sp{to{transform:rotate(360deg)}}
-@keyframes pop{from{transform:scale(.6)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(max-width:600px){.top{top:8px}.pill{flex-wrap:wrap;justify-content:center}input[type=range]{width:90px}.drop{border-radius:24px;min-height:55vh}}
-</style>
+<meta name="twitter:image:alt" content="NEF2JPG: free Nikon RAW tools in your browser">
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -165,424 +48,199 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events
   <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></symbol>
   <symbol id="i-zip" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V9M10 13h4"/></symbol>
   <symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6 7l1 12.5A1.5 1.5 0 0 0 8.5 21h7a1.5 1.5 0 0 0 1.5-1.5L18 7"/></symbol>
-  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><path d="M12 11.5v5M9.5 14h5"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
-  <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6.5 4h11L21 9.5 12 20 3 9.5z"/><path d="M3 9.5h18M12 20 9 9.5 12 4l3 5.5z"/></symbol>
-  <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l6.5-6.5M3.5 20.5 10 14"/></symbol>
-  <symbol id="i-q" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.8"/><path d="m21 16-5-5-9 9"/></symbol>
-  <symbol id="i-size" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
   <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5M12 17.5v.01"/></symbol>
   <symbol id="i-broken" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
   <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><path d="M12 11.5v5M9.5 14h5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/></symbol>
+  <symbol id="i-zipf" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M11 5h1.5M11 8h1.5M11 11h1.5"/><rect x="10" y="14" width="3.5" height="3.5" rx=".8"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-pinoff" viewBox="0 0 24 24"><path d="M9.3 4.6A6 6 0 0 1 18 10c0 1.6-.6 3.2-1.4 4.6M14.2 17.8C13 19.4 12 20.5 12 20.5S6 15 6 10c0-.7.1-1.3.3-1.9"/><path d="M3 3l18 18"/></symbol>
+  <symbol id="i-copyr" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.6a3.6 3.6 0 1 0 0 4.8"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5s6 6.2 6 10.5a6 6 0 0 1-12 0c0-4.3 6-10.5 6-10.5z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L18.5 9.5a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7.5V19l-4 2v-8.5z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></symbol>
+  <symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
 </svg>
 
-<main>
-  <div class="top">
-    <a class="logo" href="/" aria-label="NEF2JPG home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ecdff5"/><rect x="12" y="16" width="40" height="32" rx="5" fill="none" stroke="#5b3f7a" stroke-width="4"/><circle cx="25" cy="27" r="4" fill="#f08f7a"/><path d="M14 44l12-11 8 7 6-5 10 9" fill="none" stroke="#5b3f7a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>NEF<b>2</b>JPG</span></a>
-    <div class="pill" role="toolbar" aria-label="Output settings">
-      <button type="button" class="tb" id="m-orig" title="Original quality, no recompression"><svg class="i" aria-hidden="true"><use href="#i-gem"/></svg><small>Original</small></button>
-      <button type="button" class="tb" id="m-re" title="Resize and compress"><svg class="i" aria-hidden="true"><use href="#i-shrink"/></svg><small>Resize</small></button>
-      <label class="sl" id="re1" hidden><span class="slr"><svg class="i" aria-hidden="true"><use href="#i-q"/></svg><input type="range" id="q" min="60" max="100" step="1" aria-label="JPEG quality"></span><small id="qL">Quality</small></label>
-      <label class="sl" id="re2" hidden><span class="slr"><svg class="i" aria-hidden="true"><use href="#i-size"/></svg><input type="range" id="max" min="0" max="5" step="1" aria-label="Maximum long edge"></span><small id="mL">Size</small></label>
+<main class="app">
+  <header class="head">
+    <a class="logo" href="./" aria-label="NEF2JPG home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ecdff5"/><rect x="12" y="16" width="40" height="32" rx="5" fill="none" stroke="#5b3f7a" stroke-width="4"/><circle cx="25" cy="27" r="4" fill="#f08f7a"/><path d="M14 44l12-11 8 7 6-5 10 9" fill="none" stroke="#5b3f7a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>NEF<b>2</b>JPG</span></a>
+    <nav class="tools" aria-label="Tools"><a href="./" aria-current="page">Converter</a><a href="nikon-shutter-count/">Shutter count</a><a href="nef-exif-viewer/">EXIF viewer</a><a href="nef-to-jpg-for-unsplash/">For Unsplash & stock</a></nav>
+  </header>
+
+  <div class="frame">
+    <div class="bar top">
+      <div class="grp" role="toolbar" aria-label="Output">
+        <button type="button" class="tb wide" id="presetB" data-pop="pPreset" aria-haspopup="dialog" aria-expanded="false" title="Choose an output preset"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg><small id="presetL">Original</small></button>
+        <span class="sum" id="sum"></span>
+        <span id="custom" hidden style="display:flex;align-items:stretch">
+          <span class="seg" id="fmt" role="group" aria-label="Format"><button type="button" data-f="jpg">JPG</button><button type="button" data-f="webp">WebP</button><button type="button" data-f="avif">AVIF</button></span>
+          <label class="sl"><span class="slr"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg><input type="range" id="q" min="60" max="100" step="1" aria-label="Quality"></span><small id="qL">Quality</small></label>
+          <label class="sl"><span class="slr"><svg class="i" aria-hidden="true"><use href="#i-zoom"/></svg><input type="range" id="max" min="0" max="6" step="1" aria-label="Maximum long edge"></span><small id="mL">Full size</small></label>
+        </span>
+      </div>
     </div>
-    <div class="pill">
-      <button type="button" class="tb" id="addDir" title="Add a whole folder of NEF files"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg><small>Folder</small></button>
-      <button type="button" class="tb" id="all" title="Download all as ZIP" disabled><svg class="i" aria-hidden="true"><use href="#i-zip"/></svg><small>Download all</small></button>
-      <button type="button" class="tb" id="clear" title="Clear all" disabled><svg class="i" aria-hidden="true"><use href="#i-bin"/></svg><small>Clear</small></button>
+
+    <div class="side left">
+      <div class="grp" role="toolbar" aria-label="Add photos">
+        <button type="button" class="tb" id="bFiles" title="Add NEF or NRW files"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg><small>Files</small></button>
+        <button type="button" class="tb" id="bDir" title="Add a whole folder, including subfolders"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg><small>Folder</small></button>
+        <button type="button" class="tb" id="bZip" title="Add a ZIP of NEF files"><svg class="i" aria-hidden="true"><use href="#i-zipf"/></svg><small>ZIP</small></button>
+      </div>
+    </div>
+
+    <div class="boxwrap">
+      <section class="box empty" id="box" tabindex="0" role="button" aria-label="Drop NEF files, folders or ZIPs, or click to choose files">
+        <div id="empty"><div class="disc"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg></div><p class="hint">Drop NEF files, folders or ZIPs</p></div>
+        <div class="grid" id="grid" hidden aria-live="polite"></div>
+      </section>
+    </div>
+
+    <div class="side right">
+      <div class="grp" role="toolbar" aria-label="Photo details">
+        <button type="button" class="tb" id="cam" aria-pressed="true" title="Keep shutter speed, aperture, ISO, lens and date in the JPG"><svg class="i" aria-hidden="true"><use href="#i-cam"/></svg><small>Camera info</small></button>
+        <button type="button" class="tb" id="gps" aria-pressed="true" title="Remove GPS location from downloaded photos"><svg class="i" aria-hidden="true"><use href="#i-pinoff"/></svg><small>No location</small></button>
+        <button type="button" class="tb" id="cr" data-pop="pCr" aria-haspopup="dialog" aria-expanded="false" title="Add your name and copyright"><svg class="i" aria-hidden="true"><use href="#i-copyr"/></svg><small>Copyright</small></button>
+        <button type="button" class="tb" id="wmB" data-pop="pWm" aria-haspopup="dialog" aria-expanded="false" title="Add a visible watermark"><svg class="i" aria-hidden="true"><use href="#i-drop"/></svg><small>Watermark</small></button>
+        <button type="button" class="tb" id="ren" data-pop="pRen" aria-haspopup="dialog" aria-expanded="false" title="Rename files and keep folders"><svg class="i" aria-hidden="true"><use href="#i-pen"/></svg><small>Rename</small></button>
+      </div>
+    </div>
+
+    <div class="bar bottom">
+      <div class="grp" role="toolbar" aria-label="Review and download">
+        <button type="button" class="tb" id="view" disabled title="Open the viewer to rate, pick and inspect"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg><small>View &amp; rate</small></button>
+        <button type="button" class="tb" id="filt" data-pop="pFilter" aria-haspopup="dialog" aria-expanded="false" title="Show only some photos"><svg class="i" aria-hidden="true"><use href="#i-filter"/></svg><small id="filterL">Show all</small></button>
+        <button type="button" class="tb" id="sharp" disabled title="In each burst, pick the sharpest photo and reject the rest"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg><small>Sharpest</small></button>
+        <button type="button" class="tb" id="xmp" disabled title="Save ratings as XMP sidecars for Lightroom, Capture One and Bridge"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><small>Ratings (XMP)</small></button>
+        <button type="button" class="tb wide" id="all" disabled title="Download the shown photos as one ZIP"><svg class="i" aria-hidden="true"><use href="#i-zip"/></svg><small>Download all</small></button>
+        <button type="button" class="tb" id="clear" disabled title="Remove all photos"><svg class="i" aria-hidden="true"><use href="#i-bin"/></svg><small>Clear</small></button>
+      </div>
     </div>
   </div>
 
-  <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose or drop NEF files, folders or ZIPs" title="Drop NEF files, folders or ZIPs anywhere">
-    <div class="disc"><svg class="i"><use href="#i-up"/></svg></div>
-  </div>
-  <div class="grid" id="grid" aria-live="polite"></div>
   <input type="file" id="file" accept=".nef,.NEF,.nrw,.NRW,.zip,.ZIP,application/zip" multiple aria-label="Choose NEF or ZIP files">
-  <input type="file" id="dir" webkitdirectory multiple aria-label="Choose a folder of NEF files">
+  <input type="file" id="dir" webkitdirectory multiple aria-label="Choose a folder">
+  <input type="file" id="zipIn" accept=".zip,.ZIP,application/zip" multiple aria-label="Choose ZIP files">
+
 <article class="seo" id="guide">
   <h1>NEF to JPG converter</h1>
-  <p class="lead">Convert Nikon NEF and NRW RAW photos to full-resolution JPG files, free and right in your browser. Nothing is uploaded, there's no sign-up, and you can convert a whole shoot at once and save it as one ZIP.</p>
-
-  <section aria-labelledby="how">
-    <h2 id="how">How to convert NEF to JPG</h2>
-    <ol class="steps">
-      <li><strong>Add your NEF files.</strong> Drag files, a whole folder or a ZIP anywhere onto this page, or tap the upload button to choose them.</li>
-      <li><strong>Pick the output.</strong> Keep <em>original quality</em> for the full-size JPEG, or switch to <em>resize and compress</em> to set quality and maximum size.</li>
-      <li><strong>Download.</strong> Save each JPG, or press <em>Download all</em> to get every photo in one ZIP file.</li>
-    </ol>
-  </section>
+  <p class="lead">Convert Nikon NEF and NRW RAW photos to full-resolution JPG files, free and right in your browser. Nothing is uploaded and there’s no sign-up. Add single files, whole folders or ZIPs, then cull, rename, watermark and download the lot in one ZIP.</p>
+  <section aria-labelledby="steps"><h2 id="steps">How it works</h2><ol class="steps"><li><strong>Add your NEF files.</strong> Drag NEF or NRW files, a folder or a ZIP onto the page, or use the Files, Folder or ZIP buttons.</li><li><strong>Choose the output.</strong> Pick a preset such as Original, Unsplash or Instagram, and decide whether to keep camera details, remove location, add copyright or a watermark.</li><li><strong>Review and download.</strong> Optionally rate and pick photos in the viewer, then download each JPG or press Download all for one ZIP.</li></ol></section>
 
   <section aria-labelledby="why">
-    <h2 id="why">Why use this converter</h2>
+    <h2 id="why">Everything around the drop box</h2>
     <ul class="ticks">
-      <li><strong>Private.</strong> Your photos are processed on your own device and never sent to a server.</li>
-      <li><strong>Full resolution.</strong> Most Nikon cameras store a full-size JPEG inside every NEF; this tool saves it without recompressing.</li>
-      <li><strong>True camera colours.</strong> Your Picture Control, white balance and lens corrections are already applied.</li>
-      <li><strong>Folders and ZIPs.</strong> Drop a whole shoot folder or a ZIP of NEFs. Subfolders are searched and other files are skipped.</li>
-      <li><strong>Batch download.</strong> Convert hundreds of files at once and download them together in one ZIP.</li>
-      <li><strong>Correct rotation.</strong> Portrait shots stay upright.</li>
-      <li><strong>Works everywhere.</strong> Windows, Mac, Linux, ChromeOS, iPhone, iPad and Android. Nothing to install.</li>
+      <li><strong>Private.</strong> Photos are processed on your own device and never sent to a server.</li>
+      <li><strong>Full resolution.</strong> Most Nikon cameras store a full-size JPEG inside every NEF; the Original preset saves it without recompressing.</li>
+      <li><strong>Camera details kept.</strong> Shutter speed, aperture, ISO, lens, date and serial are copied into each JPG. GPS location is removed unless you switch it back on.</li>
+      <li><strong>Presets.</strong> One click for Unsplash, Pexels, Adobe Stock, Shutterstock, Instagram 4:5 or a 2048 px WebP for the web, with warnings when a photo is too small.</li>
+      <li><strong>Copyright and watermark.</strong> Write your name and copyright into every file, and add a visible watermark if you want one.</li>
+      <li><strong>Rename.</strong> Turn <code>DSC_0042</code> into <code>2026-11-24_Z8_0042</code> using date, time, camera, number, stars or shutter count, and keep your folders in the ZIP.</li>
+      <li><strong>Cull fast.</strong> Full-screen viewer with 100% zoom, star ratings, pick and reject, histogram and clipping warnings.</li>
+      <li><strong>Bursts.</strong> Similar shots taken within a second are grouped, and one click picks the sharpest.</li>
+      <li><strong>Lightroom-ready.</strong> Save your ratings as XMP sidecars that Lightroom Classic, Capture One and Bridge can read.</li>
     </ul>
   </section>
-
   <section aria-labelledby="stock">
-    <h2 id="stock">Upload Nikon photos to Unsplash, Pexels and stock sites</h2>
-    <p>Photo libraries only take JPEGs, not RAW files. Convert your NEFs here, keep original quality, and check each site's minimum size:</p>
-    <div class="scroll">
-      <table>
-        <thead><tr><th scope="col">Site</th><th scope="col">Format</th><th scope="col">Minimum size</th></tr></thead>
-        <tbody>
-          <tr><td>Unsplash</td><td>JPG</td><td>5 MP</td></tr>
-          <tr><td>Pexels</td><td>JPEG</td><td>4 MP (2592 × 1520)</td></tr>
-          <tr><td>Adobe Stock</td><td>JPEG, sRGB</td><td>4 MP, up to 100 MP and 45 MB</td></tr>
-          <tr><td>Shutterstock</td><td>JPEG</td><td>4 MP, up to 50 MB</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small">Tip: set your camera's colour space to sRGB so colours look right on the web. If you resize, keep the long edge at 3000 px or more to stay above the minimums.</p>
+    <h2 id="stock">Ready for Unsplash, Pexels and stock sites</h2>
+    <p>Photo libraries take JPEGs, not RAW files. Choose the matching preset and the converter checks each photo’s size for you:</p>
+    <div class="scroll"><table>
+  <thead><tr><th scope="col">Site</th><th scope="col">Format</th><th scope="col">Size rules</th><th scope="col">Preset</th></tr></thead>
+  <tbody>
+    <tr><td>Unsplash</td><td>JPG</td><td>At least 5 MP</td><td>Unsplash</td></tr>
+    <tr><td>Pexels</td><td>JPEG</td><td>At least 4 MP (2592 × 1520)</td><td>Pexels</td></tr>
+    <tr><td>Adobe Stock</td><td>JPEG, sRGB</td><td>4–100 MP, up to 45 MB</td><td>Adobe Stock</td></tr>
+    <tr><td>Shutterstock</td><td>JPEG</td><td>At least 4 MP, up to 50 MB</td><td>Shutterstock</td></tr>
+  </tbody>
+</table></div>
+    <p class="small">More detail in the <a href="nef-to-jpg-for-unsplash/">guide to uploading Nikon photos to Unsplash and stock sites</a>.</p>
   </section>
-
   <section aria-labelledby="cams">
     <h2 id="cams">Works with Nikon DSLR, Z mirrorless and Coolpix files</h2>
-    <p>NEF is the RAW format used by Nikon DSLRs such as the D3500, D5600, D7500, D750, D780 and D850, and by Z-series mirrorless cameras such as the Z 5, Z 6, Z 7, Z 8, Z 9, Z f, Z fc and Z 50. Some Coolpix compacts save NRW files, which are supported too. If a camera only stored a small preview, the converter shows a warning on that photo.</p>
+    <p>NEF is the RAW format used by Nikon DSLRs such as the D3500, D5600, D7500, D750, D780 and D850, and by Z-series mirrorless cameras such as the Z 5, Z 6, Z 7, Z 8, Z 9, Z f, Z fc and Z 50. Some Coolpix compacts save NRW files, which are supported too. Open any photo in the viewer to see whether your camera stored a full-size JPEG.</p>
   </section>
-
-  <section aria-labelledby="faq">
-    <h2 id="faq">Frequently asked questions</h2>
-    <details><summary>Can I convert a whole folder or a ZIP of NEF files?</summary><p>Yes. Drop a folder or a ZIP file onto the page, or use the Folder button. The converter finds every NEF and NRW file inside, including subfolders, and skips everything else. ZIPs are unpacked in your browser.</p></details>
-    <details><summary>Is this NEF to JPG converter free?</summary><p>Yes. It is free with no sign-up, no watermark and no limit on the number of files.</p></details>
-    <details><summary>Are my photos uploaded to a server?</summary><p>No. The conversion runs in your browser, so your NEF files and JPGs never leave your device.</p></details>
-    <details><summary>Will the JPG be full resolution?</summary><p>Usually, yes. Most Nikon DSLRs and Z-series mirrorless cameras store a full-size JPEG inside every NEF, and the converter saves that image. Some older models and Coolpix NRW files only store a smaller preview; the converter flags these.</p></details>
-    <details><summary>Will the colours match my camera?</summary><p>Yes. The JPG is the image your camera already processed, with your Picture Control, white balance and lens corrections, so it looks like the photo on your camera's screen.</p></details>
-    <details><summary>Can I upload the JPGs to Unsplash, Pexels or Adobe Stock?</summary><p>Yes. Those sites accept JPEG only and need at least 4–5 megapixels. Keep original quality to send the full-size photo.</p></details>
-    <details><summary>Does it work on iPhone, iPad and Android?</summary><p>Yes, in any modern mobile browser. Very large photos are best saved in original-quality mode on phones.</p></details>
-    <details><summary>Can I change exposure or white balance?</summary><p>No. This tool extracts the camera's JPEG. To re-develop the RAW data, use a RAW editor such as Nikon NX Studio, Lightroom, Capture One or darktable.</p></details>
-  </section>
-
+  <section aria-labelledby="faq"><h2 id="faq">Frequently asked questions</h2><details><summary>Are my photos uploaded to a server?</summary><p>No. Everything runs in your browser, so your NEF files and JPGs never leave your device.</p></details><details><summary>Is it free?</summary><p>Yes. It&#x27;s free with no sign-up, no watermark of ours and no limit on the number of files.</p></details><details><summary>Will the JPG be full resolution?</summary><p>Usually, yes. Most Nikon DSLRs and Z-series cameras store a full-size JPEG inside every NEF, and the Original preset saves it untouched. The viewer shows the embedded size next to the sensor size, and small previews are flagged.</p></details><details><summary>Does it keep EXIF data like shutter speed and lens?</summary><p>Yes, when Camera info is switched on (the default). Exposure, ISO, lens, focal length, date and camera serial are written into each JPG. GPS location is removed unless you turn off No location.</p></details><details><summary>Can I convert a whole folder or a ZIP of NEF files?</summary><p>Yes. Drop a folder or ZIP onto the page, or use the Folder or ZIP buttons. Every NEF and NRW file inside is found, including subfolders, and other files are skipped.</p></details><details><summary>Can I rate photos and send the ratings to Lightroom?</summary><p>Yes. Open the viewer to give stars or pick and reject, then press Ratings (XMP) to download sidecar files. Put them next to your NEFs and use Read Metadata from Files in Lightroom Classic.</p></details><details><summary>How do I check my Nikon shutter count?</summary><p>Open a NEF in the viewer: the shutter count is shown at the top of the details when the camera recorded it. There’s also a dedicated shutter count page.</p></details><details><summary>Can I change exposure or white balance?</summary><p>No. This tool uses the JPEG your camera already processed. To re-develop the RAW data, use a RAW editor such as Nikon NX Studio, Lightroom, Capture One or darktable.</p></details></section>
   <footer class="foot">
+    <nav aria-label="More tools"><a href="./">Converter</a><a href="nikon-shutter-count/">Shutter count</a><a href="nef-exif-viewer/">EXIF viewer</a><a href="nef-to-jpg-for-unsplash/">For Unsplash & stock</a><a href="#privacy">Privacy</a></nav>
     <p id="privacy"><strong>Privacy.</strong> Photos never leave your device. To count visits, this site records anonymous, cookie-free statistics: the page, approximate location from your network, device type and browser. Your IP address is not stored.</p>
     <p>© <span id="yr">2026</span> NEF2JPG · Not affiliated with Nikon Corporation. Nikon is a trademark of its owner.</p>
   </footer>
 </article>
 </main>
+
+<div class="pop" id="pPreset" hidden role="dialog" aria-label="Output preset"><h3>Output</h3><div class="list"></div></div>
+<div class="pop" id="pFilter" hidden role="dialog" aria-label="Show"><h3>Show</h3><div class="list"></div></div>
+<div class="pop" id="pCr" hidden role="dialog" aria-label="Copyright">
+  <h3>Your name and copyright</h3>
+  <label for="artist">Photographer</label><input type="text" id="artist" autocomplete="name" placeholder="Your name">
+  <label for="copyright">Copyright notice</label><input type="text" id="copyright" placeholder="© 2026 Your name">
+  <div class="row" style="margin-top:8px"><button type="button" class="chip" id="crYear">Fill in © this year</button></div>
+  <p class="note">Written into every JPG’s details. Saved on this device only.</p>
+</div>
+<div class="pop" id="pWm" hidden role="dialog" aria-label="Watermark">
+  <h3>Watermark</h3>
+  <label class="sw">Add a watermark <input type="checkbox" id="wmOn"></label>
+  <label for="wmText">Text</label><input type="text" id="wmText" placeholder="© Your name">
+  <label>Position</label>
+  <div class="pos" id="wmPos" role="group" aria-label="Position">
+    <button type="button" data-p="tl" aria-label="Top left"></button><button type="button" data-p="tc" aria-label="Top centre"></button><button type="button" data-p="tr" aria-label="Top right"></button>
+    <button type="button" data-p="ml" aria-label="Middle left"></button><button type="button" data-p="mc" aria-label="Centre"></button><button type="button" data-p="mr" aria-label="Middle right"></button>
+    <button type="button" data-p="bl" aria-label="Bottom left"></button><button type="button" data-p="bc" aria-label="Bottom centre"></button><button type="button" data-p="br" aria-label="Bottom right"></button>
+  </div>
+  <label for="wmSize">Size</label><input type="range" id="wmSize" min="1" max="10" step="0.5">
+  <label for="wmOp">Opacity</label><input type="range" id="wmOp" min="20" max="100" step="5">
+  <p class="note">Watermarked photos are re-saved as JPG (95% quality with the Original preset).</p>
+</div>
+<div class="pop" id="pRen" hidden role="dialog" aria-label="Rename">
+  <h3>Rename files</h3>
+  <label for="pattern">Pattern</label><input type="text" id="pattern" spellcheck="false" autocomplete="off">
+  <div class="row" id="tokens" style="margin-top:8px">
+    <button type="button" class="chip" data-t="{name}">name</button><button type="button" class="chip" data-t="{date}">date</button><button type="button" class="chip" data-t="{time}">time</button>
+    <button type="button" class="chip" data-t="{camera}">camera</button><button type="button" class="chip" data-t="{seq}">number</button><button type="button" class="chip" data-t="{rating}">stars</button><button type="button" class="chip" data-t="{shutter}">shutter count</button>
+  </div>
+  <p class="note">Example: <b id="renEx"></b></p>
+  <label class="sw" style="margin-top:12px">Keep folders in the ZIP <input type="checkbox" id="keepDirs"></label>
+  <div class="row"><button type="button" class="chip" id="renReset">Reset to original names</button></div>
+</div>
+
+<div class="vw" id="vw" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="stage" id="stage"><img id="vImg" alt=""><img id="vMask" class="mask" alt="" hidden>
+    <div class="vbar">
+      <button type="button" class="tb" id="vPrev" title="Previous (←)"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg><small>Previous</small></button>
+      <button type="button" class="tb" id="vZoom" title="Zoom to 100% (Z)"><svg class="i" aria-hidden="true"><use href="#i-zoom"/></svg><small>100%</small></button>
+      <button type="button" class="tb" id="vClip" title="Show blown highlights and crushed shadows (C)"><svg class="i" aria-hidden="true"><use href="#i-contrast"/></svg><small>Clipping</small></button>
+      <button type="button" class="tb" id="vNext" title="Next (→)"><svg class="i" aria-hidden="true"><use href="#i-right"/></svg><small>Next</small></button>
+    </div>
+  </div>
+  <aside class="side-p">
+    <div class="vh"><div><h2 id="vName"></h2><div class="cnt" id="vCnt"></div></div><button type="button" class="ib" id="vClose" aria-label="Close viewer" title="Close (Esc)"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="rate" id="vStars" role="group" aria-label="Star rating">
+      <button type="button" class="st" data-n="1" aria-label="1 star">★</button><button type="button" class="st" data-n="2" aria-label="2 stars">★</button><button type="button" class="st" data-n="3" aria-label="3 stars">★</button><button type="button" class="st" data-n="4" aria-label="4 stars">★</button><button type="button" class="st" data-n="5" aria-label="5 stars">★</button>
+    </div>
+    <div class="flag"><button type="button" class="pk" id="vPick" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg>Pick</button><button type="button" class="rj" id="vRej" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>Reject</button></div>
+    <dl class="det" id="vDet"></dl>
+    <div class="sec">Histogram</div>
+    <canvas class="hist" id="vHist" aria-label="Histogram"></canvas>
+    <div class="clipline" id="vClipL"></div>
+    <div class="vact"><button type="button" class="go" id="vDl">Download</button><button type="button" id="vCopy">Copy details</button></div>
+    <div class="keys"><kbd>←</kbd> <kbd>→</kbd> browse · <kbd>1</kbd>–<kbd>5</kbd> stars · <kbd>0</kbd> clear · <kbd>P</kbd> pick · <kbd>X</kbd> reject · <kbd>U</kbd> unflag · <kbd>Z</kbd> zoom · <kbd>C</kbd> clipping · <kbd>Esc</kbd> close</div>
+  </aside>
+</div>
+
 <div class="over" id="over" aria-hidden="true"><svg class="i"><use href="#i-up"/></svg></div>
-<div class="toast" id="toast" role="status" aria-live="polite"><svg class="i"><use href="#i-warn"/></svg><span class="sr" id="toastT"></span></div>
-
-<script>
-{
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const items=[];let seq=0,dl=null,chain=Promise.resolve();
-const SIZES=[0,6000,4000,3000,2048,1600];
-const opt={mode:'orig',q:90,max:0};
-try{Object.assign(opt,JSON.parse(localStorage.getItem('nef2jpg')||'{}'))}catch(e){}
-if(!SIZES.includes(+opt.max))opt.max=0;
-const saveOpt=()=>{try{localStorage.setItem('nef2jpg',JSON.stringify(opt))}catch(e){}};
-
-/* ---------- JPEG + TIFF parsing ---------- */
-function jpegInfo(u,o){
-  if(u[o]!==0xFF||u[o+1]!==0xD8)return null;
-  let p=o+2,w=0,h=0,sof=0;const N=u.length;
-  while(p+4<=N){
-    if(u[p]!==0xFF)return null;
-    const m=u[p+1];
-    if(m===0xFF){p++;continue}
-    if(m===0xD9)return w?{w,h,sof,end:p+2}:null;
-    const L=(u[p+2]<<8)|u[p+3];
-    if(m>=0xC0&&m<=0xCF&&m!==0xC4&&m!==0xC8&&m!==0xCC){sof=m;h=(u[p+5]<<8)|u[p+6];w=(u[p+7]<<8)|u[p+8]}
-    p+=2+L;
-    if(m===0xDA){ // entropy data: find next real marker
-      while(p+1<N&&!(u[p]===0xFF&&u[p+1]!==0&&(u[p+1]<0xD0||u[p+1]>0xD7)))p++;
-      if(p+1>=N)return w?{w,h,sof,end:N}:null;
-    }
-  }
-  return null;
-}
-const okSof=i=>i&&i.w>0&&(i.sof===0xC0||i.sof===0xC1||i.sof===0xC2);
-
-function extract(buf){
-  const u=new Uint8Array(buf),dv=new DataView(buf),N=u.length;
-  const meta={orient:1,make:'',model:''},cands=[];
-  let le=null;
-  if(dv.getUint16(0)===0x4949)le=true;else if(dv.getUint16(0)===0x4D4D)le=false;
-  if(le!==null&&dv.getUint16(2,le)===42){
-    const g16=o=>dv.getUint16(o,le),g32=o=>dv.getUint32(o,le),seen=new Set();
-    const str=(o,n)=>{let s='';for(let i=0;i<n&&o+i<N&&u[o+i];i++)s+=String.fromCharCode(u[o+i]);return s.trim()};
-    const add=(off,len)=>{if(off>0&&off+2<N){const i=jpegInfo(u,off);if(okSof(i))cands.push({off,end:Math.min(i.end,len?off+len:i.end,N),w:i.w,h:i.h})}};
-    const walk=(off,depth,first)=>{
-      while(off&&off+2<N&&!seen.has(off)&&depth<6){
-        seen.add(off);
-        let next=0;
-        try{
-          const n=g16(off);if(n>2000)return;
-          const t={};
-          for(let i=0;i<n;i++){
-            const e=off+2+i*12,tag=g16(e),type=g16(e+2),cnt=g32(e+4);
-            const sz=[0,1,1,2,4,8,1,1,2,4,8,4,8,4][type]||1,vo=sz*cnt>4?g32(e+8):e+8,v=[];
-            if(type===3)for(let k=0;k<Math.min(cnt,32);k++)v.push(g16(vo+k*2));
-            else if(type===4||type===13)for(let k=0;k<Math.min(cnt,32);k++)v.push(g32(vo+k*4));
-            t[tag]={v,vo,cnt};
-          }
-          if(first){
-            if(t[0x112])meta.orient=t[0x112].v[0]||1;
-            if(t[0x10F])meta.make=str(t[0x10F].vo,t[0x10F].cnt);
-            if(t[0x110])meta.model=str(t[0x110].vo,t[0x110].cnt);
-          }
-          if(t[0x201]&&t[0x202])add(t[0x201].v[0],t[0x202].v[0]);
-          if(t[0x111]&&t[0x117]&&t[0x111].v.length===1&&t[0x103]&&[6,7].includes(t[0x103].v[0]))add(t[0x111].v[0],t[0x117].v[0]);
-          if(t[0x14A])for(const s of t[0x14A].v)walk(s,depth+1,false);
-          next=g32(off+2+n*12);
-        }catch(e){return}
-        off=next;first=false;
-      }
-    };
-    walk(dv.getUint32(4,le),0,true);
-  }
-  if(!cands.length){ // fallback: scan the file for embedded JPEGs
-    for(let i=0,hits=0;i<N-3&&hits<40;i++){
-      if(u[i]===0xFF&&u[i+1]===0xD8&&u[i+2]===0xFF){hits++;const j=jpegInfo(u,i);if(okSof(j)){cands.push({off:i,end:j.end,w:j.w,h:j.h});i=j.end-1}}
-    }
-  }
-  if(!cands.length)throw new Error('No JPEG found inside this file. It may not be a Nikon raw file.');
-  cands.sort((a,b)=>b.w*b.h-a.w*a.h||(b.end-b.off)-(a.end-a.off));
-  const c=cands[0];
-  return {jpeg:u.slice(c.off,c.end),w:c.w,h:c.h,...meta};
-}
-function hasExif(j){
-  let p=2;
-  while(p+6<j.length&&j[p]===0xFF){const m=j[p+1];if(m===0xDA)break;if(m===0xE1&&j[p+4]===0x45&&j[p+5]===0x78)return true;p+=2+((j[p+2]<<8)|j[p+3])}
-  return false;
-}
-function withOrient(j,o){
-  if(o<2||o>8||hasExif(j))return j;
-  const seg=[0xFF,0xE1,0,0x22,0x45,0x78,0x69,0x66,0,0,0x4D,0x4D,0,0x2A,0,0,0,8,0,1,0x01,0x12,0,3,0,0,0,1,0,o,0,0,0,0,0,0];
-  const out=new Uint8Array(j.length+seg.length);
-  out.set(j.subarray(0,2));out.set(seg,2);out.set(j.subarray(2),2+seg.length);return out;
-}
-function draw(bmp,o,maxEdge){
-  let w=bmp.width,h=bmp.height;const s=maxEdge&&Math.max(w,h)>maxEdge?maxEdge/Math.max(w,h):1;
-  w=Math.round(w*s);h=Math.round(h*s);
-  const c=document.createElement('canvas'),sw=o>=5&&o<=8;c.width=sw?h:w;c.height=sw?w:h;
-  const x=c.getContext('2d');
-  const T={2:[-1,0,0,1,w,0],3:[-1,0,0,-1,w,h],4:[1,0,0,-1,0,h],5:[0,1,1,0,0,0],6:[0,1,-1,0,h,0],7:[0,-1,-1,0,h,w],8:[0,-1,1,0,0,w]}[o];
-  if(T)x.transform(...T);
-  x.imageSmoothingQuality='high';x.drawImage(bmp,0,0,w,h);return c;
-}
-const toBlob=(c,q)=>new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('This image is too large for your browser to re-encode. Use Original quality.')),'image/jpeg',q));
-const orientOf=it=>hasExif(it.jpeg)?1:it.orient;
-
-async function process(it){
-  try{
-    const r=extract(await it.file.arrayBuffer());
-    Object.assign(it,r);it.file=null;
-    const bmp=await createImageBitmap(new Blob([it.jpeg],{type:'image/jpeg'}));
-    it.thumb=URL.createObjectURL(await toBlob(draw(bmp,orientOf(it),640),.82));
-    bmp.close&&bmp.close();
-    it.status='done';
-  }catch(e){it.status='error';it.err=e.message||'Could not read this file.';it.file=null}
-  render();
-}
-async function build(it){
-  if(opt.mode==='orig')return new Blob([withOrient(it.jpeg,it.orient)],{type:'image/jpeg'});
-  const bmp=await createImageBitmap(new Blob([it.jpeg],{type:'image/jpeg'}));
-  const b=await toBlob(draw(bmp,orientOf(it),+opt.max),opt.q/100);bmp.close&&bmp.close();return b;
-}
-
-/* ---------- ZIP (store) ---------- */
-const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
-const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
-function zip(files){
-  const enc=new TextEncoder(),parts=[],cen=[],d=new Date();let off=0;
-  const tm=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1),dt=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate();
-  for(const f of files){
-    const n=enc.encode(f.name),c=crc32(f.data),L=f.data.length,h=new DataView(new ArrayBuffer(30)),z=new DataView(new ArrayBuffer(46));
-    [[0,0x04034b50,4],[4,20],[6,0x800],[10,tm],[12,dt],[14,c,4],[18,L,4],[22,L,4],[26,n.length]].forEach(([o,v,s])=>s?h.setUint32(o,v,true):h.setUint16(o,v,true));
-    [[0,0x02014b50,4],[4,20],[6,20],[8,0x800],[12,tm],[14,dt],[16,c,4],[20,L,4],[24,L,4],[28,n.length],[42,off,4]].forEach(([o,v,s])=>s?z.setUint32(o,v,true):z.setUint16(o,v,true));
-    parts.push(h.buffer,n,f.data);cen.push(z.buffer,n);off+=30+n.length+L;
-  }
-  const cs=cen.reduce((a,b)=>a+b.byteLength,0),e=new DataView(new ArrayBuffer(22));
-  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
-  return new Blob([...parts,...cen,e.buffer]);
-}
-
-
-
-/* ---------- UI ---------- */
-const ic=(id,cls='i')=>`<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
-let tt;
-function toast(msg){$('#toastT').textContent=msg;$('#toast').title=msg;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),3200)}
-function render(){
-  const done=items.filter(i=>i.status==='done');
-  $('#drop').hidden=items.length>0;
-  $('#clear').disabled=!items.length;
-  $('#all').disabled=!done.length||!dl;
-  $('#grid').innerHTML=items.map(it=>{
-    const sw=it.orient>=5&&it.orient<=8&&!(it.jpeg&&hasExif(it.jpeg)),W=sw?it.h:it.w,H=sw?it.w:it.h;
-    const tip=it.status==='done'?`${it.out} · ${W}×${H}`:it.status==='error'?`${it.name}: ${it.err}`:it.status==='unzip'?`Unzipping ${it.name}`:it.name;
-    const body=it.status==='done'?`<img src="${it.thumb}" alt="${esc(it.out)}">`:
-      it.status==='error'?`<div class="ctr">${ic('broken')}</div>`:
-      `<div class="ctr"><svg class="spin" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke-width="3" stroke-linecap="round"/></svg></div>`;
-    return `<figure class="card${it.status==='error'?' bad':''}" style="margin:0" title="${esc(tip)}">${body}
-      ${it.status==='done'&&W*H<2e6?`<span class="badge" title="Small embedded preview only">${ic('warn')}</span>`:''}
-      <div class="acts">${it.status==='done'?`<button type="button" class="ib${it.saved?' done':''}" data-dl="${it.id}" aria-label="Download ${esc(it.out)}" title="Download">${ic(it.saved?'ok':'dl')}</button>`:''}
-      ${it.status==='unzip'?'':`<button type="button" class="ib" data-rm="${it.id}" aria-label="Remove ${esc(it.name)}" title="Remove">${ic('x')}</button>`}</div></figure>`;
-  }).join('')+(items.length?`<button type="button" class="add" id="add" aria-label="Add more NEF files" title="Add">${ic('plus')}</button>`:'');
-}
-/* ---------- folders + ZIPs ---------- */
-const isRaw=n=>/\.(nef|nrw)$/i.test(n||'');
-const isZip=f=>/\.zip$/i.test(f.name||'')||/zip/.test(f.type||'');
-const junk=p=>/(^|\/)__MACOSX\//.test(p)||/(^|\/)\._/.test(p);
-async function readZip(file){
-  const tl=Math.min(file.size,65557),tail=new DataView(await file.slice(file.size-tl).arrayBuffer());
-  let e=-1;for(let i=tl-22;i>=0;i--)if(tail.getUint32(i,true)===0x06054b50){e=i;break}
-  if(e<0)throw new Error(`${file.name} isn’t a valid ZIP file`);
-  let count=tail.getUint16(e+10,true),cdSize=tail.getUint32(e+12,true),cdOff=tail.getUint32(e+16,true);
-  const lp=e-20;
-  if((count===0xFFFF||cdSize===0xFFFFFFFF||cdOff===0xFFFFFFFF)&&lp>=0&&tail.getUint32(lp,true)===0x07064b50){
-    const o=Number(tail.getBigUint64(lp+8,true)),z=new DataView(await file.slice(o,o+56).arrayBuffer());
-    count=Number(z.getBigUint64(32,true));cdSize=Number(z.getBigUint64(40,true));cdOff=Number(z.getBigUint64(48,true));
-  }
-  const cd=new DataView(await file.slice(cdOff,cdOff+cdSize).arrayBuffer()),dec=new TextDecoder(),out=[];let p=0;
-  for(let i=0;i<count&&p+46<=cd.byteLength;i++){
-    if(cd.getUint32(p,true)!==0x02014b50)break;
-    const flags=cd.getUint16(p+8,true),method=cd.getUint16(p+10,true),nl=cd.getUint16(p+28,true),xl=cd.getUint16(p+30,true),cl=cd.getUint16(p+32,true);
-    let csize=cd.getUint32(p+20,true),usize=cd.getUint32(p+24,true),loff=cd.getUint32(p+42,true);
-    const name=dec.decode(new Uint8Array(cd.buffer,p+46,nl));
-    for(let x=p+46+nl,xe=x+xl;x+4<=xe;){const id=cd.getUint16(x,true),sz=cd.getUint16(x+2,true);
-      if(id===1){let q=x+4;if(usize===0xFFFFFFFF){usize=Number(cd.getBigUint64(q,true));q+=8}if(csize===0xFFFFFFFF){csize=Number(cd.getBigUint64(q,true));q+=8}if(loff===0xFFFFFFFF)loff=Number(cd.getBigUint64(q,true))}
-      x+=4+sz}
-    out.push({name,flags,method,csize,usize,loff});p+=46+nl+xl+cl;
-  }
-  return out;
-}
-/* A lazy "file" for one ZIP entry: nothing is unpacked until it's converted */
-const zipEntry=(zf,en)=>({name:en.name.split('/').pop(),size:en.usize,async arrayBuffer(){
-  if(en.flags&1)throw new Error('This ZIP is password-protected.');
-  const h=new DataView(await zf.slice(en.loff,en.loff+30).arrayBuffer());
-  if(h.getUint32(0,true)!==0x04034b50)throw new Error('Damaged ZIP entry.');
-  const st=en.loff+30+h.getUint16(26,true)+h.getUint16(28,true),blob=zf.slice(st,st+en.csize);
-  if(en.method===0)return blob.arrayBuffer();
-  if(en.method===8){if(typeof DecompressionStream==='undefined')throw new Error('Update your browser to unzip this file, or unzip it first.');
-    return new Response(blob.stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()}
-  throw new Error('This ZIP uses an unsupported compression method.');
-}});
-async function walk(en,out){
-  if(en.isFile){try{out.push(await new Promise((res,rej)=>en.file(res,rej)))}catch(e){}}
-  else if(en.isDirectory){const r=en.createReader();let b;do{b=await new Promise(res=>r.readEntries(res,()=>res([])));for(const c of b)await walk(c,out)}while(b.length)}
-}
-async function ingest(files){
-  const raws=[],zips=[];
-  for(const f of files){if(!f||!f.size)continue;const path=f.webkitRelativePath||f.name;if(junk(path))continue;if(isZip(f))zips.push(f);else if(isRaw(f.name))raws.push(f)}
-  if(!raws.length&&!zips.length){toast('No NEF files found');return}
-  if(raws.length)addFiles(raws);
-  for(const z of zips){
-    const ph={id:++seq,status:'unzip',name:z.name,out:z.name,orient:1,make:'',model:''};items.push(ph);render();
-    try{
-      const ents=(await readZip(z)).filter(e=>!e.name.endsWith('/')&&isRaw(e.name)&&!junk(e.name)&&e.usize>0);
-      {const i=items.indexOf(ph);if(i>-1)items.splice(i,1)}
-      if(ents.length)addFiles(ents.map(e=>zipEntry(z,e)));else{render();toast(`No NEF files in ${z.name}`)}
-    }catch(err){const i=items.indexOf(ph);if(i>-1)items.splice(i,1);render();toast(err.message||'Couldn’t open that ZIP')}
-  }
-}
-function addFiles(list){
-  list=list.filter(f=>f&&f.size);if(!list.length)return;
-  const names=new Set(items.map(i=>i.out.toLowerCase()));
-  for(const f of list){
-    let base=f.name.replace(/\.(nef|nrw)$/i,'')||'photo',out=base+'.jpg',n=2;
-    while(names.has(out.toLowerCase()))out=`${base}-${n++}.jpg`;
-    names.add(out.toLowerCase());
-    const it={id:++seq,file:f,name:f.name,out,status:'wait',orient:1,make:'',model:''};
-    items.push(it);chain=chain.then(()=>process(it));
-  }
-  if(window.track)track('convert',list.length);
-  render();
-}
-const anchorSave={save:async({filename,data})=>{
-  const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));
-  const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(u),60000);return{status:'saved'};
-}};
-async function doSave(filename,data){
-  try{await dl.save({filename,data});if(window.track)track('download',filename.endsWith('.zip')?items.filter(i=>i.status==='done').length:1);return true}
-  catch(e){const c=e&&e.code;if(c!=='declined')toast(c==='rate_limited'?'A download prompt is already open':c==='host_unavailable'?'Open in a browser to download':'Download failed');return false}
-}
-
-/* window-wide drag and drop */
-const over=$('#over');let depth=0;
-const hasFiles=e=>e.dataTransfer&&[...e.dataTransfer.types].includes('Files');
-window.addEventListener('dragenter',e=>{if(!hasFiles(e))return;e.preventDefault();depth++;over.classList.add('on')});
-window.addEventListener('dragover',e=>{if(!hasFiles(e))return;e.preventDefault();e.dataTransfer.dropEffect='copy'});
-window.addEventListener('dragleave',e=>{if(!hasFiles(e))return;depth=Math.max(0,depth-1);if(!depth)over.classList.remove('on')});
-window.addEventListener('drop',e=>{
-  e.preventDefault();depth=0;over.classList.remove('on');const dt=e.dataTransfer;if(!dt)return;
-  const ents=[...(dt.items||[])].map(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry()).filter(Boolean);
-  if(ents.some(en=>en.isDirectory)){(async()=>{const out=[];for(const en of ents)await walk(en,out);ingest(out)})()}
-  else ingest([...dt.files]);
-});
-
-const file=$('#file'),pick=()=>file.click();
-$('#drop').addEventListener('click',pick);
-$('#drop').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}});
-file.addEventListener('change',()=>{ingest([...file.files]);file.value=''});
-const dir=$('#dir');
-if(!('webkitdirectory' in dir))$('#addDir').hidden=true;
-$('#addDir').addEventListener('click',()=>dir.click());
-dir.addEventListener('change',()=>{ingest([...dir.files]);dir.value=''});
-
-const syncOpt=()=>{
-  $('#m-orig').setAttribute('aria-pressed',opt.mode==='orig');$('#m-re').setAttribute('aria-pressed',opt.mode==='re');
-  $('#re1').hidden=$('#re2').hidden=opt.mode!=='re';
-  const q=$('#q'),m=$('#max'),mi=SIZES.indexOf(+opt.max);
-  q.value=opt.q;q.title=`Quality ${opt.q}%`;q.setAttribute('aria-valuetext',`${opt.q} percent`);
-  m.value=mi;const lab=mi?`${SIZES[mi]} px`:'Full size';m.title=lab;m.setAttribute('aria-valuetext',lab);
-  $('#qL').textContent=`Quality ${opt.q}%`;$('#mL').textContent=lab;
-};
-$('#m-orig').addEventListener('click',()=>{opt.mode='orig';saveOpt();syncOpt()});
-$('#m-re').addEventListener('click',()=>{opt.mode='re';saveOpt();syncOpt()});
-$('#q').addEventListener('input',e=>{opt.q=+e.target.value;saveOpt();syncOpt()});
-$('#max').addEventListener('input',e=>{opt.max=SIZES[+e.target.value]||0;saveOpt();syncOpt()});
-syncOpt();
-
-$('#grid').addEventListener('click',async e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.id==='add')return pick();
-  if(b.dataset.rm){const i=items.findIndex(x=>x.id==b.dataset.rm);if(i>-1){if(items[i].thumb)URL.revokeObjectURL(items[i].thumb);items.splice(i,1);render()}return}
-  const it=items.find(x=>x.id==b.dataset.dl);if(!it||!dl)return;
-  b.disabled=true;b.innerHTML='<svg class="spin" viewBox="0 0 40 40" aria-hidden="true" style="width:22px;height:22px"><circle cx="20" cy="20" r="16" fill="none" stroke-width="4" stroke-linecap="round"/></svg>';
-  try{if(await doSave(it.out,await build(it)))it.saved=true}catch(err){toast(err.message)}
-  render();
-});
-$('#all').addEventListener('click',async()=>{
-  const done=items.filter(i=>i.status==='done');if(!done.length||!dl)return;
-  const b=$('#all');b.disabled=true;
-  try{
-    const files=[];
-    for(const it of done)files.push({name:it.out,data:new Uint8Array(await (await build(it)).arrayBuffer())});
-    if(await doSave(`nef-to-jpg-${done.length}.zip`,zip(files)))done.forEach(i=>i.saved=true);
-  }catch(err){toast(err.message)}
-  render();
-});
-$('#clear').addEventListener('click',()=>{for(const it of items)if(it.thumb)URL.revokeObjectURL(it.thumb);items.length=0;render()});
-
-render();
-{const g=document.getElementById('guide'),tb=document.querySelector('.top');let raf=0;const chk=()=>{raf=0;if(g&&tb)tb.classList.toggle('away',g.getBoundingClientRect().top<90)};addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(chk)},{passive:true});chk()}
-const yr=document.getElementById('yr');if(yr)yr.textContent=new Date().getFullYear();
-
-/* Cookie-free visit stats → /api/track (Netlify Function). Skipped off-site and for Do Not Track / GPC. */
-const canTrack=location.protocol==='https:'&&!/claude|anthropic|usercontent|localhost/.test(location.hostname)&&navigator.doNotTrack!=='1'&&!navigator.globalPrivacyControl;
-window.track=(e,n)=>{
-  if(!canTrack)return;
-  try{
-    const q=new URLSearchParams(location.search);
-    const body=JSON.stringify({e,n,p:location.pathname,r:document.referrer,l:navigator.language,s:q.get('utm_source')||q.get('ref')||'',u:q.get('utm_campaign')||''});
-    navigator.sendBeacon?navigator.sendBeacon('/api/track',body):fetch('/api/track',{method:'POST',body,keepalive:true});
-  }catch(err){}
-};
-track('pv');
-/* Inside Claude, use the platform's download capability; anywhere else (e.g. Netlify), a normal browser download */
-if(window.claude&&typeof window.claude.use==='function'){
-  Promise.resolve(window.claude.use('downloads')).then(d=>{dl=d||anchorSave;render()}).catch(()=>{dl=anchorSave;render()});
-}else{dl=anchorSave;render()}
-}
-</script>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastT"></span><button type="button" id="toastB" hidden></button></div>
+<script src="app.js" defer></script>
 </body>
 </html>
