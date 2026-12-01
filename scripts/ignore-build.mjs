@@ -9,7 +9,9 @@ let files;
 try { files = execSync(`git diff --name-only ${from} ${to}`, { encoding: "utf8" }).split("\n").filter(Boolean); }
 catch { build("could not compare commits"); }
 const shared = /^(shared\/|src\/|netlify\/|netlify\.toml$|package(-lock)?\.json$|scripts\/(assemble|ignore-build)\.mjs$)/;
-const hit = files.find((f) => shared.test(f) || f.startsWith(`sites/${site}/`));
+// the photo-of-the-day function is only used on nef2jpg.com (the other sites read it from there)
+const onlyNef = (f) => f === "netlify/functions/photo.mjs";
+const hit = files.find((f) => (onlyNef(f) ? site === "nef2jpg" : shared.test(f)) || f.startsWith(`sites/${site}/`));
 if (hit) build(`changed: ${hit}`);
 console.log(`ignore-build: skipping ${site}, nothing it uses changed`);
 process.exit(0);

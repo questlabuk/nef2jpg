@@ -48,7 +48,7 @@ To add another site: create a Netlify project named `<fmt>2jpg`, link it to this
 ## Photo of the day
 
 Below the drop box every site shows an Unsplash "Photo of the day" and a "Quote of the week".
-The photo comes from `netlify/functions/photo.mjs` on **nef2jpg.com only** (the other sites read it from there), which needs
+The photo (nature, architecture or abstract, rotating daily) comes from `netlify/functions/photo.mjs` on **nef2jpg.com only** (the other sites read it from there), which needs
 `UNSPLASH_ACCESS_KEY` (an Unsplash developer Access Key) set on the nef2jpg project. Without it the photo is hidden and the quote fills the space.
 The photo is fetched once a day and cached, so Unsplash's free demo limit (50 requests an hour) is plenty.
 Quotes live in `shared/app.js` (`QUOTES`) and change every Monday.

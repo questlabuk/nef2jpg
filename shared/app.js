@@ -961,6 +961,7 @@ const QUOTES = [
     by.append(n, ' on ', u);
     const e = p.exif || {}, cam = [e.make && !String(e.model).toLowerCase().startsWith(String(e.make).toLowerCase().split(' ')[0]) ? makeName(e.make) : '', e.model].filter(Boolean).join(' ');
     $('#potdExif').textContent = [cam, e.focal ? `${e.focal} mm` : '', e.aperture ? `f/${e.aperture}` : '', e.exposure ? `${e.exposure} s` : '', e.iso ? `ISO ${e.iso}` : '', p.location].filter(Boolean).join(' · ');
+    if (p.theme) box.querySelector('.tag').textContent = `Photo of the day · ${p.theme}`;
     box.hidden = false;
   } catch (err) {}
 })();
