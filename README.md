@@ -17,7 +17,7 @@ Each site uses the camera's full-size JPEG inside the RAW file when there is one
 shared/                 the app, identical on every site
   app.js, app.css       converter, viewer, presets, EXIF, culling, ZIP/XMP export
   raw/                  LibRaw WebAssembly build (loaded only when needed) + licence
-  stats/                password-protected visitor dashboard for one site (/stats)
+  stats/                visitor dashboard for one site (/stats)
   analytics/            all three sites in one dashboard with a site filter (/analytics)
 sites/<name>/           each site's pages, icons, share image, manifest, robots, 404, sitemap
   nef2jpg/playbook/     the organic-traffic playbook (/playbook)
@@ -37,7 +37,7 @@ All three Netlify projects are linked to this repository with the default settin
 `node scripts/assemble.mjs`, which uses the project name (`SITE_NAME`) to pick `sites/<name>/`, and publishes `dist/`.
 Every push to `main` redeploys all three.
 
-Each project needs its own `STATS_KEY` environment variable (the /stats password); redeploy after adding or changing it.
+The stats pages (`/stats`, `/analytics`) are open to anyone with the address; they're hidden from search engines and store no IP addresses or cookies.
 
 ## Editing
 

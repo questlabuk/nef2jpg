@@ -12,7 +12,7 @@ The site ships with its on-page SEO already done. Organic traffic now depends on
 - Structured data: WebApplication (free, runs in the browser), HowTo and FAQPage. Google stopped showing FAQ rich results on 7 May 2026, but the markup is still valid and still helps search engines and AI answers understand the page.
 - A crawlable guide and FAQ below the icon-only tool. Google ranks text, so an icon-only page would have almost nothing to rank on.
 - robots.txt, sitemap.xml, web app manifest, icons, a 404 page, security and caching headers.
-- A private, cookie-free analytics dashboard at /stats.
+- A cookie-free analytics dashboard at /analytics (all sites) and /stats (one site).
 
 **The order to work in**
 
@@ -31,7 +31,7 @@ Deploy through GitHub or the Netlify CLI, not plain drag-and-drop. Netlify's own
 **Step 1: Deploy and configure (about 20 minutes)**
 
 1. The code is in [github.com/questlabuk/nef2jpg](https://github.com/questlabuk/nef2jpg). In Netlify choose Add new project → Import an existing project → GitHub, and pick that repo. The settings come from netlify.toml.
-2. Add the environment variable `STATS_KEY` (your dashboard password), then trigger a new deploy.
+2. Open `/analytics/` to see all three sites' visitors in one place (no password needed).
 3. Buy a short custom domain if you can, for example nef2jpg.com or neftojpg.app. Exact-match domains no longer get a ranking boost, but they earn more clicks and links. Add it under Domain management, then redeploy: the build fills in the canonical URL, sitemap and share tags automatically.
 4. Check the page source: `canonical` should show your real address, not `__SITE__`.
 
@@ -135,7 +135,7 @@ The site is a single light page with no external scripts or fonts, so it should 
 
 ## Step 7: Track progress with /stats
 
-Open [/stats/](/stats/) and enter your `STATS_KEY` password. It shows today, 7 days, 30 days, 90 days or 12 months, and can export everything as CSV.
+Open [/analytics/](/analytics/) for all three sites with a site filter, or [/stats/](/stats/) for just this one. No password is needed. It shows today, 7 days, 30 days, 90 days or 12 months, and can export everything as CSV.
 
 | Dashboard panel | What it tells you |
 | --- | --- |

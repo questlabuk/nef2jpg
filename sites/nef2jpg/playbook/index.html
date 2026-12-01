@@ -52,7 +52,7 @@ td:first-child{font-weight:600;color:var(--deep)}
 <li>Structured data: WebApplication (free, runs in the browser), HowTo and FAQPage. Google stopped showing FAQ rich results on 7 May 2026, but the markup is still valid and still helps search engines and AI answers understand the page.</li>
 <li>A crawlable guide and FAQ below the icon-only tool. Google ranks text, so an icon-only page would have almost nothing to rank on.</li>
 <li>robots.txt, sitemap.xml, web app manifest, icons, a 404 page, security and caching headers.</li>
-<li>A private, cookie-free analytics dashboard at /stats.</li>
+<li>A cookie-free analytics dashboard at /analytics (all sites) and /stats (one site).</li>
 </ul>
 <p><strong>The order to work in</strong></p>
 <ol>
@@ -68,7 +68,7 @@ td:first-child{font-weight:600;color:var(--deep)}
 <p><strong>Step 1: Deploy and configure (about 20 minutes)</strong></p>
 <ol>
 <li>The code is in <a href="https://github.com/questlabuk/nef2jpg" target="_blank" rel="noopener">github.com/questlabuk/nef2jpg</a>. In Netlify choose Add new project → Import an existing project → GitHub, and pick that repo. The settings come from netlify.toml.</li>
-<li>Add the environment variable <code>STATS_KEY</code> (your dashboard password), then trigger a new deploy.</li>
+<li>Open <code>/analytics/</code> to see all three sites' visitors in one place (no password needed).</li>
 <li>Buy a short custom domain if you can, for example nef2jpg.com or neftojpg.app. Exact-match domains no longer get a ranking boost, but they earn more clicks and links. Add it under Domain management, then redeploy: the build fills in the canonical URL, sitemap and share tags automatically.</li>
 <li>Check the page source: <code>canonical</code> should show your real address, not <code>__SITE__</code>.</li>
 </ol>
@@ -239,7 +239,7 @@ td:first-child{font-weight:600;color:var(--deep)}
 <li><strong>Watch for test failures:</strong> if users report a camera that doesn't work, fix it and say so on that model's page. Fixes like that earn trust and links.</li>
 </ul>
 <h2 id="step-7-track-progress-with-stats">Step 7: Track progress with /stats</h2>
-<p>Open <a href="/stats/">/stats/</a> and enter your <code>STATS_KEY</code> password. It shows today, 7 days, 30 days, 90 days or 12 months, and can export everything as CSV.</p>
+<p>Open <a href="/analytics/">/analytics/</a> for all three sites with a site filter, or <a href="/stats/">/stats/</a> for just this one. No password is needed. It shows today, 7 days, 30 days, 90 days or 12 months, and can export everything as CSV.</p>
 <div class="scroll"><table>
 <thead>
 <tr>

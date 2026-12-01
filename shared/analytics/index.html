@@ -50,11 +50,6 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 th{color:var(--mute);font-weight:600}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-.login{max-width:420px;margin:10vh auto;text-align:center}
-.login input{width:100%;font:16px system-ui;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin:8px 0;min-height:48px}
-.login .go{width:100%;min-height:48px;background:var(--deep);color:#fff;justify-content:center;margin-top:6px}
-.login label.sw{display:flex;gap:8px;align-items:center;justify-content:center;font-size:14px;color:var(--mute);margin:8px 0;cursor:pointer}
-.login .each{text-align:left}.login .each label{font-size:13px;font-weight:600;color:var(--deep);display:flex;gap:6px;align-items:center;margin-top:8px}
 .err{color:#b5534a;min-height:1.5em;margin-top:8px}
 .note{color:var(--mute);font-size:13px;margin-top:20px}
 [hidden]{display:none!important}
@@ -63,17 +58,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 </head>
 <body>
 <div class="wrap">
-  <form class="login" id="login">
-    <h1>All sites · analytics</h1>
-    <p class="note" style="margin:10px 0 6px">NEF2JPG, ARW2JPG and CRW2JPG in one place.</p>
-    <div id="one"><input type="password" id="pw" autocomplete="current-password" placeholder="Stats password" aria-label="Stats password"></div>
-    <label class="sw"><input type="checkbox" id="diff"> Each site has a different password</label>
-    <div class="each" id="each" hidden></div>
-    <button class="btn go" type="submit">Open dashboard</button>
-    <div class="err" id="err" role="alert"></div>
-  </form>
+  <p class="err" id="err" role="alert"></p>
 
-  <main id="dash" hidden>
+  <main id="dash">
     <header>
       <h1>All sites · analytics</h1>
       <div class="ctl">
@@ -81,7 +68,6 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
           <button type="button" data-d="1">Today</button><button type="button" data-d="7">7 days</button><button type="button" data-d="30" aria-pressed="true">30 days</button><button type="button" data-d="90">90 days</button><button type="button" data-d="365">12 months</button>
         </div>
         <button class="btn" type="button" id="csv">Export CSV</button>
-        <button class="btn" type="button" id="out">Sign out</button>
       </div>
     </header>
     <div class="ctl" style="margin-bottom:12px"><div class="seg" role="group" aria-label="Site" id="filter"></div></div>
@@ -97,7 +83,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
       <h2>Latest visits</h2>
       <div class="scroll"><table><thead><tr><th>When</th><th>Site</th><th>Location</th><th>Device</th><th>Browser</th><th>OS</th><th>Came from</th><th>Page</th></tr></thead><tbody id="recent"></tbody></table></div>
     </section>
-    <p class="note">Cookie-free. A visitor is a salted hash of network address and browser, so the same person on a new network counts again; with the same password on every site, one person visiting two sites counts once in “All sites”. Bots and Do Not Track visitors are excluded. Locations are approximate.</p>
+    <p class="note">Cookie-free. A visitor is a salted hash of network address and browser, so the same person on a new network counts again; the same person visiting two sites counts separately on each. Bots and Do Not Track visitors are excluded. Locations are approximate.</p>
   </main>
 </div>
 <script>
@@ -114,16 +100,12 @@ let regionNames;try{regionNames=new Intl.DisplayNames(['en'],{type:'region'})}ca
 const country=c=>{if(!c)return 'Unknown';try{return regionNames?regionNames.of(c):c}catch(e){return c}};
 const here=SITES.find(s=>location.hostname.replace(/^www\./,'').startsWith(s.id));
 const endpoint=s=>(s===here?'':s.url)+'/api/stats';
-let keys={},days=30,filter='all',data={};   // data[siteId] = {events} or {error}
-try{keys=JSON.parse(sessionStorage.getItem('analyticsKeys')||'{}')}catch(e){}
+let days=30,filter='all',data={};   // data[siteId] = {events} or {error}
 
-$('#each').innerHTML=SITES.map(s=>`<label for="k_${s.id}"><span class="dot" style="background:${s.color}"></span>${s.name}</label><input type="password" id="k_${s.id}" autocomplete="off" aria-label="${s.name} password">`).join('');
-$('#diff').addEventListener('change',e=>{$('#each').hidden=!e.target.checked;$('#one').hidden=e.target.checked});
 
 async function fetchSite(s){
-  const k=keys[s.id];if(!k)return {error:'No password'};
   try{
-    const r=await fetch(`${endpoint(s)}?days=${days}`,{headers:{authorization:'Bearer '+k},cache:'no-store'});
+    const r=await fetch(`${endpoint(s)}?days=${days}`,{cache:'no-store'});
     const j=await r.json().catch(()=>null);
     if(!r.ok)return {error:(j&&j.error)||('Error '+r.status)};
     return {events:(j.events||[]).map(e=>({...e,site:s.id}))};
@@ -133,9 +115,8 @@ async function loadAll(){const res=await Promise.all(SITES.map(fetchSite));SITES
 async function open(){
   $('#err').textContent='Loading…';
   await loadAll();
-  if(!SITES.some(s=>data[s.id].events)){$('#err').textContent=SITES.map(s=>`${s.name}: ${data[s.id].error}`).join(' · ');return}
-  try{sessionStorage.setItem('analyticsKeys',JSON.stringify(keys))}catch(e){}
-  $('#login').hidden=true;$('#dash').hidden=false;$('#err').textContent='';render();
+  $('#err').textContent=SITES.some(s=>data[s.id].events)?'':'Couldn’t load any site’s stats: '+SITES.map(s=>`${s.name}: ${data[s.id].error}`).join(' · ');
+  render();
 }
 const dayOf=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const count=(arr,f)=>{const m=new Map();for(const x of arr){const k=f(x);m.set(k,(m.get(k)||0)+1)}return [...m].sort((a,b)=>b[1]-a[1])};
@@ -170,10 +151,10 @@ function render(){
   draw();
 }
 function draw(){
-  const svg=$('#chart');if($('#dash').hidden||!svg.clientWidth)return;
+  const svg=$('#chart');if(!svg.clientWidth||!SITES.some(s=>data[s.id]))return;
   const W=svg.clientWidth,H=svg.clientHeight,pad={l:38,r:10,t:12,b:26},n=Math.max(1,days),dates=[];
   for(let i=n-1;i>=0;i--)dates.push(dayOf(Date.now()-i*864e5));
-  const ss=shown(),per=ss.map(s=>{const m=new Map();for(const e of (data[s.id].events||[]))if(e.e==='pv'){const d=dayOf(e.t);if(!m.has(d))m.set(d,new Set());m.get(d).add(e.v)}return dates.map(d=>m.has(d)?m.get(d).size:0)});
+  const ss=shown(),per=ss.map(s=>{const m=new Map();for(const e of (data[s.id]&&data[s.id].events||[]))if(e.e==='pv'){const d=dayOf(e.t);if(!m.has(d))m.set(d,new Set());m.get(d).add(e.v)}return dates.map(d=>m.has(d)?m.get(d).size:0)});
   const pvs=dates.map(d=>events().filter(e=>e.e==='pv'&&dayOf(e.t)===d).length);
   const tot=dates.map((_,i)=>per.reduce((a,p)=>a+p[i],0)),max=Math.max(1,...tot,...pvs);
   const iw=W-pad.l-pad.r,ih=H-pad.t-pad.b,bw=iw/n,y=v=>pad.t+ih-v/max*ih,x=i=>pad.l+i*bw;
@@ -187,20 +168,16 @@ function draw(){
   svg.innerHTML=g;
 }
 const ro=new ResizeObserver(draw);ro.observe($('#chart'));
-$('#login').addEventListener('submit',e=>{e.preventDefault();
-  if($('#diff').checked)SITES.forEach(s=>keys[s.id]=$('#k_'+s.id).value.trim());else{const k=$('#pw').value.trim();SITES.forEach(s=>keys[s.id]=k)}
-  open()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b||$('#dash').hidden)return;filter=filter===b.dataset.f&&b.classList.contains('site')?'all':b.dataset.f;render()});
 $('#range').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;days=+b.dataset.d;
   document.querySelectorAll('#range button').forEach(x=>x.setAttribute('aria-pressed',x===b));await loadAll();render()});
-$('#out').addEventListener('click',()=>{keys={};try{sessionStorage.removeItem('analyticsKeys')}catch(e){}location.reload()});
 $('#csv').addEventListener('click',()=>{
   const cols=['site','time','event','visitor','page','country','region','city','device','browser','os','referrer','language','utm_source','utm_campaign','count'];
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
   const rows=events().sort((a,b)=>a.t-b.t).map(e=>[e.site,new Date(e.t).toISOString(),e.e,e.v,e.p,e.c,e.rg,e.ci,e.d,e.b,e.o,e.r,e.l,e.s,e.u,e.n].map(q).join(','));
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cols.join(',')+'\n'+rows.join('\n')],{type:'text/csv'}));
   a.download=`analytics-${filter}-${days}d.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)});
-if(Object.keys(keys).length)open();
+open();
 }
 </script>
 </body>

@@ -1,27 +1,17 @@
 // GET /api/stats?days=30 — returns raw events for the /stats dashboard.
-// Protected by the STATS_KEY environment variable (Authorization: Bearer <key>).
+// Open to read (no password). Stats are pseudonymous: no IP addresses or cookies are stored.
 // The combined /analytics/ page on any of the three sites may read every site's stats, so those origins are allowed (CORS).
 import { getStore } from "@netlify/blobs";
-import { timingSafeEqual } from "node:crypto";
 
 const ORIGIN = /^https:\/\/((www\.)?(nef|arw|crw)2jpg\.com|([a-z0-9-]+--)?(nef|arw|crw)2jpg\.netlify\.app)$/;
 let cors = {};
 const json = (o, status = 200) =>
   new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", "cache-control": "no-store", ...cors } });
 
-function same(a, b) {
-  const x = Buffer.from(a), y = Buffer.from(b);
-  return x.length === y.length && timingSafeEqual(x, y);
-}
-
 export default async (req) => {
   const origin = req.headers.get("origin") || "";
-  cors = ORIGIN.test(origin) ? { "access-control-allow-origin": origin, "access-control-allow-headers": "authorization", "access-control-allow-methods": "GET, OPTIONS", "access-control-max-age": "86400", vary: "Origin" } : { vary: "Origin" };
+  cors = ORIGIN.test(origin) ? { "access-control-allow-origin": origin, "access-control-allow-methods": "GET, OPTIONS", "access-control-max-age": "86400", vary: "Origin" } : { vary: "Origin" };
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
-  const key = (globalThis.Netlify?.env?.get("STATS_KEY") ?? process.env.STATS_KEY ?? "").trim();
-  if (!key) return json({ error: "STATS_KEY is not set in Netlify environment variables." }, 503);
-  const given = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "").trim();
-  if (!same(given, key)) return json({ error: "Wrong password." }, 401);
 
   const days = Math.min(Math.max(parseInt(new URL(req.url).searchParams.get("days"), 10) || 30, 1), 400);
   const from = new Date(Date.now() - (days - 1) * 864e5).toISOString().slice(0, 10);
