@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>All sites · analytics</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+/* VOICE: calm numbers, one glance. IDEA: three ledgers on one desk, filtered by a tab.
+   PICTURE: daily visitors stacked by site. COLOUR and TYPE: white, lavender, plum/salmon/blue per site; system UI.
+   LAYOUT: filters, site cards, KPIs, chart, breakdowns, latest visits. */
+:root{color-scheme:light;--mint:#f6f0fa;--mint2:#ecdff5;--peach:#fde9e3;--deep:#5b3f7a;--ink:#2e2140;--mute:#86719b;--line:#efe6f5;--nef:#5b3f7a;--arw:#f08f7a;--crw:#6f9fc8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:22px max(4vw,16px) 56px}
+h1{font-size:clamp(24px,3.5vw,32px);line-height:1.1;margin:0;color:var(--deep)}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;background:var(--mint);border-radius:999px;padding:4px;gap:2px;flex-wrap:wrap}
+.seg button,.btn{font:600 14px system-ui,sans-serif;border:0;border-radius:999px;min-height:40px;padding:0 14px;background:transparent;color:var(--deep);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px rgba(91,63,122,.2)}
+.btn{background:var(--mint)}.btn:hover{background:var(--mint2)}
+button:focus-visible,input:focus-visible{outline:3px solid #f4a99a;outline-offset:2px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.sites{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-bottom:12px}
+.site{border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;gap:4px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit}
+.site[aria-pressed=true]{border-color:var(--deep);box-shadow:0 0 0 2px var(--mint2)}
+.site b{font-size:16px;color:var(--deep);display:flex;align-items:center;gap:8px}
+.site .num{font-size:26px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
+.site small{color:var(--mute);font-size:13px}
+.site .bad{color:#b5534a;font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-bottom:12px}
+.kpi{background:var(--mint);border-radius:18px;padding:16px 18px}
+.kpi b{display:block;font-size:clamp(26px,4vw,34px);line-height:1.1;color:var(--deep);font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mute);font-size:14px}
+.card{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:#fff}
+.card h2{font-size:15px;margin:0 0 10px;color:var(--deep)}
+.fig{position:relative;height:290px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;margin-top:12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 0;position:relative}
+.row .bar{position:absolute;left:0;top:3px;bottom:3px;background:var(--mint);border-radius:6px;z-index:0}
+.row span{position:relative;z-index:1;padding-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row em{position:relative;z-index:1;font-style:normal;font-variant-numeric:tabular-nums;color:var(--deep);font-weight:600;padding-right:4px}
+.none{color:var(--mute)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.login{max-width:420px;margin:10vh auto;text-align:center}
+.login input{width:100%;font:16px system-ui;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin:8px 0;min-height:48px}
+.login .go{width:100%;min-height:48px;background:var(--deep);color:#fff;justify-content:center;margin-top:6px}
+.login label.sw{display:flex;gap:8px;align-items:center;justify-content:center;font-size:14px;color:var(--mute);margin:8px 0;cursor:pointer}
+.login .each{text-align:left}.login .each label{font-size:13px;font-weight:600;color:var(--deep);display:flex;gap:6px;align-items:center;margin-top:8px}
+.err{color:#b5534a;min-height:1.5em;margin-top:8px}
+.note{color:var(--mute);font-size:13px;margin-top:20px}
+[hidden]{display:none!important}
+@media(max-width:600px){header{flex-direction:column;align-items:stretch}.ctl{justify-content:flex-start}.fig{height:240px}.sites{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.site{padding:10px;border-radius:14px}.site b{font-size:13px}.site .num{font-size:20px}.site small{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <form class="login" id="login">
+    <h1>All sites · analytics</h1>
+    <p class="note" style="margin:10px 0 6px">NEF2JPG, ARW2JPG and CRW2JPG in one place.</p>
+    <div id="one"><input type="password" id="pw" autocomplete="current-password" placeholder="Stats password" aria-label="Stats password"></div>
+    <label class="sw"><input type="checkbox" id="diff"> Each site has a different password</label>
+    <div class="each" id="each" hidden></div>
+    <button class="btn go" type="submit">Open dashboard</button>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+
+  <main id="dash" hidden>
+    <header>
+      <h1>All sites · analytics</h1>
+      <div class="ctl">
+        <div class="seg" role="group" aria-label="Date range" id="range">
+          <button type="button" data-d="1">Today</button><button type="button" data-d="7">7 days</button><button type="button" data-d="30" aria-pressed="true">30 days</button><button type="button" data-d="90">90 days</button><button type="button" data-d="365">12 months</button>
+        </div>
+        <button class="btn" type="button" id="csv">Export CSV</button>
+        <button class="btn" type="button" id="out">Sign out</button>
+      </div>
+    </header>
+    <div class="ctl" style="margin-bottom:12px"><div class="seg" role="group" aria-label="Site" id="filter"></div></div>
+    <div class="sites" id="sites"></div>
+    <div class="kpis" id="kpis"></div>
+    <section class="card">
+      <h2 id="chartT">Daily unique visitors</h2>
+      <div class="fig"><svg id="chart" role="img" aria-label="Unique visitors per day"></svg></div>
+      <div class="legend" id="legend"></div>
+    </section>
+    <div class="grid" id="lists"></div>
+    <section class="card" style="margin-top:12px">
+      <h2>Latest visits</h2>
+      <div class="scroll"><table><thead><tr><th>When</th><th>Site</th><th>Location</th><th>Device</th><th>Browser</th><th>OS</th><th>Came from</th><th>Page</th></tr></thead><tbody id="recent"></tbody></table></div>
+    </section>
+    <p class="note">Cookie-free. A visitor is a salted hash of network address and browser, so the same person on a new network counts again; with the same password on every site, one person visiting two sites counts once in “All sites”. Bots and Do Not Track visitors are excluded. Locations are approximate.</p>
+  </main>
+</div>
+<script>
+{
+const SITES=[
+  {id:'nef2jpg',name:'NEF2JPG',url:'https://nef2jpg.com',color:'var(--nef)',hex:'#5b3f7a'},
+  {id:'arw2jpg',name:'ARW2JPG',url:'https://arw2jpg.com',color:'var(--arw)',hex:'#f08f7a'},
+  {id:'crw2jpg',name:'CRW2JPG',url:'https://crw2jpg.com',color:'var(--crw)',hex:'#6f9fc8'},
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=new Intl.NumberFormat('en-GB');
+let regionNames;try{regionNames=new Intl.DisplayNames(['en'],{type:'region'})}catch(e){}
+const country=c=>{if(!c)return 'Unknown';try{return regionNames?regionNames.of(c):c}catch(e){return c}};
+const here=SITES.find(s=>location.hostname.replace(/^www\./,'').startsWith(s.id));
+const endpoint=s=>(s===here?'':s.url)+'/api/stats';
+let keys={},days=30,filter='all',data={};   // data[siteId] = {events} or {error}
+try{keys=JSON.parse(sessionStorage.getItem('analyticsKeys')||'{}')}catch(e){}
+
+$('#each').innerHTML=SITES.map(s=>`<label for="k_${s.id}"><span class="dot" style="background:${s.color}"></span>${s.name}</label><input type="password" id="k_${s.id}" autocomplete="off" aria-label="${s.name} password">`).join('');
+$('#diff').addEventListener('change',e=>{$('#each').hidden=!e.target.checked;$('#one').hidden=e.target.checked});
+
+async function fetchSite(s){
+  const k=keys[s.id];if(!k)return {error:'No password'};
+  try{
+    const r=await fetch(`${endpoint(s)}?days=${days}`,{headers:{authorization:'Bearer '+k},cache:'no-store'});
+    const j=await r.json().catch(()=>null);
+    if(!r.ok)return {error:(j&&j.error)||('Error '+r.status)};
+    return {events:(j.events||[]).map(e=>({...e,site:s.id}))};
+  }catch(e){return {error:'Not reachable (site not live yet?)'}}
+}
+async function loadAll(){const res=await Promise.all(SITES.map(fetchSite));SITES.forEach((s,i)=>data[s.id]=res[i])}
+async function open(){
+  $('#err').textContent='Loading…';
+  await loadAll();
+  if(!SITES.some(s=>data[s.id].events)){$('#err').textContent=SITES.map(s=>`${s.name}: ${data[s.id].error}`).join(' · ');return}
+  try{sessionStorage.setItem('analyticsKeys',JSON.stringify(keys))}catch(e){}
+  $('#login').hidden=true;$('#dash').hidden=false;$('#err').textContent='';render();
+}
+const dayOf=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const count=(arr,f)=>{const m=new Map();for(const x of arr){const k=f(x);m.set(k,(m.get(k)||0)+1)}return [...m].sort((a,b)=>b[1]-a[1])};
+const uniq=(arr,f)=>{const m=new Map();for(const x of arr){const k=f(x);if(!m.has(k))m.set(k,new Set());m.get(k).add(x.v)}return [...m].map(([k,s])=>[k,s.size]).sort((a,b)=>b[1]-a[1])};
+const shown=()=>SITES.filter(s=>filter==='all'||filter===s.id);
+const events=()=>shown().flatMap(s=>data[s.id]&&data[s.id].events||[]);
+const stat=ev=>{const pv=ev.filter(e=>e.e==='pv'),per=new Map();for(const e of pv){if(!per.has(e.v))per.set(e.v,new Set());per.get(e.v).add(dayOf(e.t))}
+  const sum=t=>ev.filter(e=>e.e===t).reduce((a,e)=>a+(e.n||1),0);
+  return {pv,visitors:new Set(pv.map(e=>e.v)).size,returning:[...per.values()].filter(s=>s.size>1).length,conv:sum('convert'),dl:sum('download')}};
+
+function render(){
+  $('#filter').innerHTML=[['all','All sites','linear-gradient(90deg,#5b3f7a,#f08f7a,#6f9fc8)'],...SITES.map(s=>[s.id,s.name,s.color])]
+    .map(([id,n,c])=>`<button type="button" data-f="${id}" aria-pressed="${filter===id}"><span class="dot" style="background:${c}"></span>${n}</button>`).join('');
+  $('#sites').innerHTML=SITES.map(s=>{const d=data[s.id]||{};const st=d.events?stat(d.events):null;
+    return `<button type="button" class="site" data-f="${s.id}" aria-pressed="${filter===s.id}"><b><span class="dot" style="background:${s.color}"></span>${s.name}</b>${st?`<span class="num">${nf.format(st.visitors)}</span><small>visitors · ${nf.format(st.pv.length)} page views · ${nf.format(st.conv)} files converted</small>`:`<span class="bad">${esc(d.error||'')}</span>`}</button>`}).join('');
+  const ev=events(),st=stat(ev);
+  $('#kpis').innerHTML=[[st.visitors,'Unique visitors'],[st.pv.length,'Page views'],[st.returning,'Returning visitors'],[st.conv,'Files converted'],[st.dl,'Photos downloaded']]
+    .map(([n,l])=>`<div class="kpi"><b>${nf.format(n)}</b><span>${l}</span></div>`).join('');
+  const all=filter==='all';
+  const lists=[
+    ...(all?[['Sites',uniq(st.pv,e=>SITES.find(s=>s.id===e.site).name)]]:[]),
+    ['Countries',uniq(st.pv,e=>country(e.c))],
+    ['Cities',uniq(st.pv,e=>e.ci?[e.ci,e.rg,e.c].filter(Boolean).join(', '):'Unknown')],
+    ['Devices',uniq(st.pv,e=>e.d)],['Browsers',uniq(st.pv,e=>e.b)],['Operating systems',uniq(st.pv,e=>e.o)],
+    ['Came from',uniq(st.pv,e=>e.r||'Direct / none')],['Campaigns (utm_source)',uniq(st.pv.filter(e=>e.s),e=>e.s)],
+    ['Languages',uniq(st.pv,e=>e.l||'Unknown')],['Pages',count(st.pv,e=>(all?SITES.find(s=>s.id===e.site).name+' ':'')+(e.p||'/'))]];
+  $('#lists').innerHTML=lists.map(([t,rows])=>{const max=rows[0]?rows[0][1]:1;
+    return `<section class="card"><h2>${t}</h2>${rows.length?rows.slice(0,10).map(([k,n])=>`<div class="row"><div class="bar" style="width:${(n/max*100).toFixed(1)}%"></div><span title="${esc(k)}">${esc(k)}</span><em>${nf.format(n)}</em></div>`).join(''):'<div class="none">No data yet</div>'}</section>`}).join('');
+  const name=id=>SITES.find(s=>s.id===id).name;
+  $('#recent').innerHTML=st.pv.slice().sort((a,b)=>b.t-a.t).slice(0,60).map(e=>`<tr><td>${esc(new Date(e.t).toLocaleString('en-GB'))}</td><td><span class="dot" style="background:${SITES.find(s=>s.id===e.site).color}"></span> ${esc(name(e.site))}</td><td>${esc([e.ci,country(e.c)].filter(Boolean).join(', '))}</td><td>${esc(e.d)}</td><td>${esc(e.b)}</td><td>${esc(e.o)}</td><td>${esc(e.r||'Direct')}</td><td>${esc(e.p)}</td></tr>`).join('')||'<tr><td colspan="8" class="none">No visits yet</td></tr>';
+  $('#legend').innerHTML=shown().map(s=>`<span><i class="dot" style="background:${s.color}"></i>${s.name}</span>`).join('')+'<span><i style="display:inline-block;width:14px;height:3px;background:#2e2140"></i>Page views (all shown)</span>';
+  draw();
+}
+function draw(){
+  const svg=$('#chart');if($('#dash').hidden||!svg.clientWidth)return;
+  const W=svg.clientWidth,H=svg.clientHeight,pad={l:38,r:10,t:12,b:26},n=Math.max(1,days),dates=[];
+  for(let i=n-1;i>=0;i--)dates.push(dayOf(Date.now()-i*864e5));
+  const ss=shown(),per=ss.map(s=>{const m=new Map();for(const e of (data[s.id].events||[]))if(e.e==='pv'){const d=dayOf(e.t);if(!m.has(d))m.set(d,new Set());m.get(d).add(e.v)}return dates.map(d=>m.has(d)?m.get(d).size:0)});
+  const pvs=dates.map(d=>events().filter(e=>e.e==='pv'&&dayOf(e.t)===d).length);
+  const tot=dates.map((_,i)=>per.reduce((a,p)=>a+p[i],0)),max=Math.max(1,...tot,...pvs);
+  const iw=W-pad.l-pad.r,ih=H-pad.t-pad.b,bw=iw/n,y=v=>pad.t+ih-v/max*ih,x=i=>pad.l+i*bw;
+  const ticks=[0,Math.round(max/2),max];
+  let g=ticks.map(t=>`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(t)}" y2="${y(t)}" stroke="#efe6f5"/><text x="${pad.l-6}" y="${y(t)+4}" text-anchor="end" font-size="11" fill="#86719b">${t}</text>`).join('');
+  dates.forEach((d,i)=>{let base=0;ss.forEach((s,k)=>{const v=per[k][i];if(!v)return;
+    g+=`<rect x="${x(i)+bw*.15}" y="${y(base+v)}" width="${Math.max(1,bw*.7)}" height="${y(base)-y(base+v)}" fill="${s.hex}" opacity=".85"><title>${d} · ${s.name}: ${v} visitors</title></rect>`;base+=v})});
+  g+=`<polyline fill="none" stroke="#2e2140" stroke-width="2" stroke-linejoin="round" points="${pvs.map((v,i)=>`${x(i)+bw/2},${y(v)}`).join(' ')}"/>`;
+  const every=Math.ceil(n/(W<520?4:8));
+  g+=dates.map((d,i)=>i%every===0||i===n-1?`<text x="${x(i)+bw/2}" y="${H-8}" text-anchor="middle" font-size="11" fill="#86719b">${d.slice(5)}</text>`:'').join('');
+  svg.innerHTML=g;
+}
+const ro=new ResizeObserver(draw);ro.observe($('#chart'));
+$('#login').addEventListener('submit',e=>{e.preventDefault();
+  if($('#diff').checked)SITES.forEach(s=>keys[s.id]=$('#k_'+s.id).value.trim());else{const k=$('#pw').value.trim();SITES.forEach(s=>keys[s.id]=k)}
+  open()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b||$('#dash').hidden)return;filter=filter===b.dataset.f&&b.classList.contains('site')?'all':b.dataset.f;render()});
+$('#range').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;days=+b.dataset.d;
+  document.querySelectorAll('#range button').forEach(x=>x.setAttribute('aria-pressed',x===b));await loadAll();render()});
+$('#out').addEventListener('click',()=>{keys={};try{sessionStorage.removeItem('analyticsKeys')}catch(e){}location.reload()});
+$('#csv').addEventListener('click',()=>{
+  const cols=['site','time','event','visitor','page','country','region','city','device','browser','os','referrer','language','utm_source','utm_campaign','count'];
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const rows=events().sort((a,b)=>a.t-b.t).map(e=>[e.site,new Date(e.t).toISOString(),e.e,e.v,e.p,e.c,e.rg,e.ci,e.d,e.b,e.o,e.r,e.l,e.s,e.u,e.n].map(q).join(','));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cols.join(',')+'\n'+rows.join('\n')],{type:'text/csv'}));
+  a.download=`analytics-${filter}-${days}d.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)});
+if(Object.keys(keys).length)open();
+}
+</script>
+</body>
+</html>

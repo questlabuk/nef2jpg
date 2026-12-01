@@ -1,10 +1,13 @@
 // GET /api/stats?days=30 — returns raw events for the /stats dashboard.
 // Protected by the STATS_KEY environment variable (Authorization: Bearer <key>).
+// The combined /analytics/ page on any of the three sites may read every site's stats, so those origins are allowed (CORS).
 import { getStore } from "@netlify/blobs";
 import { timingSafeEqual } from "node:crypto";
 
+const ORIGIN = /^https:\/\/((www\.)?(nef|arw|crw)2jpg\.com|([a-z0-9-]+--)?(nef|arw|crw)2jpg\.netlify\.app)$/;
+let cors = {};
 const json = (o, status = 200) =>
-  new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+  new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", "cache-control": "no-store", ...cors } });
 
 function same(a, b) {
   const x = Buffer.from(a), y = Buffer.from(b);
@@ -12,6 +15,9 @@ function same(a, b) {
 }
 
 export default async (req) => {
+  const origin = req.headers.get("origin") || "";
+  cors = ORIGIN.test(origin) ? { "access-control-allow-origin": origin, "access-control-allow-headers": "authorization", "access-control-allow-methods": "GET, OPTIONS", "access-control-max-age": "86400", vary: "Origin" } : { vary: "Origin" };
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
   const key = (globalThis.Netlify?.env?.get("STATS_KEY") ?? process.env.STATS_KEY ?? "").trim();
   if (!key) return json({ error: "STATS_KEY is not set in Netlify environment variables." }, 503);
   const given = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "").trim();

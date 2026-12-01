@@ -17,7 +17,8 @@ Each site uses the camera's full-size JPEG inside the RAW file when there is one
 shared/                 the app, identical on every site
   app.js, app.css       converter, viewer, presets, EXIF, culling, ZIP/XMP export
   raw/                  LibRaw WebAssembly build (loaded only when needed) + licence
-  stats/                password-protected visitor dashboard (/stats)
+  stats/                password-protected visitor dashboard for one site (/stats)
+  analytics/            all three sites in one dashboard with a site filter (/analytics)
 sites/<name>/           each site's pages, icons, share image, manifest, robots, 404, sitemap
   nef2jpg/playbook/     the organic-traffic playbook (/playbook)
 src/page.html           the page template every tool page is built from

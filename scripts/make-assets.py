@@ -35,7 +35,7 @@ async def main(keys):
               "start_url": "/", "scope": "/", "display": "standalone", "background_color": "#ffffff", "theme_color": "#ecdff5",
               "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"},
                         {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}, {"src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml"}]}, separators=(",", ":")) + "\n")
-            (d / "robots.txt").write_text("User-agent: *\nAllow: /\nDisallow: /stats/\nDisallow: /api/\nDisallow: /playbook/\n\nSitemap: __SITE__/sitemap.xml\n")
+            (d / "robots.txt").write_text("User-agent: *\nAllow: /\nDisallow: /stats/\nDisallow: /analytics/\nDisallow: /api/\nDisallow: /playbook/\n\nSitemap: __SITE__/sitemap.xml\n")
             (d / "404.html").write_text(f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found · {name}</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>body{{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff;color:#5b3f7a;font:17px/1.5 system-ui,sans-serif;text-align:center;padding:24px}}a{{display:inline-block;margin-top:16px;background:#ecdff5;color:#5b3f7a;border-radius:999px;padding:12px 22px;text-decoration:none;font-weight:600}}h1{{font-size:32px;margin:0 0 6px}}</style></head>
 <body><main><h1>Page not found</h1><p>This page doesn't exist, but the converter does.</p><a href="/">Convert {exts} to JPG</a></main></body></html>

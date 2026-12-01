@@ -22,6 +22,10 @@
   to = "/playbook/"
   status = 301
 [[redirects]]
+  from = "/analytics"
+  to = "/analytics/"
+  status = 301
+[[redirects]]
   from = "/stats"
   to = "/stats/"
   status = 301
@@ -37,6 +41,12 @@
 
 [[headers]]
   for = "/stats/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/analytics/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "no-store"
