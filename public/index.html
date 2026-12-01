@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEF to JPG Converter – Free, Private &amp; In-Browser | NEF2JPG</title>
-<meta name="description" content="Convert Nikon NEF and NRW RAW files to full-resolution JPG in your browser. Free, no upload, no sign-up, batch ZIP download. Ready for Unsplash, Pexels, Adobe Stock and Instagram.">
+<meta name="description" content="Convert Nikon NEF and NRW RAW files to full-resolution JPG in your browser. Free, no upload, no sign-up. Add single files, whole folders or ZIPs. Ready for Unsplash, Pexels, Adobe Stock and Instagram.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <link rel="canonical" href="__SITE__/">
 <link rel="alternate" hreflang="en" href="__SITE__/">
@@ -43,12 +43,13 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"__SITE__/#website","url":"__SITE__/","name":"NEF2JPG","alternateName":"NEF to JPG","inLanguage":"en-GB","description":"Free in-browser converter for Nikon NEF and NRW RAW files to JPG."},
-{"@type":"WebApplication","@id":"__SITE__/#app","name":"NEF to JPG Converter","url":"__SITE__/","applicationCategory":"MultimediaApplication","applicationSubCategory":"Image converter","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript and a modern browser (Chrome, Edge, Firefox, Safari)","isAccessibleForFree":true,"inLanguage":"en-GB","image":"__SITE__/og-image.png","screenshot":"__SITE__/og-image.png","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"featureList":["Convert Nikon NEF and NRW RAW files to JPG","Full-resolution output from the camera's embedded JPEG","Runs entirely in the browser; files are never uploaded","Batch conversion with one ZIP download","Automatic rotation","Optional resize and JPEG quality control for the web and stock sites"],"isPartOf":{"@id":"__SITE__/#website"}},
+{"@type":"WebApplication","@id":"__SITE__/#app","name":"NEF to JPG Converter","url":"__SITE__/","applicationCategory":"MultimediaApplication","applicationSubCategory":"Image converter","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript and a modern browser (Chrome, Edge, Firefox, Safari)","isAccessibleForFree":true,"inLanguage":"en-GB","image":"__SITE__/og-image.png","screenshot":"__SITE__/og-image.png","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"featureList":["Convert Nikon NEF and NRW RAW files to JPG","Full-resolution output from the camera's embedded JPEG","Runs entirely in the browser; files are never uploaded","Batch conversion of whole folders and ZIP files, with one ZIP download","Automatic rotation","Optional resize and JPEG quality control for the web and stock sites"],"isPartOf":{"@id":"__SITE__/#website"}},
 {"@type":"HowTo","name":"How to convert NEF to JPG","description":"Convert Nikon NEF RAW photos to JPG files in your browser.","totalTime":"PT1M","tool":[{"@type":"HowToTool","name":"A web browser"}],"supply":[{"@type":"HowToSupply","name":"Nikon NEF or NRW files"}],"step":[
-{"@type":"HowToStep","position":1,"name":"Add your NEF files","text":"Drag NEF or NRW files anywhere onto the page, or click the upload button to choose them."},
+{"@type":"HowToStep","position":1,"name":"Add your NEF files","text":"Drag NEF or NRW files, a whole folder or a ZIP file anywhere onto the page, or click the upload button to choose them."},
 {"@type":"HowToStep","position":2,"name":"Choose the output","text":"Keep original quality for the full-size JPEG, or switch to resize and compress to set quality and maximum size."},
 {"@type":"HowToStep","position":3,"name":"Download","text":"Download each JPG, or use Download all to save every photo in one ZIP file."}]},
 {"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Can I convert a whole folder or a ZIP of NEF files?","acceptedAnswer":{"@type":"Answer","text":"Yes. Drop a folder or a ZIP file onto the page, or use the Folder button. The converter finds every NEF and NRW file inside, including subfolders, and skips everything else. ZIPs are unpacked in your browser."}},
 {"@type":"Question","name":"Is this NEF to JPG converter free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free with no sign-up, no watermark and no limit on the number of files."}},
 {"@type":"Question","name":"Are my photos uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The conversion runs in your browser, so your NEF files and JPGs never leave your device."}},
 {"@type":"Question","name":"Will the JPG be full resolution?","acceptedAnswer":{"@type":"Answer","text":"Usually, yes. Most Nikon DSLRs and Z-series mirrorless cameras store a full-size JPEG inside every NEF, and the converter saves that image. Some older models and Coolpix NRW files only store a smaller preview; the converter flags these."}},
@@ -144,6 +145,7 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events
 .logo b{color:#f08f7a;font-weight:800}
 .logo:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
 @media(max-width:1020px){.logo{position:static;transform:none;flex-basis:100%;justify-content:flex-start}}
+.tb[hidden]{display:none}
 .tb{min-width:64px;min-height:52px;padding:6px 10px 5px;border:0;border-radius:16px;background:transparent;color:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;transition:background .15s}
 .tb:hover{background:var(--mint)}.tb[aria-pressed=true]{background:var(--peach);color:#4a2f66}
 .tb:disabled{opacity:.35;cursor:default;background:transparent}
@@ -163,6 +165,7 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events
   <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></symbol>
   <symbol id="i-zip" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V9M10 13h4"/></symbol>
   <symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6 7l1 12.5A1.5 1.5 0 0 0 8.5 21h7a1.5 1.5 0 0 0 1.5-1.5L18 7"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><path d="M12 11.5v5M9.5 14h5"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
   <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6.5 4h11L21 9.5 12 20 3 9.5z"/><path d="M3 9.5h18M12 20 9 9.5 12 4l3 5.5z"/></symbol>
   <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l6.5-6.5M3.5 20.5 10 14"/></symbol>
@@ -183,16 +186,18 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events
       <label class="sl" id="re2" hidden><span class="slr"><svg class="i" aria-hidden="true"><use href="#i-size"/></svg><input type="range" id="max" min="0" max="5" step="1" aria-label="Maximum long edge"></span><small id="mL">Size</small></label>
     </div>
     <div class="pill">
+      <button type="button" class="tb" id="addDir" title="Add a whole folder of NEF files"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg><small>Folder</small></button>
       <button type="button" class="tb" id="all" title="Download all as ZIP" disabled><svg class="i" aria-hidden="true"><use href="#i-zip"/></svg><small>Download all</small></button>
       <button type="button" class="tb" id="clear" title="Clear all" disabled><svg class="i" aria-hidden="true"><use href="#i-bin"/></svg><small>Clear</small></button>
     </div>
   </div>
 
-  <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose or drop NEF files" title="Drop NEF files anywhere">
+  <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose or drop NEF files, folders or ZIPs" title="Drop NEF files, folders or ZIPs anywhere">
     <div class="disc"><svg class="i"><use href="#i-up"/></svg></div>
   </div>
   <div class="grid" id="grid" aria-live="polite"></div>
-  <input type="file" id="file" accept=".nef,.NEF,.nrw,.NRW" multiple aria-label="Choose NEF files">
+  <input type="file" id="file" accept=".nef,.NEF,.nrw,.NRW,.zip,.ZIP,application/zip" multiple aria-label="Choose NEF or ZIP files">
+  <input type="file" id="dir" webkitdirectory multiple aria-label="Choose a folder of NEF files">
 <article class="seo" id="guide">
   <h1>NEF to JPG converter</h1>
   <p class="lead">Convert Nikon NEF and NRW RAW photos to full-resolution JPG files, free and right in your browser. Nothing is uploaded, there's no sign-up, and you can convert a whole shoot at once and save it as one ZIP.</p>
@@ -200,7 +205,7 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events
   <section aria-labelledby="how">
     <h2 id="how">How to convert NEF to JPG</h2>
     <ol class="steps">
-      <li><strong>Add your NEF files.</strong> Drag them anywhere onto this page, or tap the upload button to choose them.</li>
+      <li><strong>Add your NEF files.</strong> Drag files, a whole folder or a ZIP anywhere onto this page, or tap the upload button to choose them.</li>
       <li><strong>Pick the output.</strong> Keep <em>original quality</em> for the full-size JPEG, or switch to <em>resize and compress</em> to set quality and maximum size.</li>
       <li><strong>Download.</strong> Save each JPG, or press <em>Download all</em> to get every photo in one ZIP file.</li>
     </ol>
@@ -212,7 +217,8 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events
       <li><strong>Private.</strong> Your photos are processed on your own device and never sent to a server.</li>
       <li><strong>Full resolution.</strong> Most Nikon cameras store a full-size JPEG inside every NEF; this tool saves it without recompressing.</li>
       <li><strong>True camera colours.</strong> Your Picture Control, white balance and lens corrections are already applied.</li>
-      <li><strong>Batch and ZIP.</strong> Convert hundreds of files at once and download them together.</li>
+      <li><strong>Folders and ZIPs.</strong> Drop a whole shoot folder or a ZIP of NEFs. Subfolders are searched and other files are skipped.</li>
+      <li><strong>Batch download.</strong> Convert hundreds of files at once and download them together in one ZIP.</li>
       <li><strong>Correct rotation.</strong> Portrait shots stay upright.</li>
       <li><strong>Works everywhere.</strong> Windows, Mac, Linux, ChromeOS, iPhone, iPad and Android. Nothing to install.</li>
     </ul>
@@ -242,6 +248,7 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events
 
   <section aria-labelledby="faq">
     <h2 id="faq">Frequently asked questions</h2>
+    <details><summary>Can I convert a whole folder or a ZIP of NEF files?</summary><p>Yes. Drop a folder or a ZIP file onto the page, or use the Folder button. The converter finds every NEF and NRW file inside, including subfolders, and skips everything else. ZIPs are unpacked in your browser.</p></details>
     <details><summary>Is this NEF to JPG converter free?</summary><p>Yes. It is free with no sign-up, no watermark and no limit on the number of files.</p></details>
     <details><summary>Are my photos uploaded to a server?</summary><p>No. The conversion runs in your browser, so your NEF files and JPGs never leave your device.</p></details>
     <details><summary>Will the JPG be full resolution?</summary><p>Usually, yes. Most Nikon DSLRs and Z-series mirrorless cameras store a full-size JPEG inside every NEF, and the converter saves that image. Some older models and Coolpix NRW files only store a smaller preview; the converter flags these.</p></details>
@@ -410,15 +417,71 @@ function render(){
   $('#all').disabled=!done.length||!dl;
   $('#grid').innerHTML=items.map(it=>{
     const sw=it.orient>=5&&it.orient<=8&&!(it.jpeg&&hasExif(it.jpeg)),W=sw?it.h:it.w,H=sw?it.w:it.h;
-    const tip=it.status==='done'?`${it.out} · ${W}×${H}`:it.status==='error'?`${it.name}: ${it.err}`:it.name;
+    const tip=it.status==='done'?`${it.out} · ${W}×${H}`:it.status==='error'?`${it.name}: ${it.err}`:it.status==='unzip'?`Unzipping ${it.name}`:it.name;
     const body=it.status==='done'?`<img src="${it.thumb}" alt="${esc(it.out)}">`:
       it.status==='error'?`<div class="ctr">${ic('broken')}</div>`:
       `<div class="ctr"><svg class="spin" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke-width="3" stroke-linecap="round"/></svg></div>`;
     return `<figure class="card${it.status==='error'?' bad':''}" style="margin:0" title="${esc(tip)}">${body}
       ${it.status==='done'&&W*H<2e6?`<span class="badge" title="Small embedded preview only">${ic('warn')}</span>`:''}
       <div class="acts">${it.status==='done'?`<button type="button" class="ib${it.saved?' done':''}" data-dl="${it.id}" aria-label="Download ${esc(it.out)}" title="Download">${ic(it.saved?'ok':'dl')}</button>`:''}
-      <button type="button" class="ib" data-rm="${it.id}" aria-label="Remove ${esc(it.name)}" title="Remove">${ic('x')}</button></div></figure>`;
+      ${it.status==='unzip'?'':`<button type="button" class="ib" data-rm="${it.id}" aria-label="Remove ${esc(it.name)}" title="Remove">${ic('x')}</button>`}</div></figure>`;
   }).join('')+(items.length?`<button type="button" class="add" id="add" aria-label="Add more NEF files" title="Add">${ic('plus')}</button>`:'');
+}
+/* ---------- folders + ZIPs ---------- */
+const isRaw=n=>/\.(nef|nrw)$/i.test(n||'');
+const isZip=f=>/\.zip$/i.test(f.name||'')||/zip/.test(f.type||'');
+const junk=p=>/(^|\/)__MACOSX\//.test(p)||/(^|\/)\._/.test(p);
+async function readZip(file){
+  const tl=Math.min(file.size,65557),tail=new DataView(await file.slice(file.size-tl).arrayBuffer());
+  let e=-1;for(let i=tl-22;i>=0;i--)if(tail.getUint32(i,true)===0x06054b50){e=i;break}
+  if(e<0)throw new Error(`${file.name} isn’t a valid ZIP file`);
+  let count=tail.getUint16(e+10,true),cdSize=tail.getUint32(e+12,true),cdOff=tail.getUint32(e+16,true);
+  const lp=e-20;
+  if((count===0xFFFF||cdSize===0xFFFFFFFF||cdOff===0xFFFFFFFF)&&lp>=0&&tail.getUint32(lp,true)===0x07064b50){
+    const o=Number(tail.getBigUint64(lp+8,true)),z=new DataView(await file.slice(o,o+56).arrayBuffer());
+    count=Number(z.getBigUint64(32,true));cdSize=Number(z.getBigUint64(40,true));cdOff=Number(z.getBigUint64(48,true));
+  }
+  const cd=new DataView(await file.slice(cdOff,cdOff+cdSize).arrayBuffer()),dec=new TextDecoder(),out=[];let p=0;
+  for(let i=0;i<count&&p+46<=cd.byteLength;i++){
+    if(cd.getUint32(p,true)!==0x02014b50)break;
+    const flags=cd.getUint16(p+8,true),method=cd.getUint16(p+10,true),nl=cd.getUint16(p+28,true),xl=cd.getUint16(p+30,true),cl=cd.getUint16(p+32,true);
+    let csize=cd.getUint32(p+20,true),usize=cd.getUint32(p+24,true),loff=cd.getUint32(p+42,true);
+    const name=dec.decode(new Uint8Array(cd.buffer,p+46,nl));
+    for(let x=p+46+nl,xe=x+xl;x+4<=xe;){const id=cd.getUint16(x,true),sz=cd.getUint16(x+2,true);
+      if(id===1){let q=x+4;if(usize===0xFFFFFFFF){usize=Number(cd.getBigUint64(q,true));q+=8}if(csize===0xFFFFFFFF){csize=Number(cd.getBigUint64(q,true));q+=8}if(loff===0xFFFFFFFF)loff=Number(cd.getBigUint64(q,true))}
+      x+=4+sz}
+    out.push({name,flags,method,csize,usize,loff});p+=46+nl+xl+cl;
+  }
+  return out;
+}
+/* A lazy "file" for one ZIP entry: nothing is unpacked until it's converted */
+const zipEntry=(zf,en)=>({name:en.name.split('/').pop(),size:en.usize,async arrayBuffer(){
+  if(en.flags&1)throw new Error('This ZIP is password-protected.');
+  const h=new DataView(await zf.slice(en.loff,en.loff+30).arrayBuffer());
+  if(h.getUint32(0,true)!==0x04034b50)throw new Error('Damaged ZIP entry.');
+  const st=en.loff+30+h.getUint16(26,true)+h.getUint16(28,true),blob=zf.slice(st,st+en.csize);
+  if(en.method===0)return blob.arrayBuffer();
+  if(en.method===8){if(typeof DecompressionStream==='undefined')throw new Error('Update your browser to unzip this file, or unzip it first.');
+    return new Response(blob.stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()}
+  throw new Error('This ZIP uses an unsupported compression method.');
+}});
+async function walk(en,out){
+  if(en.isFile){try{out.push(await new Promise((res,rej)=>en.file(res,rej)))}catch(e){}}
+  else if(en.isDirectory){const r=en.createReader();let b;do{b=await new Promise(res=>r.readEntries(res,()=>res([])));for(const c of b)await walk(c,out)}while(b.length)}
+}
+async function ingest(files){
+  const raws=[],zips=[];
+  for(const f of files){if(!f||!f.size)continue;const path=f.webkitRelativePath||f.name;if(junk(path))continue;if(isZip(f))zips.push(f);else if(isRaw(f.name))raws.push(f)}
+  if(!raws.length&&!zips.length){toast('No NEF files found');return}
+  if(raws.length)addFiles(raws);
+  for(const z of zips){
+    const ph={id:++seq,status:'unzip',name:z.name,out:z.name,orient:1,make:'',model:''};items.push(ph);render();
+    try{
+      const ents=(await readZip(z)).filter(e=>!e.name.endsWith('/')&&isRaw(e.name)&&!junk(e.name)&&e.usize>0);
+      {const i=items.indexOf(ph);if(i>-1)items.splice(i,1)}
+      if(ents.length)addFiles(ents.map(e=>zipEntry(z,e)));else{render();toast(`No NEF files in ${z.name}`)}
+    }catch(err){const i=items.indexOf(ph);if(i>-1)items.splice(i,1);render();toast(err.message||'Couldn’t open that ZIP')}
+  }
 }
 function addFiles(list){
   list=list.filter(f=>f&&f.size);if(!list.length)return;
@@ -449,12 +512,21 @@ const hasFiles=e=>e.dataTransfer&&[...e.dataTransfer.types].includes('Files');
 window.addEventListener('dragenter',e=>{if(!hasFiles(e))return;e.preventDefault();depth++;over.classList.add('on')});
 window.addEventListener('dragover',e=>{if(!hasFiles(e))return;e.preventDefault();e.dataTransfer.dropEffect='copy'});
 window.addEventListener('dragleave',e=>{if(!hasFiles(e))return;depth=Math.max(0,depth-1);if(!depth)over.classList.remove('on')});
-window.addEventListener('drop',e=>{e.preventDefault();depth=0;over.classList.remove('on');if(e.dataTransfer)addFiles([...e.dataTransfer.files])});
+window.addEventListener('drop',e=>{
+  e.preventDefault();depth=0;over.classList.remove('on');const dt=e.dataTransfer;if(!dt)return;
+  const ents=[...(dt.items||[])].map(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry()).filter(Boolean);
+  if(ents.some(en=>en.isDirectory)){(async()=>{const out=[];for(const en of ents)await walk(en,out);ingest(out)})()}
+  else ingest([...dt.files]);
+});
 
 const file=$('#file'),pick=()=>file.click();
 $('#drop').addEventListener('click',pick);
 $('#drop').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}});
-file.addEventListener('change',()=>{addFiles([...file.files]);file.value=''});
+file.addEventListener('change',()=>{ingest([...file.files]);file.value=''});
+const dir=$('#dir');
+if(!('webkitdirectory' in dir))$('#addDir').hidden=true;
+$('#addDir').addEventListener('click',()=>dir.click());
+dir.addEventListener('change',()=>{ingest([...dir.files]);dir.value=''});
 
 const syncOpt=()=>{
   $('#m-orig').setAttribute('aria-pressed',opt.mode==='orig');$('#m-re').setAttribute('aria-pressed',opt.mode==='re');
