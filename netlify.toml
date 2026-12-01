@@ -1,7 +1,8 @@
 # NEF to JPG — Netlify configuration
 [build]
-  publish = "public"
-  command = "node set-domain.mjs \"$URL\""
+  # One repo, three sites: SITE_NAME (the Netlify project name) picks sites/<name>/
+  publish = "dist"
+  command = "node scripts/assemble.mjs"
 
 [functions]
   directory = "netlify/functions"
@@ -49,6 +50,12 @@
   for = "/*.png"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+[[headers]]
+  for = "/raw/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+    Cross-Origin-Resource-Policy = "same-origin"
+
 [[headers]]
   for = "/favicon.svg"
   [headers.values]

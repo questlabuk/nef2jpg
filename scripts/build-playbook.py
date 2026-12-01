@@ -59,7 +59,7 @@ td:first-child{{font-weight:600;color:var(--deep)}}
 </body>
 </html>
 """
-out = root / "public/playbook/index.html"
+out = root / "sites/nef2jpg/playbook/index.html"
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(page, encoding="utf-8")
 print("wrote", out)

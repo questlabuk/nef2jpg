@@ -1,0 +1,7 @@
+RAW processing on this site uses LibRaw (https://www.libraw.org), compiled to WebAssembly by the
+LibRaw-Wasm project (https://github.com/ybouane/LibRaw-Wasm, ISC licence).
+
+LibRaw is copyright (C) 2008-2026 LibRaw LLC and is used under the GNU Lesser General Public License
+version 2.1 (https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html), or at your choice the
+Common Development and Distribution License 1.0. LibRaw source code: https://github.com/LibRaw/LibRaw
+The WebAssembly build is loaded as a separate file (libraw.wasm) and can be replaced with another build.

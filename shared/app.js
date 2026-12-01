@@ -4,12 +4,17 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf = new Intl.NumberFormat('en-GB');
-const MODE = document.body.dataset.mode || '';
-const PAGE_PRESET = document.body.dataset.preset || '';
+const B = document.body.dataset;
+const MODE = B.mode || '';
+const PAGE_PRESET = B.preset || '';
+const EXT = (B.ext || 'nef,nrw').split(',');       // file types this site accepts
+const BRAND = B.brand || 'nikon';
+const LABEL = B.label || 'NEF';
+const ASSET = (document.querySelector('script[src$="app.js"]')?.getAttribute('src') || 'app.js').replace(/app\.js$/, '');
 const ic = (id, cls = 'i') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 
 /* ---------- options (remembered on this device) ---------- */
-const DEF = {preset:'original', fmt:'jpg', q:90, max:0, cam:true, noGps:true, artist:'', copyright:'',
+const DEF = {preset:'original', fmt:'jpg', q:90, max:0, raw:true, cam:true, noGps:true, artist:'', copyright:'',
   wm:{on:false, text:'', pos:'br', size:3, op:70}, pattern:'{name}', keepDirs:false, filter:'all'};
 const opt = JSON.parse(JSON.stringify(DEF));
 try { const s = JSON.parse(localStorage.getItem('nef2jpg2') || '{}'); Object.assign(opt, s, {wm:Object.assign({}, DEF.wm, s.wm || {})}); } catch (e) {}
@@ -97,72 +102,160 @@ const okSof = i => i && i.w > 0 && (i.sof === 0xC0 || i.sof === 0xC1 || i.sof ==
 
 function extract(buf) {
   const u = new Uint8Array(buf), N = u.length, cands = [];
-  const meta = {le:true, orient:1, make:'', model:'', software:'', ex:{}, copy:{ifd0:[], exif:[], gps:[]}, artistE:null, copyrightE:null,
+  const meta = {fmt:'tiff', le:true, orient:1, make:'', model:'', software:'', ex:{}, copy:{ifd0:[], exif:[], gps:[]}, artistE:null, copyrightE:null,
     raw:null, gps:null, shutter:null, serial:'', lensRange:'', fileSize:N};
-  const T = tiff(u, 0);
-  if (T) {
-    meta.le = T.le; const seen = new Set();
-    const add = (off, len) => { if (off > 0 && off + 2 < N) { const i = jpegInfo(u, off); if (okSof(i)) cands.push({off, end: Math.min(i.end, len ? off + len : i.end, N), w: i.w, h: i.h}); } };
-    const exifIFD = off => {
-      let d; try { d = T.ifd(off); } catch (e) { return; }
-      const t = d.tags, x = meta.ex;
-      for (const k of EXIF_COPY) if (t.has(k)) meta.copy.exif.push(T.copy(t.get(k)));
-      x.exp = T.rat(t.get(0x829A)); x.fn = T.num(t.get(0x829D)); x.prog = T.num(t.get(0x8822)); x.iso = T.num(t.get(0x8827));
-      x.dto = T.str(t.get(0x9003)); x.sub = T.str(t.get(0x9291)); x.tz = T.str(t.get(0x9011)); x.bias = T.num(t.get(0x9204));
-      x.meter = T.num(t.get(0x9207)); x.flash = T.num(t.get(0x9209)); x.fl = T.num(t.get(0x920A)); x.fl35 = T.num(t.get(0xA405));
-      x.lens = T.str(t.get(0xA434)); x.lensMake = T.str(t.get(0xA433)); x.serial = T.str(t.get(0xA431)); x.wb = T.num(t.get(0xA403));
-      const mn = t.get(0x927C);
-      if (mn && mn.size > 18 && String.fromCharCode(...u.subarray(mn.abs, mn.abs + 5)) === 'Nikon') {
-        const M = tiff(u, mn.abs + 10);
-        if (M) { try { const md = M.ifd(M.first).tags;
-          if (md.has(0x00A7)) meta.shutter = M.num(md.get(0x00A7));
-          if (md.has(0x001D)) meta.serial = M.str(md.get(0x001D));
-          const L = md.get(0x0084);
-          if (L && L.cnt >= 4) { const a = M.num(L, 0), b = M.num(L, 1), c = M.num(L, 2), e = M.num(L, 3);
-            if (a) meta.lensRange = (a === b ? `${+a.toFixed(1)}mm` : `${+a.toFixed(1)}–${+b.toFixed(1)}mm`) + (c ? (c === e ? ` f/${+c.toFixed(1)}` : ` f/${+c.toFixed(1)}–${+e.toFixed(1)}`) : ''); }
-        } catch (e) {} }
+  const add = (off, len) => { if (off > 0 && off + 2 < N) { const i = jpegInfo(u, off); if (okSof(i)) cands.push({off, end: Math.min(i.end, len ? off + len : i.end, N), w: i.w, h: i.h}); } };
+  const exifIFD = (T, off) => {
+    let d; try { d = T.ifd(off); } catch (e) { return; }
+    const t = d.tags, x = meta.ex;
+    if (T.le === meta.le) for (const k of EXIF_COPY) if (t.has(k)) meta.copy.exif.push(T.copy(t.get(k)));
+    x.exp = T.rat(t.get(0x829A)); x.fn = T.num(t.get(0x829D)); x.prog = T.num(t.get(0x8822)); x.iso = T.num(t.get(0x8827));
+    x.dto = T.str(t.get(0x9003)); x.sub = T.str(t.get(0x9291)); x.tz = T.str(t.get(0x9011)); x.bias = T.num(t.get(0x9204));
+    x.meter = T.num(t.get(0x9207)); x.flash = T.num(t.get(0x9209)); x.fl = T.num(t.get(0x920A)); x.fl35 = T.num(t.get(0xA405));
+    x.lens = T.str(t.get(0xA434)); x.lensMake = T.str(t.get(0xA433)); x.serial = T.str(t.get(0xA431)); x.wb = T.num(t.get(0xA403));
+    x.pxW = T.num(t.get(0xA002)); x.pxH = T.num(t.get(0xA003));
+    const mn = t.get(0x927C);
+    if (mn && mn.size > 18 && String.fromCharCode(...u.subarray(mn.abs, mn.abs + 5)) === 'Nikon') {
+      const M = tiff(u, mn.abs + 10);
+      if (M) { try { const md = M.ifd(M.first).tags;
+        if (md.has(0x00A7)) meta.shutter = M.num(md.get(0x00A7));
+        if (md.has(0x001D)) meta.serial = M.str(md.get(0x001D));
+        const L = md.get(0x0084);
+        if (L && L.cnt >= 4) { const a = M.num(L, 0), b = M.num(L, 1), c = M.num(L, 2), e = M.num(L, 3);
+          if (a) meta.lensRange = (a === b ? `${+a.toFixed(1)}mm` : `${+a.toFixed(1)}–${+b.toFixed(1)}mm`) + (c ? (c === e ? ` f/${+c.toFixed(1)}` : ` f/${+c.toFixed(1)}–${+e.toFixed(1)}`) : ''); }
+      } catch (e) {} }
+    }
+  };
+  const gpsIFD = (T, off) => {
+    let d; try { d = T.ifd(off); } catch (e) { return; }
+    const t = d.tags; if (T.le === meta.le) for (const e of t.values()) meta.copy.gps.push(T.copy(e));
+    const dms = e => e && e.cnt >= 3 ? T.num(e, 0) + T.num(e, 1) / 60 + T.num(e, 2) / 3600 : null;
+    let lat = dms(t.get(2)), lon = dms(t.get(4));
+    if (lat != null && lon != null && (lat || lon)) {
+      if (T.str(t.get(1)) === 'S') lat = -lat; if (T.str(t.get(3)) === 'W') lon = -lon;
+      let alt = T.num(t.get(6)); if (alt != null && T.num(t.get(5)) === 1) alt = -alt;
+      meta.gps = {lat, lon, alt};
+    }
+  };
+  const ifd0 = (T, t) => {
+    meta.orient = T.num(t.get(0x112)) || 1; meta.make = T.str(t.get(0x10F)); meta.model = T.str(t.get(0x110)); meta.software = T.str(t.get(0x131));
+    for (const k of [0x10F, 0x110, 0x132]) if (t.has(k)) meta.copy.ifd0.push(T.copy(t.get(k)));
+    if (t.has(0x13B)) meta.artistE = T.copy(t.get(0x13B)); if (t.has(0x8298)) meta.copyrightE = T.copy(t.get(0x8298));
+    if (t.has(0x8769)) exifIFD(T, T.num(t.get(0x8769)));
+    if (t.has(0x8825) && T.num(t.get(0x8825))) gpsIFD(T, T.num(t.get(0x8825)));
+  };
+  const seen = new Set();
+  const walk = (T, off, depth, first) => {
+    while (off && T.base + off < N && !seen.has(off) && depth < 6) {
+      seen.add(off); let d; try { d = T.ifd(off); } catch (e) { return; }
+      const t = d.tags;
+      if (first) ifd0(T, t);
+      if (t.has(0x201) && t.has(0x202)) add(T.num(t.get(0x201)), T.num(t.get(0x202)));
+      if (t.has(0x111) && t.has(0x117) && t.get(0x111).cnt === 1 && [6, 7].includes(T.num(t.get(0x103)))) add(T.num(t.get(0x111)), T.num(t.get(0x117)));
+      const ph = T.num(t.get(0x106));
+      if ((ph === 32803 || ph === 34892) && t.has(0x100)) { const w = T.num(t.get(0x100)), h = T.num(t.get(0x101)); if (!meta.raw || w * h > meta.raw.w * meta.raw.h) meta.raw = {w, h}; }
+      if (t.has(0x14A)) { const e = t.get(0x14A); for (let i = 0; i < Math.min(e.cnt, 8); i++) walk(T, T.num(e, i), depth + 1, false); }
+      off = d.next; first = false;
+    }
+  };
+  /* Canon CR3 (ISO media file): metadata sits in CMT1 (IFD0), CMT2 (Exif) and CMT4 (GPS) boxes; the full-size JPEG is found by the scan below */
+  const cr3 = () => {
+    meta.fmt = 'cr3'; const lim = Math.min(N - 12, 4 << 20); let got = 0;
+    for (let i = 8; i < lim && got < 3; i++) {
+      if (u[i] !== 0x43 || u[i + 1] !== 0x4D || u[i + 2] !== 0x54 || u[i + 3] < 0x31 || u[i + 3] > 0x34) continue;
+      const k = u[i + 3] - 0x30, T = tiff(u, i + 4); if (!T) continue;
+      try { if (k === 1) { meta.le = T.le; ifd0(T, T.ifd(T.first).tags); got++; } else if (k === 2) { exifIFD(T, T.first); got++; } else if (k === 4) { gpsIFD(T, T.first); got++; } } catch (e) {}
+    }
+  };
+  /* Canon CRW (CIFF heap) */
+  const crw = () => {
+    meta.fmt = 'crw'; const le = u[0] === 0x49, dv = new DataView(u.buffer, u.byteOffset, N), g16 = o => dv.getUint16(o, le), g32 = o => dv.getUint32(o, le);
+    const heap = (st, en, depth) => {
+      if (depth > 6 || en - st < 6 || en > N) return;
+      const dir = st + g32(en - 4); if (dir + 2 > N) return; const n = g16(dir); if (n > 1000) return;
+      for (let i = 0; i < n; i++) {
+        const p = dir + 2 + i * 10; if (p + 10 > N) return;
+        const tag = g16(p), id = tag & 0x3fff, inRec = (tag & 0xC000) === 0x4000, dt = id & 0x3800;
+        const size = inRec ? 8 : g32(p + 2), off = inRec ? p + 2 : st + g32(p + 6);
+        if (off + size > N) continue;
+        if (dt === 0x2800 || dt === 0x3000) { heap(off, off + size, depth + 1); continue; }
+        const str = () => { let r = ''; for (let k = 0; k < size; k++) r += String.fromCharCode(u[off + k]); return r; };
+        if (id === 0x2007) add(off, size);
+        else if (id === 0x080a) { const parts = str().split('\0').filter(Boolean); meta.make = parts[0] || ''; meta.model = parts[1] || ''; }
+        else if (id === 0x180e && size >= 4) { const d = new Date(g32(off) * 1000); if (!isNaN(d)) meta.ex.dto = d.toISOString().slice(0, 19).replace('T', ' ').replace(/-/g, ':'); }
+        else if (id === 0x1810 && size >= 16) { const rot = dv.getInt32(off + 12, le); meta.orient = {0: 1, 90: 6, 180: 3, 270: 8, [-90]: 8}[rot] || 1; meta.ex.pxW = g32(off); meta.ex.pxH = g32(off + 4); }
+        else if (id === 0x1029 && size >= 4) meta.ex.flRaw = g16(off + 2); // EOS: mm; PowerShot: 1/32 mm
+        else if (id === 0x0810) meta.ex.owner = str().replace(/\0[\s\S]*/, '').trim();
+        else if (id === 0x180b && size >= 4) meta.serial = String(g32(off));
+        else if (id === 0x1031 && size >= 6) { const w = g16(off + 2), h = g16(off + 4); if (w && h) meta.raw = {w, h}; }
+        else if (id === 0x080b) meta.software = str().replace(/\0[\s\S]*/, '').trim();
       }
     };
-    const gpsIFD = off => {
-      let d; try { d = T.ifd(off); } catch (e) { return; }
-      const t = d.tags; for (const e of t.values()) meta.copy.gps.push(T.copy(e));
-      const dms = e => e && e.cnt >= 3 ? T.num(e, 0) + T.num(e, 1) / 60 + T.num(e, 2) / 3600 : null;
-      let lat = dms(t.get(2)), lon = dms(t.get(4));
-      if (lat != null && lon != null && (lat || lon)) {
-        if (T.str(t.get(1)) === 'S') lat = -lat; if (T.str(t.get(3)) === 'W') lon = -lon;
-        let alt = T.num(t.get(6)); if (alt != null && T.num(t.get(5)) === 1) alt = -alt;
-        meta.gps = {lat, lon, alt};
-      }
-    };
-    const walk = (off, depth, first) => {
-      while (off && off < N && !seen.has(off) && depth < 6) {
-        seen.add(off); let d; try { d = T.ifd(off); } catch (e) { return; }
-        const t = d.tags;
-        if (first) {
-          meta.orient = T.num(t.get(0x112)) || 1; meta.make = T.str(t.get(0x10F)); meta.model = T.str(t.get(0x110)); meta.software = T.str(t.get(0x131));
-          for (const k of [0x10F, 0x110, 0x132]) if (t.has(k)) meta.copy.ifd0.push(T.copy(t.get(k)));
-          if (t.has(0x13B)) meta.artistE = T.copy(t.get(0x13B)); if (t.has(0x8298)) meta.copyrightE = T.copy(t.get(0x8298));
-          if (t.has(0x8769)) exifIFD(T.num(t.get(0x8769)));
-          if (t.has(0x8825) && T.num(t.get(0x8825))) gpsIFD(T.num(t.get(0x8825)));
-        }
-        if (t.has(0x201) && t.has(0x202)) add(T.num(t.get(0x201)), T.num(t.get(0x202)));
-        if (t.has(0x111) && t.has(0x117) && t.get(0x111).cnt === 1 && [6, 7].includes(T.num(t.get(0x103)))) add(T.num(t.get(0x111)), T.num(t.get(0x117)));
-        const ph = T.num(t.get(0x106));
-        if ((ph === 32803 || ph === 34892) && t.has(0x100)) { const w = T.num(t.get(0x100)), h = T.num(t.get(0x101)); if (!meta.raw || w * h > meta.raw.w * meta.raw.h) meta.raw = {w, h}; }
-        if (t.has(0x14A)) { const e = t.get(0x14A); for (let i = 0; i < Math.min(e.cnt, 8); i++) walk(T.num(e, i), depth + 1, false); }
-        off = d.next; first = false;
-      }
-    };
-    walk(T.first, 0, true);
+    heap(g32(2), N, 0);
+  };
+  const s4 = String.fromCharCode(...u.subarray(4, 8));
+  if (s4 === 'ftyp') cr3();
+  else if (N > 14 && String.fromCharCode(...u.subarray(6, 14)) === 'HEAPCCDR') crw();
+  else { const T = tiff(u, 0); if (T) { meta.le = T.le; walk(T, T.first, 0, true); } }
+  if (!meta.raw && meta.ex.pxW > 0 && meta.ex.pxH > 0) meta.raw = {w: meta.ex.pxW, h: meta.ex.pxH};
+  /* Some cameras (e.g. newer Sony bodies, CR3) keep their biggest JPEG outside the usual places: scan the file when needed */
+  const big = () => cands.reduce((a, c) => !a || c.w * c.h > a.w * a.h ? c : a, null);
+  let b0 = big();
+  if (!b0 || (meta.raw && b0.w * b0.h < meta.raw.w * meta.raw.h * .8)) {
+    for (let i = 0, hits = 0; i < N - 3 && hits < 200; i++) {
+      if (u[i] === 0xFF && u[i + 1] === 0xD8 && u[i + 2] === 0xFF) { hits++; const j = jpegInfo(u, i); if (okSof(j)) { cands.push({off: i, end: j.end, w: j.w, h: j.h}); i = j.end - 1; } }
+    }
+    b0 = big();
   }
-  if (!cands.length) for (let i = 0, hits = 0; i < N - 3 && hits < 40; i++) {
-    if (u[i] === 0xFF && u[i + 1] === 0xD8 && u[i + 2] === 0xFF) { hits++; const j = jpegInfo(u, i); if (okSof(j)) { cands.push({off:i, end:j.end, w:j.w, h:j.h}); i = j.end - 1; } }
-  }
-  if (!cands.length) throw new Error('No photo found inside this file. It may not be a Nikon RAW file.');
-  cands.sort((a, b) => b.w * b.h - a.w * a.h || (b.end - b.off) - (a.end - a.off));
-  const c = cands[0];
   if (!meta.serial) meta.serial = meta.ex.serial || '';
-  return {jpeg: u.slice(c.off, c.end), w: c.w, h: c.h, meta};
+  if (!b0) { if (meta.make || meta.raw || meta.fmt !== 'tiff') return {jpeg: null, w: 0, h: 0, meta}; throw new Error(`No photo found inside this file. It may not be a ${LABEL} file this site can read.`); }
+  return {jpeg: u.slice(b0.off, b0.end), w: b0.w, h: b0.h, meta};
+}
+
+/* ---------- full RAW development (LibRaw, loaded only when needed) ---------- */
+let lr = null, lrQ = Promise.resolve();
+function rawCall(fn) {
+  const run = async () => {
+    if (!lr) { const m = await import(new URL(ASSET + 'raw/index.js', location.href).href); lr = new m.default(); }
+    const r = lr; try { return await fn(r); } catch (e) { try { r.dispose(); } catch (x) {} if (lr === r) lr = null; throw e; }
+  };
+  const p = lrQ.then(run, run); lrQ = p.catch(() => {}); return p;
+}
+async function develop(it, half) {
+  const bytes = new Uint8Array(await it.src.arrayBuffer());
+  return rawCall(async r => {
+    await r.open(bytes, {useCameraWb: true, outputBps: 8, userQual: half ? 0 : 3, halfSize: !!half, outputColor: 1});
+    const im = await r.imageData(); if (!im || !im.data || im.colors < 3) throw new Error('This RAW file couldn’t be developed. The camera’s preview will be used instead.');
+    const c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+    const x = c.getContext('2d'), d = x.createImageData(im.width, im.height), sd = im.data, o = d.data, n = im.width * im.height, st = im.colors;
+    for (let i = 0, j = 0, k = 0; i < n; i++, j += st, k += 4) { o[k] = sd[j]; o[k + 1] = sd[j + 1]; o[k + 2] = sd[j + 2]; o[k + 3] = 255; }
+    x.putImageData(d, 0, 0); return c;
+  });
+}
+async function rawMeta(it) { // fills gaps (mostly old CRW files) from LibRaw's reading of the file
+  const bytes = new Uint8Array(await it.src.arrayBuffer());
+  const m = await rawCall(async r => { await r.open(bytes, {halfSize: true}); return r.metadata(true); });
+  if (!m) return; const mt = it.meta, x = mt.ex;
+  if (!x.exp && m.shutter > 0) x.exp = m.shutter >= 1 ? [Math.round(m.shutter * 10), 10] : [1, Math.round(1 / m.shutter)];
+  if (!x.fn && m.aperture > 0) x.fn = m.aperture; if (!x.iso && m.iso_speed > 0) x.iso = Math.round(m.iso_speed); if (!x.fl && m.focal_len > 0) x.fl = m.focal_len;
+  if (!x.lens && m.lens && m.lens.Lens) x.lens = String(m.lens.Lens).trim();
+
+  if (!mt.make && m.camera_make) mt.make = m.camera_make; if (!mt.model && m.camera_model) mt.model = m.camera_model;
+  if (!mt.serial && m.shootinginfo && m.shootinginfo.BodySerial) mt.serial = String(m.shootinginfo.BodySerial).trim();
+  if (m.width && m.height && (!mt.raw || m.width * m.height > mt.raw.w * mt.raw.h)) mt.raw = {w: m.width, h: m.height};
+}
+const crwFocal = mt => { const x = mt.ex; if (!x.fl && x.flRaw) x.fl = /powershot/i.test(mt.model) && x.flRaw > 100 ? +(x.flRaw / 32).toFixed(1) : x.flRaw; };
+function synthExif(mt) { // CRW has no EXIF block: build the basics so JPGs still carry camera details
+  if (mt.copy.exif.length || mt.copy.ifd0.length) return;
+  const te = new TextEncoder(), A = (tag, s) => { const e = te.encode(s), b = new Uint8Array(e.length + 1); b.set(e); return {tag, type: 2, cnt: b.length, bytes: b}; };
+  const R = (tag, n, d, type = 5) => { const b = new Uint8Array(8), v = new DataView(b.buffer); v.setUint32(0, n, true); v.setUint32(4, d, true); return {tag, type, cnt: 1, bytes: b}; };
+  const S = (tag, n) => { const b = new Uint8Array(2); new DataView(b.buffer).setUint16(0, n, true); return {tag, type: 3, cnt: 1, bytes: b}; };
+  mt.le = true; const x = mt.ex;
+  if (mt.make) mt.copy.ifd0.push(A(0x10F, mt.make)); if (mt.model) mt.copy.ifd0.push(A(0x110, mt.model)); if (x.dto) mt.copy.ifd0.push(A(0x132, x.dto));
+  if (x.exp) mt.copy.exif.push(R(0x829A, x.exp[0], x.exp[1])); if (x.fn) mt.copy.exif.push(R(0x829D, Math.round(x.fn * 10), 10));
+  if (x.iso) mt.copy.exif.push(S(0x8827, Math.min(65535, x.iso))); if (x.dto) mt.copy.exif.push(A(0x9003, x.dto), A(0x9004, x.dto));
+  if (x.fl) mt.copy.exif.push(R(0x920A, Math.round(x.fl * 10), 10)); if (x.lens) mt.copy.exif.push(A(0xA434, x.lens));
+  if (x.owner && !mt.artistE) mt.artistE = A(0x13B, x.owner);
 }
 
 /* ---------- JPEG segments + EXIF writing ---------- */
@@ -303,7 +396,8 @@ function bursts() {
 }
 
 /* ---------- files, folders, ZIPs ---------- */
-const isRaw = n => /\.(nef|nrw)$/i.test(n || '');
+const RAW_RE = new RegExp(`\\.(${EXT.join('|')})$`, 'i');
+const isRaw = n => RAW_RE.test(n || '');
 const isZip = f => /\.zip$/i.test(f.name || '') || /zip/.test(f.type || '');
 const junk = p => /(^|\/)__MACOSX\//.test(p) || /(^|\/)\._/.test(p);
 const dirOf = p => { const i = (p || '').lastIndexOf('/'); return i > 0 ? p.slice(0, i) : ''; };
@@ -346,7 +440,7 @@ async function walk(en, out) {
 async function ingest(files) {
   const raws = [], zips = [];
   for (const f of files) { if (!f || !f.size) continue; const path = f._path || f.webkitRelativePath || f.name; if (junk(path)) continue; if (isZip(f)) zips.push(f); else if (isRaw(f.name)) raws.push(f); }
-  if (!raws.length && !zips.length) { toast('No NEF files found'); return; }
+  if (!raws.length && !zips.length) { toast(`No ${LABEL} files found`); return; }
   if (raws.length) addFiles(raws.map(f => ({src: f, name: f.name, dir: dirOf(f._path || f.webkitRelativePath || '')})));
   for (const z of zips) {
     const ph = {id: ++seq, status: 'unzip', name: z.name}; items.push(ph); render();
@@ -355,7 +449,7 @@ async function ingest(files) {
       drop(ph);
       const base = z.name.replace(/\.zip$/i, '');
       if (ents.length) addFiles(ents.map(e => ({src: zipEntry(z, e), name: e.name.split('/').pop(), dir: [base, dirOf(e.name)].filter(Boolean).join('/')})));
-      else { render(); toast(`No NEF files in ${z.name}`); }
+      else { render(); toast(`No ${LABEL} files in ${z.name}`); }
     } catch (err) { drop(ph); render(); toast(err.message || 'Couldn’t open that ZIP'); }
   }
 }
@@ -367,14 +461,19 @@ function addFiles(list) {
 }
 async function getJ(it) {
   if (cache.has(it.id)) { const j = cache.get(it.id); cacheSet(it.id, j); return j; }
-  const r = extract(await it.src.arrayBuffer()); cacheSet(it.id, r.jpeg); return r.jpeg;
+  const r = extract(await it.src.arrayBuffer()); if (!r.jpeg) throw new Error('No preview in this file'); cacheSet(it.id, r.jpeg); return r.jpeg;
 }
 async function process(it) {
   if (!items.includes(it)) return;
   try {
     const r = extract(await it.src.arrayBuffer());
+    if (!r.jpeg) return await processRawOnly(it, r.meta);
     cacheSet(it.id, r.jpeg);
     Object.assign(it, {w: r.w, h: r.h, meta: r.meta, orient: r.meta.orient});
+    if (r.meta.fmt === 'crw' || (!r.meta.ex.exp && !r.meta.ex.iso)) { try { await rawMeta(it); } catch (e) {} }
+    crwFocal(r.meta);
+    synthExif(r.meta);
+    it.small = !!(r.meta.raw && r.w * r.h < r.meta.raw.w * r.meta.raw.h * .8);
     const pv = hasExif(r.jpeg) ? previewOrient(r.jpeg) : 0;
     it.drawO = pv ? 1 : it.orient; it.effO = pv || it.orient;
     const bmp = await createImageBitmap(new Blob([r.jpeg], {type: 'image/jpeg'}));
@@ -389,15 +488,34 @@ async function process(it) {
   if (autoOpen && it.status === 'done' && vw.hidden) { autoOpen = false; openViewer(it.id); }
 }
 
+async function processRawOnly(it, meta) { // no JPEG inside the file: develop the RAW for the thumbnail and every download
+  try {
+    Object.assign(it, {meta, orient: 1, drawO: 1, effO: 1, rawOnly: true, small: true});
+    try { await rawMeta(it); } catch (e) {} crwFocal(meta); synthExif(meta);
+    const c0 = await develop(it, true); it.w = c0.width; it.h = c0.height;
+    if (!meta.raw) meta.raw = {w: c0.width * 2, h: c0.height * 2};
+    const s = Math.min(1, 640 / Math.max(c0.width, c0.height)), c = paint(c0, 1, {cx: 0, cy: 0, cw: c0.width, ch: c0.height, s, ow: Math.round(c0.width * s), oh: Math.round(c0.height * s)});
+    c0.width = c0.height = 0;
+    Object.assign(it, analyse(c)); it.thumb = URL.createObjectURL(await toBlob(c, 'image/jpeg', .82)); c.width = c.height = 0;
+    it.status = 'done';
+  } catch (e) { it.status = 'error'; it.err = 'This file has no preview and its RAW data couldn’t be read.'; }
+  schedule();
+  if (autoOpen && it.status === 'done' && vw.hidden) { autoOpen = false; openViewer(it.id); }
+}
+
 /* ---------- output ---------- */
 async function build(it) {
-  const P = preset(), j = await getJ(it), wm = opt.wm.on && (opt.wm.text || opt.artist).trim();
-  if (P.id === 'original' && !wm) {
+  const P = preset(), wm = opt.wm.on && (opt.wm.text || opt.artist).trim();
+  const useRaw = it.rawOnly || (it.small && opt.raw), j = it.rawOnly ? null : await getJ(it);
+  if (P.id === 'original' && !wm && !useRaw) {
     const seg = buildExif(it, {orient: it.effO});
     return {blob: new Blob([insertSeg(stripExif(j), seg)], {type: 'image/jpeg'}), ext: 'jpg'};
   }
-  const bmp = await createImageBitmap(new Blob([j], {type: 'image/jpeg'}));
-  const c = paint(bmp, it.drawO, plan(it, P, bmp.width, bmp.height, it.drawO)); bmp.close && bmp.close();
+  let src = null, o = it.drawO;
+  if (useRaw) { try { src = await develop(it, false); o = 1; } catch (e) { toast(e.message); } }
+  if (!src && !j) throw new Error('This file couldn’t be developed.');
+  if (!src) src = await createImageBitmap(new Blob([j], {type: 'image/jpeg'}));
+  const c = paint(src, o, plan(it, P, src.width, src.height, o)); src.close ? src.close() : (src.width = src.height = 0);
   watermark(c);
   let fmt = P.id === 'custom' ? opt.fmt : (P.fmt || 'jpg'); if (!enc[fmt]) fmt = 'jpg';
   const mime = fmt === 'jpg' ? 'image/jpeg' : 'image/' + fmt;
@@ -409,14 +527,14 @@ async function build(it) {
 }
 function outName(it, i, ext) {
   const d = it.meta?.ex?.dto || '', map = {name: it.name.replace(/\.[^.]+$/, ''), date: d ? d.slice(0, 10).replace(/:/g, '-') : '', time: d ? d.slice(11, 19).replace(/:/g, '') : '',
-    camera: (it.meta?.model || '').replace(/^NIKON\s*/i, '').replace(/\s+/g, '-'), seq: String(i + 1).padStart(4, '0'), rating: String(it.rating || 0), shutter: String(it.meta?.shutter ?? '')};
+    camera: (it.meta?.model || '').replace(/^(NIKON|Canon|SONY)\s+/i, '').replace(/\s+/g, '-'), seq: String(i + 1).padStart(4, '0'), rating: String(it.rating || 0), shutter: String(it.meta?.shutter ?? '')};
   let s = (opt.pattern || '{name}').replace(/\{(\w+)\}/g, (m, k) => k in map ? map[k] : m);
   s = s.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '-').replace(/\s+/g, ' ').replace(/-{2,}/g, '-').replace(/^[-_. ]+|[-_. ]+$/g, '') || map.name || 'photo';
   return s + '.' + ext;
 }
 function presetWarn(it) {
   const P = preset(); if (!P.minMP || !it.w) return '';
-  const g = plan(it, P, it.w, it.h, it.drawO), mp = g.ow * g.oh / 1e6;
+  const big = (it.small && opt.raw) || it.rawOnly, g = big ? plan(it, P, it.meta.raw.w, it.meta.raw.h, it.effO) : plan(it, P, it.w, it.h, it.drawO), mp = g.ow * g.oh / 1e6;
   return mp < P.minMP ? `${mp.toFixed(1)} MP is below ${P.label}’s ${P.minMP} MP minimum` : '';
 }
 
@@ -508,7 +626,8 @@ function render() {
     if (MODE === 'shutter') b.push(`<span class="bd p" title="Shutter count">${it.meta.shutter != null ? nf.format(it.meta.shutter) + ' shots' : 'No count'}</span>`);
     if (it.flag === 1) b.push(`<span class="bd p" title="Pick">${ic('flag')}Pick</span>`);
     const pw = presetWarn(it); if (pw) b.push(`<span class="bd w" title="${esc(pw)}">${ic('warn')}${(W * H / 1e6).toFixed(1)} MP</span>`);
-    if (it.meta.raw && W * H < it.meta.raw.w * it.meta.raw.h * .8) b.push(`<span class="bd w" title="This camera only stored a reduced-size preview">${ic('warn')}Small</span>`);
+    if (it.small) b.push(opt.raw || it.rawOnly ? `<span class="bd s" title="The camera only stored a ${(W * H / 1e6).toFixed(1)} MP preview, so this photo is developed from the RAW data at full size (${(it.meta.raw.w * it.meta.raw.h / 1e6).toFixed(1)} MP) when you download it">${ic('cam')}RAW</span>`
+      : `<span class="bd w" title="This camera only stored a reduced-size preview. Turn on Full RAW to develop it at full size.">${ic('warn')}Small</span>`);
     else if (!it.meta.raw && W * H < 2e6) b.push(`<span class="bd w" title="Only a small preview is stored in this file">${ic('warn')}Small</span>`);
     if (it.hi > .02) b.push(`<span class="bd w" title="${(it.hi * 100).toFixed(1)}% of the photo is blown out">${ic('sun')}${Math.round(it.hi * 100)}%</span>`);
     if (it.burst) b.push(`<span class="bd s" title="Burst of ${it.burst.n}${it.burst.best ? ' · sharpest' : ''}">${ic('layers')}${it.burst.i}/${it.burst.n}${it.burst.best ? ' ★' : ''}</span>`);
@@ -533,6 +652,7 @@ function syncControls() {
   $('#q').value = opt.q; $('#qL').textContent = `Quality ${opt.q}%`;
   const mi = Math.max(0, SIZES.indexOf(+opt.max)); $('#max').value = mi; $('#mL').textContent = mi ? `${SIZES[mi]} px` : 'Full size';
   $('#q').setAttribute('aria-valuetext', `${opt.q} percent`); $('#max').setAttribute('aria-valuetext', $('#mL').textContent);
+  $('#rawB').setAttribute('aria-pressed', opt.raw);
   $('#cam').setAttribute('aria-pressed', opt.cam); $('#gps').setAttribute('aria-pressed', opt.noGps);
   $('#cr').setAttribute('aria-pressed', !!(opt.artist || opt.copyright)); $('#wmB').setAttribute('aria-pressed', opt.wm.on);
   $('#ren').setAttribute('aria-pressed', opt.pattern !== '{name}' || opt.keepDirs);
@@ -571,7 +691,16 @@ function renPreview() {
 }
 
 /* ---------- viewer ---------- */
-const vw = $('#vw'); let vList = [], vI = 0, vUrl = '', zoom = false, clip = false;
+const vw = $('#vw'); let vList = [], vI = 0, vUrl = '', zoom = false, clip = false, vFull = false;
+async function vwRaw(it, half) { // show the photo developed from RAW (half size to browse, full size for 100% zoom)
+  const msg = $('#vMsg'); msg.textContent = half ? 'Developing RAW…' : 'Developing full size…'; msg.hidden = false;
+  try {
+    const c = await develop(it, half); if (cur() !== it) return;
+    const b = await toBlob(c, 'image/jpeg', .9); c.width = c.height = 0; if (cur() !== it) return;
+    const u = URL.createObjectURL(b); if (vUrl) URL.revokeObjectURL(vUrl); vUrl = u; $('#vImg').src = u; vFull = !half;
+  } catch (e) { toast(e.message || 'Couldn’t develop this RAW file'); }
+  finally { if (cur() === it || !cur()) msg.hidden = true; }
+}
 function openViewer(id) {
   vList = visible().filter(i => i.status === 'done').map(i => i.id);
   if (!vList.length) return; vI = Math.max(0, vList.indexOf(id ?? vList[0]));
@@ -582,11 +711,13 @@ const cur = () => items.find(i => i.id === vList[vI]);
 async function vwLoad() {
   const it = cur(); if (!it) return closeViewer();
   vwSide(); setZoom(false);
-  const img = $('#vImg'); img.alt = it.name; img.src = it.thumb;
+  const img = $('#vImg'); img.alt = it.name; img.src = it.thumb; vFull = false;
+  if (it.rawOnly) { await vwRaw(it, true); showMask(); return; }
   try {
     const j = await getJ(it); if (cur() !== it) return;
     const u = URL.createObjectURL(new Blob([insertSeg(stripExif(j), buildExif(it, {orient: it.effO, full: false}))], {type: 'image/jpeg'}));
     if (vUrl) URL.revokeObjectURL(vUrl); vUrl = u; img.src = u;
+    if (it.small && opt.raw) await vwRaw(it, true);
   } catch (e) {}
   showMask();
   const nx = items.find(i => i.id === vList[vI + 1]); if (nx) getJ(nx).catch(() => {});
@@ -594,7 +725,7 @@ async function vwLoad() {
 async function showMask() {
   const it = cur(), m = $('#vMask'); m.hidden = !clip; if (!clip || !it) return;
   if (!it.mask) {
-    const bmp = await createImageBitmap(new Blob([await getJ(it)], {type: 'image/jpeg'}));
+    const bmp = it.rawOnly ? await createImageBitmap(await (await fetch(it.thumb)).blob()) : await createImageBitmap(new Blob([await getJ(it)], {type: 'image/jpeg'}));
     const g = plan(it, {id: 'custom'}, bmp.width, bmp.height, it.drawO), s = Math.min(1, 1600 / Math.max(g.cw, g.ch));
     const c = paint(bmp, it.drawO, {...g, s, ow: Math.round(g.cw * s), oh: Math.round(g.ch * s)}); bmp.close && bmp.close();
     const x = c.getContext('2d', {willReadFrequently: true}), d = x.getImageData(0, 0, c.width, c.height), p = d.data;
@@ -609,9 +740,10 @@ const PROG = {1: 'Manual', 2: 'Program', 3: 'Aperture priority', 4: 'Shutter pri
 const METER = {1: 'Average', 2: 'Centre-weighted', 3: 'Spot', 5: 'Matrix', 6: 'Partial', 0: ''};
 function details(it) {
   const m = it.meta, x = m.ex, o = it.effO, sw = o >= 5 && o <= 8, W = sw ? it.h : it.w, H = sw ? it.w : it.h, rows = [];
-  const make = (m.make || '').replace(/\s*CORPORATION\s*/i, '').trim(), model = (m.model || '').replace(new RegExp('^' + make + '\\s*', 'i'), '');
-  rows.push(['Shutter count', m.shutter != null ? nf.format(m.shutter) : 'Not recorded in this file', m.shutter != null ? 'big' : '']);
-  rows.push(['Camera', [make && make[0] + make.slice(1).toLowerCase(), model].filter(Boolean).join(' ') || 'Unknown']);
+  const mk = (m.make || '').replace(/\s*(CORPORATION|Inc\.?)\s*/i, '').trim(), make = mk ? mk[0].toUpperCase() + mk.slice(1).toLowerCase() : '';
+  const model = (m.model || '').replace(new RegExp('^' + mk + '\\s*', 'i'), '');
+  if (m.shutter != null || BRAND === 'nikon') rows.push(['Shutter count', m.shutter != null ? nf.format(m.shutter) : 'Not recorded in this file', m.shutter != null ? 'big' : '']);
+  rows.push(['Camera', [make, model].filter(Boolean).join(' ') || 'Unknown']);
   if (m.serial) rows.push(['Serial number', m.serial]);
   if (x.lens || m.lensRange) rows.push(['Lens', x.lens || m.lensRange]);
   const exp = [fmtExp(x.exp), x.fn ? `f/${+x.fn.toFixed(1)}` : '', x.iso ? `ISO ${x.iso}` : '', x.bias ? `${x.bias > 0 ? '+' : ''}${+x.bias.toFixed(1)} EV` : ''].filter(Boolean).join(' · ');
@@ -621,9 +753,12 @@ function details(it) {
   if (mode) rows.push(['Mode', mode]);
   if (x.dto) { const t = when(it); rows.push(['Taken', t != null ? new Date(t).toLocaleString('en-GB', {timeZone: 'UTC', dateStyle: 'medium', timeStyle: 'medium'}) + (x.tz ? ` (UTC${x.tz})` : '') : x.dto]); }
   if (m.software) rows.push(['Firmware', m.software]);
-  rows.push(['Embedded JPEG', `${W} × ${H} px (${(W * H / 1e6).toFixed(1)} MP)`]);
-  if (m.raw) { const pct = W * H / (m.raw.w * m.raw.h); rows.push(['Sensor', `${m.raw.w} × ${m.raw.h} px (${(m.raw.w * m.raw.h / 1e6).toFixed(1)} MP)`]);
-    rows.push(['Full size?', pct >= .8 ? '<span class="ok">Yes, full resolution</span>' : `<span class="no">No, ${Math.round(pct * 100)}% of the sensor</span>`, '', true]); }
+  if (x.owner) rows.push(['Owner', x.owner]);
+  if (it.rawOnly) { rows.push(['Embedded JPEG', 'None in this file']); if (m.raw) rows.push(['Sensor', `${m.raw.w} × ${m.raw.h} px (${(m.raw.w * m.raw.h / 1e6).toFixed(1)} MP)`]);
+    rows.push(['Full size?', '<span class="ok">Developed from the RAW data</span>', '', true]); }
+  else rows.push(['Embedded JPEG', `${W} × ${H} px (${(W * H / 1e6).toFixed(1)} MP)`]);
+  if (m.raw && !it.rawOnly) { const pct = W * H / (m.raw.w * m.raw.h); rows.push(['Sensor', `${m.raw.w} × ${m.raw.h} px (${(m.raw.w * m.raw.h / 1e6).toFixed(1)} MP)`]);
+    rows.push(['Full size?', pct >= .8 ? '<span class="ok">Yes, full resolution</span>' : `<span class="no">Preview is ${Math.round(pct * 100)}% of the sensor</span>` + (opt.raw ? '<br>Downloads are developed from the RAW data at full size' : '<br>Turn on Full RAW for full-size downloads'), '', true]); }
   rows.push(['File size', `${(m.fileSize / 1048576).toFixed(1)} MB`]);
   if (m.gps) { const {lat, lon, alt} = m.gps, url = `https://www.openstreetmap.org/?mlat=${lat.toFixed(6)}&mlon=${lon.toFixed(6)}#map=15/${lat.toFixed(5)}/${lon.toFixed(5)}`;
     rows.push(['Location', `${Math.abs(lat).toFixed(5)}° ${lat >= 0 ? 'N' : 'S'}, ${Math.abs(lon).toFixed(5)}° ${lon >= 0 ? 'E' : 'W'}${alt != null ? ` · ${Math.round(alt)} m` : ''}<br><a class="map" href="${url}" target="_blank" rel="noopener">Open map</a>${opt.noGps ? ' · <span class="no">removed from downloads</span>' : ''}`, '', true]); }
@@ -653,7 +788,7 @@ function drawHist(it) {
   x.globalCompositeOperation = 'source-over';
 }
 function setZoom(z, ev) {
-  zoom = z; const st = $('#stage'), img = $('#vImg'); st.classList.toggle('zoom', z); $('#vZoom').setAttribute('aria-pressed', z);
+  zoom = z; { const it = cur(); if (z && it && (it.rawOnly || (it.small && opt.raw)) && !vFull) vwRaw(it, false); } const st = $('#stage'), img = $('#vImg'); st.classList.toggle('zoom', z); $('#vZoom').setAttribute('aria-pressed', z);
   if (z) { const r = img.getBoundingClientRect(); requestAnimationFrame(() => {
     const fx = ev ? (ev.clientX - r.left) / r.width : .5, fy = ev ? (ev.clientY - r.top) / r.height : .5;
     st.scrollLeft = img.offsetWidth * fx - st.clientWidth / 2; st.scrollTop = img.offsetHeight * fy - st.clientHeight / 2; }); }
@@ -707,6 +842,8 @@ $('#pFilter').addEventListener('click', e => { const b = e.target.closest('[data
 $('#fmt').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; opt.fmt = b.dataset.f; save(); syncControls(); });
 $('#q').addEventListener('input', e => { opt.q = +e.target.value; save(); syncControls(); });
 $('#max').addEventListener('input', e => { opt.max = SIZES[+e.target.value] || 0; save(); syncControls(); });
+$('#rawB').addEventListener('click', () => { opt.raw = !opt.raw; save(); render(); if (!vw.hidden) vwLoad();
+  toast(opt.raw ? 'Photos with a small camera preview will be developed from the RAW data at full size' : 'The camera’s own preview will be used, even when it’s small'); });
 $('#cam').addEventListener('click', () => { opt.cam = !opt.cam; save(); syncControls(); toast(opt.cam ? 'Camera details will be kept in your JPGs' : 'Camera details will be removed from your JPGs'); });
 $('#gps').addEventListener('click', () => { opt.noGps = !opt.noGps; save(); syncControls(); if (!vw.hidden) vwSide(); toast(opt.noGps ? 'Location will be removed from downloads' : 'Location will be kept in downloads'); });
 $('#artist').addEventListener('input', e => { opt.artist = e.target.value; save(); syncControls(); });
@@ -765,6 +902,7 @@ addEventListener('beforeunload', e => { if (items.some(i => i.status === 'done' 
   for (const f of ['webp', 'avif']) { try { const c = document.createElement('canvas'); c.width = c.height = 2; const b = await toBlob(c, 'image/' + f, .8); enc[f] = b.type === 'image/' + f; } catch (e) {} }
   syncControls();
 })();
+if (/[?&]debug\b/.test(location.search)) window.__app = {extract, items, develop, build, render};
 const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
 render();
 

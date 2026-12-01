@@ -124,6 +124,7 @@ input[type=range]:focus-visible{outline:3px solid var(--sage);outline-offset:-6p
 .stage{min-height:0}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .stage.zoom #vImg{position:static;width:auto;height:auto;max-width:none;max-height:none}
+.vmsg{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:4;background:rgba(23,19,28,.8);color:#fff;font:600 13px system-ui,sans-serif;padding:8px 14px;border-radius:999px}
 .stage .mask{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .stage.zoom .mask{display:none}
 .vbar{position:fixed;left:calc((100vw - 360px)/2);bottom:16px;transform:translateX(-50%);display:flex;gap:6px;background:rgba(23,19,28,.75);backdrop-filter:blur(8px);border-radius:18px;padding:5px;z-index:3}

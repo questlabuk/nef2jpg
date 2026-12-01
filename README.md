@@ -1,72 +1,51 @@
-# NEF to JPG — deploy guide
+# NEF2JPG · ARW2JPG · CRW2JPG
 
-A free, in-browser Nikon NEF/NRW → JPG converter with built-in SEO and a private, cookie-free visitor dashboard at `/stats`.
+Three free, private RAW-to-JPG converters that run entirely in the browser, built from one codebase:
 
-## What's inside
+| Site | Formats | Netlify project |
+| --- | --- | --- |
+| https://nef2jpg.com | Nikon NEF, NRW | nef2jpg |
+| https://arw2jpg.com | Sony ARW (SRF, SR2) | arw2jpg |
+| https://crw2jpg.com | Canon CRW, CR2, CR3 | crw2jpg |
+
+Each site uses the camera's full-size JPEG inside the RAW file when there is one. When the camera only stored a small preview
+(most Sony bodies, old Canon CRW), it develops the RAW data at full size with LibRaw (WebAssembly, LGPL 2.1), in the browser.
+
+## How the repo is laid out
 
 ```
-public/                  ← the website Netlify serves
-  index.html             converter page (generated — see below)
-  app.js, app.css        the whole app, shared by every tool page
-  nikon-shutter-count/   shutter count checker page (generated)
-  nef-exif-viewer/       EXIF viewer page (generated)
-  nef-to-jpg-for-unsplash/  stock-site page with the Unsplash preset (generated)
-  stats/index.html       password-protected visitor dashboard
-  playbook/index.html    your organic-traffic playbook (built from docs/playbook.md)
-  404.html, robots.txt, sitemap.xml, site.webmanifest
-  favicon.svg, favicon-32.png, apple-touch-icon.png, icon-192.png, icon-512.png, og-image.png
-netlify/functions/
-  track.mjs              POST /api/track  – records an anonymous visit
-  stats.mjs              GET  /api/stats  – returns visits to the dashboard
-src/page.html            the page template all tool pages are built from
-scripts/build-pages.py   builds the tool pages: titles, descriptions, articles, FAQs, structured data, sitemap
-netlify.toml             build, headers, redirects
-package.json             one dependency: @netlify/blobs
-set-domain.mjs           fills in your site address (runs on every build)
+shared/                 the app, identical on every site
+  app.js, app.css       converter, viewer, presets, EXIF, culling, ZIP/XMP export
+  raw/                  LibRaw WebAssembly build (loaded only when needed) + licence
+  stats/                password-protected visitor dashboard (/stats)
+sites/<name>/           each site's pages, icons, share image, manifest, robots, 404, sitemap
+  nef2jpg/playbook/     the organic-traffic playbook (/playbook)
+src/page.html           the page template every tool page is built from
+scripts/
+  build-pages.py        page text, FAQs, structured data and sitemaps for all three sites
+  make-assets.py        icons, share images, manifest, robots and 404 per site (needs Playwright)
+  build-playbook.py     /playbook from docs/playbook.md
+  assemble.mjs          Netlify build: shared/ + sites/$SITE_NAME/ -> dist/, fills in the site address
+netlify/functions/      track.mjs (POST /api/track), stats.mjs (GET /api/stats) — shared; each site keeps its own data
+netlify.toml            build, headers, redirects (shared)
 ```
 
-## Deploy (pick one)
+## Deploying
 
-The stats need Netlify Functions, which run only when Netlify **builds** the site. Use Git or the CLI.
-Plain drag-and-drop of `public/` will host the converter, but `/stats` will stay empty.
+All three Netlify projects are linked to this repository with the default settings: Netlify runs
+`node scripts/assemble.mjs`, which uses the project name (`SITE_NAME`) to pick `sites/<name>/`, and publishes `dist/`.
+Every push to `main` redeploys all three.
 
-**A. GitHub (recommended — every push redeploys)**
-1. This repository: https://github.com/questlabuk/nef2jpg
-2. In Netlify: **Add new project → Import an existing project → GitHub**, pick the repo.
-   The settings come from `netlify.toml`; leave them as they are. Click **Deploy**.
+Each project needs its own `STATS_KEY` environment variable (the /stats password); redeploy after adding or changing it.
 
-**B. Netlify CLI**
-```
-npm install -g netlify-cli
-npm install
-netlify login
-netlify deploy --build --prod
-```
+## Editing
 
-## After the first deploy
-
-1. **Set the stats password.** Netlify → Project configuration → Environment variables → add
-   `STATS_KEY` = a long password only you know. Optional: `STATS_SALT` = any random text.
-   Then **Deploys → Trigger deploy** so the functions pick it up.
-2. **Check your address is filled in.** View the page source and search for `canonical`.
-   It should show your real URL. The build fills it in from Netlify's `URL` setting automatically,
-   so if you add a custom domain later, just redeploy.
-3. **Open the dashboard:** `https://your-site/stats/` and enter the password.
-4. **Read the playbook:** `https://your-site/playbook/`. It is hidden from search engines but not password-protected.
-   Edit `docs/playbook.md`, then run `pip install markdown && python3 scripts/build-playbook.py`.
-
-## Tracking campaigns
-
-Add `?utm_source=reddit` (or `?ref=reddit`) to links you share. The dashboard groups visits by it.
+- Page text, FAQs, search data: `scripts/build-pages.py`, then `python3 scripts/build-pages.py`.
+- Layout: `src/page.html`, then rebuild the pages.
+- App behaviour: `shared/app.js` and `shared/app.css` (no build step).
+- Try a site locally: `node scripts/assemble.mjs arw2jpg && npx serve dist`.
 
 ## Privacy
 
-No cookies, no local storage for tracking, no IP addresses stored. Visitors are counted with a salted
-hash of network address + browser. Do Not Track / Global Privacy Control visitors and bots are skipped.
-Photos are never uploaded — conversion happens in the visitor's browser.
-
-## Editing the tool pages
-
-Page text, FAQs and search data live in `scripts/build-pages.py`; the shared layout is `src/page.html`.
-After a change run `python3 scripts/build-pages.py` and commit the regenerated files in `public/`.
-The app itself is `public/app.js` and `public/app.css`.
+Photos never leave the visitor's device. Visit stats are cookie-free: a salted hash of network address + browser,
+no IP addresses stored, Do Not Track / Global Privacy Control respected.

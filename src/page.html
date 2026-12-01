@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {{HEAD}}
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
-<meta name="author" content="NEF2JPG">
-<meta name="application-name" content="NEF2JPG">
-<meta name="apple-mobile-web-app-title" content="NEF2JPG">
+<meta name="author" content="{{NAME}}">
+<meta name="application-name" content="{{NAME}}">
+<meta name="apple-mobile-web-app-title" content="{{NAME}}">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
@@ -19,16 +19,16 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="NEF2JPG">
+<meta property="og:site_name" content="{{NAME}}">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="__SITE__/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="NEF2JPG: free Nikon RAW tools in your browser">
+<meta property="og:image:alt" content="{{NAME}}: free {{BRANDTXT}} RAW tools in your browser">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="__SITE__/og-image.png">
-<meta name="twitter:image:alt" content="NEF2JPG: free Nikon RAW tools in your browser">
+<meta name="twitter:image:alt" content="{{NAME}}: free {{BRANDTXT}} RAW tools in your browser">
 <link rel="stylesheet" href="{{R}}app.css">
 </head>
 <body{{BODY}}>
@@ -66,7 +66,7 @@
 
 <main class="app">
   <header class="head">
-    <a class="logo" href="{{HOME}}" aria-label="NEF2JPG home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ecdff5"/><rect x="12" y="16" width="40" height="32" rx="5" fill="none" stroke="#5b3f7a" stroke-width="4"/><circle cx="25" cy="27" r="4" fill="#f08f7a"/><path d="M14 44l12-11 8 7 6-5 10 9" fill="none" stroke="#5b3f7a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>NEF<b>2</b>JPG</span></a>
+    <a class="logo" href="{{HOME}}" aria-label="{{NAME}} home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ecdff5"/><rect x="12" y="16" width="40" height="32" rx="5" fill="none" stroke="#5b3f7a" stroke-width="4"/><circle cx="25" cy="27" r="4" fill="#f08f7a"/><path d="M14 44l12-11 8 7 6-5 10 9" fill="none" stroke="#5b3f7a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>{{L}}<b>2</b>JPG</span></a>
     <nav class="tools" aria-label="Tools">{{NAV}}</nav>
   </header>
 
@@ -74,6 +74,7 @@
     <div class="bar top">
       <div class="grp" role="toolbar" aria-label="Output">
         <button type="button" class="tb wide" id="presetB" data-pop="pPreset" aria-haspopup="dialog" aria-expanded="false" title="Choose an output preset"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg><small id="presetL">Original</small></button>
+        <button type="button" class="tb" id="rawB" aria-pressed="true" title="When the camera only stored a small preview, develop the RAW data at full size (slower)"><svg class="i" aria-hidden="true"><use href="#i-cam"/></svg><small>Full RAW</small></button>
         <span class="sum" id="sum"></span>
         <span id="custom" hidden style="display:flex;align-items:stretch">
           <span class="seg" id="fmt" role="group" aria-label="Format"><button type="button" data-f="jpg">JPG</button><button type="button" data-f="webp">WebP</button><button type="button" data-f="avif">AVIF</button></span>
@@ -85,15 +86,15 @@
 
     <div class="side left">
       <div class="grp" role="toolbar" aria-label="Add photos">
-        <button type="button" class="tb" id="bFiles" title="Add NEF or NRW files"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg><small>Files</small></button>
+        <button type="button" class="tb" id="bFiles" title="Add {{EXTTXT}} files"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg><small>Files</small></button>
         <button type="button" class="tb" id="bDir" title="Add a whole folder, including subfolders"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg><small>Folder</small></button>
-        <button type="button" class="tb" id="bZip" title="Add a ZIP of NEF files"><svg class="i" aria-hidden="true"><use href="#i-zipf"/></svg><small>ZIP</small></button>
+        <button type="button" class="tb" id="bZip" title="Add a ZIP of {{LABEL}} files"><svg class="i" aria-hidden="true"><use href="#i-zipf"/></svg><small>ZIP</small></button>
       </div>
     </div>
 
     <div class="boxwrap">
-      <section class="box empty" id="box" tabindex="0" role="button" aria-label="Drop NEF files, folders or ZIPs, or click to choose files">
-        <div id="empty"><div class="disc"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg></div><p class="hint">Drop NEF files, folders or ZIPs</p></div>
+      <section class="box empty" id="box" tabindex="0" role="button" aria-label="Drop {{LABEL}} files, folders or ZIPs, or click to choose files">
+        <div id="empty"><div class="disc"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg></div><p class="hint">Drop {{LABEL}} files, folders or ZIPs</p></div>
         <div class="grid" id="grid" hidden aria-live="polite"></div>
       </section>
     </div>
@@ -120,7 +121,7 @@
     </div>
   </div>
 
-  <input type="file" id="file" accept=".nef,.NEF,.nrw,.NRW,.zip,.ZIP,application/zip" multiple aria-label="Choose NEF or ZIP files">
+  <input type="file" id="file" accept="{{ACCEPT}},.zip,.ZIP,application/zip" multiple aria-label="Choose {{LABEL}} or ZIP files">
   <input type="file" id="dir" webkitdirectory multiple aria-label="Choose a folder">
   <input type="file" id="zipIn" accept=".zip,.ZIP,application/zip" multiple aria-label="Choose ZIP files">
 
@@ -163,7 +164,7 @@
 </div>
 
 <div class="vw" id="vw" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
-  <div class="stage" id="stage"><img id="vImg" alt=""><img id="vMask" class="mask" alt="" hidden>
+  <div class="stage" id="stage"><div class="vmsg" id="vMsg" hidden></div><img id="vImg" alt=""><img id="vMask" class="mask" alt="" hidden>
     <div class="vbar">
       <button type="button" class="tb" id="vPrev" title="Previous (←)"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg><small>Previous</small></button>
       <button type="button" class="tb" id="vZoom" title="Zoom to 100% (Z)"><svg class="i" aria-hidden="true"><use href="#i-zoom"/></svg><small>100%</small></button>
