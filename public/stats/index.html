@@ -156,7 +156,7 @@ function draw(){
 }
 const ro=new ResizeObserver(draw);ro.observe($('#chart'));
 
-$('#login').addEventListener('submit',e=>{e.preventDefault();key=$('#pw').value;open()});
+$('#login').addEventListener('submit',e=>{e.preventDefault();key=$('#pw').value.trim();open()});
 $('#range').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
   days=+b.dataset.d;document.querySelectorAll('#range button').forEach(x=>x.setAttribute('aria-pressed',x===b));

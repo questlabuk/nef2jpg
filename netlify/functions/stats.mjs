@@ -12,9 +12,10 @@ function same(a, b) {
 }
 
 export default async (req) => {
-  const key = process.env.STATS_KEY;
+  const key = (globalThis.Netlify?.env?.get("STATS_KEY") ?? process.env.STATS_KEY ?? "").trim();
   if (!key) return json({ error: "STATS_KEY is not set in Netlify environment variables." }, 503);
-  if (!same(req.headers.get("authorization") || "", `Bearer ${key}`)) return json({ error: "Wrong password." }, 401);
+  const given = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "").trim();
+  if (!same(given, key)) return json({ error: "Wrong password." }, 401);
 
   const days = Math.min(Math.max(parseInt(new URL(req.url).searchParams.get("days"), 10) || 30, 1), 400);
   const from = new Date(Date.now() - (days - 1) * 864e5).toISOString().slice(0, 10);
