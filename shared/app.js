@@ -973,38 +973,21 @@ const QUOTES = [
   } catch (err) {}
 })();
 
-/* ---------- donate (PayPal.me) + message / feature idea (Netlify Forms) ---------- */
+/* ---------- donate (PayPal.me) ---------- */
 {
-  const PAYPAL = 'https://paypal.me/QuestLabLTD', form = $('#dnForm');
-  if (form) {
+  const PAYPAL = 'https://paypal.me/QuestLabLTD', box = $('#donate');
+  if (box) {
     let amt = 5;
     const pay = $('#dnPay'), own = $('#dnOwn'), note = $('#dnNote');
     const setAmt = (v, chip) => {
       amt = Math.max(1, Math.min(500, Math.round(+v) || 5));
       $$('.dn-amounts .chip').forEach(c => c.setAttribute('aria-pressed', c === chip));
-      pay.href = `${PAYPAL}/${amt}GBP`; $('#dnPayL').textContent = `Donate £${amt} with PayPal`; $('#dnAmt').value = amt;
+      pay.href = `${PAYPAL}/${amt}GBP`; $('#dnPayL').textContent = `Donate £${amt} with PayPal`;
     };
-    setAmt(5, form.querySelector('[data-a="5"]'));
-    form.querySelectorAll('[data-a]').forEach(c => c.addEventListener('click', () => { own.value = ''; setAmt(c.dataset.a, c); }));
+    setAmt(5, box.querySelector('[data-a="5"]'));
+    box.querySelectorAll('[data-a]').forEach(c => c.addEventListener('click', () => { own.value = ''; setAmt(c.dataset.a, c); }));
     own.addEventListener('input', () => { if (+own.value >= 1) setAmt(own.value, null); });
-    const sendMsg = async () => {
-      const body = new URLSearchParams(new FormData(form)).toString();
-      const r = await fetch('/', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body, keepalive: true});
-      if (!r.ok) throw new Error('send failed'); return true;
-    };
-    pay.addEventListener('click', () => {
-      $('#dnAmt').value = amt; track('donate', amt);
-      if ($('#dnMsg').value.trim()) sendMsg().then(() => { form.reset(); setAmt(amt, null); }).catch(() => {});
-      note.className = 'dn-note ok'; note.textContent = 'Thank you! PayPal has opened in a new tab.';
-    });
-    form.addEventListener('submit', async e => {
-      e.preventDefault();
-      if (!$('#dnMsg').value.trim()) { note.className = 'dn-note bad'; note.textContent = 'Write a message or idea first.'; $('#dnMore').open = true; $('#dnMsg').focus(); return; }
-      const b = $('#dnSend'); b.disabled = true; b.textContent = 'Sending…'; $('#dnAmt').value = '';
-      try { await sendMsg(); form.reset(); setAmt(amt, form.querySelector(`[data-a="${amt}"]`)); note.className = 'dn-note ok'; note.textContent = 'Thank you! Your message has been sent.'; }
-      catch (err) { note.className = 'dn-note bad'; note.textContent = 'Sorry, that didn’t send. Please try again in a moment.'; }
-      b.disabled = false; b.textContent = 'Send';
-    });
+    pay.addEventListener('click', () => { track('donate', amt); note.textContent = 'Thank you! PayPal has opened in a new tab.'; });
   }
 }
 
