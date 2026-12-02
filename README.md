@@ -47,8 +47,8 @@ To add another site: create a Netlify project named `<fmt>2jpg`, link it to this
 
 ## Donations
 
-Under the photo and quote is a "Buy us a coffee" card: £3 / £5 / £10 or any amount,
-opening https://paypal.me/QuestLabLTD/<amount>GBP.
+Under the photo and quote is a "Buy us a coffee" card: $3 / $5 / $10 or any amount,
+opening https://paypal.me/QuestLabLTD/<amount>USD.
 Donate clicks are counted in /stats and /analytics (`donate` event).
 
 ## Photo of the day

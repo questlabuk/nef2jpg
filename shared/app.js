@@ -981,7 +981,7 @@ const QUOTES = [
     const setAmt = (v, chip) => {
       amt = Math.max(1, Math.min(500, Math.round(+v) || 5));
       $$('.dn-amounts .chip').forEach(c => c.setAttribute('aria-pressed', c === chip));
-      pay.href = `${PAYPAL}/${amt}GBP`; $('#dnPayL').textContent = `Donate £${amt} with PayPal`;
+      pay.href = `${PAYPAL}/${amt}USD`; $('#dnPayL').textContent = `Donate $${amt} with PayPal`;
     };
     setAmt(5, box.querySelector('[data-a="5"]'));
     box.querySelectorAll('[data-a]').forEach(c => c.addEventListener('click', () => { own.value = ''; setAmt(c.dataset.a, c); }));
