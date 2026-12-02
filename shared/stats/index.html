@@ -106,7 +106,7 @@ function render(){
   const daysPer=new Map();for(const e of pv){if(!daysPer.has(e.v))daysPer.set(e.v,new Set());daysPer.get(e.v).add(dayOf(e.t))}
   const returning=[...daysPer.values()].filter(s=>s.size>1).length;
   const sum=t=>ev.filter(e=>e.e===t).reduce((a,e)=>a+(e.n||1),0);
-  const k=[[visitors.size,'Unique visitors'],[pv.length,'Page views'],[returning,'Returning visitors'],[sum('convert'),'Files converted'],[sum('download'),'Photos downloaded']];
+  const k=[[visitors.size,'Unique visitors'],[pv.length,'Page views'],[returning,'Returning visitors'],[sum('convert'),'Files converted'],[sum('download'),'Photos downloaded'],[ev.filter(e=>e.e==='donate').length,'Donate clicks']];
   $('#kpis').innerHTML=k.map(([n,l])=>`<div class="kpi"><b>${nf.format(n)}</b><span>${l}</span></div>`).join('');
 
   const lists=[

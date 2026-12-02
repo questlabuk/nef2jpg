@@ -129,7 +129,7 @@ const shown=()=>SITES.filter(s=>filter==='all'||filter===s.id);
 const events=()=>shown().flatMap(s=>data[s.id]&&data[s.id].events||[]);
 const stat=ev=>{const pv=ev.filter(e=>e.e==='pv'),per=new Map();for(const e of pv){if(!per.has(e.v))per.set(e.v,new Set());per.get(e.v).add(dayOf(e.t))}
   const sum=t=>ev.filter(e=>e.e===t).reduce((a,e)=>a+(e.n||1),0);
-  return {pv,visitors:new Set(pv.map(e=>e.v)).size,returning:[...per.values()].filter(s=>s.size>1).length,conv:sum('convert'),dl:sum('download')}};
+  return {pv,visitors:new Set(pv.map(e=>e.v)).size,returning:[...per.values()].filter(s=>s.size>1).length,conv:sum('convert'),dl:sum('download'),don:ev.filter(e=>e.e==='donate').length}};
 
 function render(){
   $('#filter').innerHTML=[['all','All sites','conic-gradient(#5b3f7a,#f08f7a,#6f9fc8,#7fb594,#e0b35a,#c487c8,#7d8b99)'],...SITES.map(s=>[s.id,s.name,s.color])]
@@ -137,7 +137,7 @@ function render(){
   $('#sites').innerHTML=SITES.map(s=>{const d=data[s.id]||{};const st=d.events?stat(d.events):null;
     return `<button type="button" class="site" data-f="${s.id}" aria-pressed="${filter===s.id}"><b><span class="dot" style="background:${s.color}"></span>${s.name}</b>${st?`<span class="num">${nf.format(st.visitors)}</span><small>visitors · ${nf.format(st.pv.length)} page views · ${nf.format(st.conv)} files converted</small>`:`<span class="bad">${esc(d.error||'')}</span>`}</button>`}).join('');
   const ev=events(),st=stat(ev);
-  $('#kpis').innerHTML=[[st.visitors,'Unique visitors'],[st.pv.length,'Page views'],[st.returning,'Returning visitors'],[st.conv,'Files converted'],[st.dl,'Photos downloaded']]
+  $('#kpis').innerHTML=[[st.visitors,'Unique visitors'],[st.pv.length,'Page views'],[st.returning,'Returning visitors'],[st.conv,'Files converted'],[st.dl,'Photos downloaded'],[st.don,'Donate clicks']]
     .map(([n,l])=>`<div class="kpi"><b>${nf.format(n)}</b><span>${l}</span></div>`).join('');
   const all=filter==='all';
   const lists=[

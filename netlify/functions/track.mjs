@@ -5,7 +5,7 @@ import { getStore } from "@netlify/blobs";
 import { createHash } from "node:crypto";
 
 const BOT = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|facebookexternalhit|embedly|monitor|curl|wget|python|axios|go-http|java\//i;
-const EVENTS = ["pv", "convert", "download", "view"];  // anything else is ignored, not counted as a page view
+const EVENTS = ["pv", "convert", "download", "view", "donate"];  // anything else is ignored, not counted as a page view
 
 function parseUA(ua) {
   const device = /iPad|Tablet|PlayBook|Silk|Android(?!.*Mobile)/i.test(ua) ? "Tablet"

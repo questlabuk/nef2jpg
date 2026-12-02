@@ -139,6 +139,32 @@
     <blockquote class="qotw" id="qotw"><span class="tag">Quote of the week</span><p id="qText"></p><footer id="qBy"></footer></blockquote>
   </section>
 
+  <section class="donate" id="donate" aria-labelledby="donateT">
+    <div class="dn-head">
+      <svg class="dn-cup" viewBox="0 0 64 64" aria-hidden="true"><path class="steam" d="M24 6c-3 4 3 6 0 10M34 4c-3 4 3 6 0 10M44 6c-3 4 3 6 0 10" fill="none" stroke="#f4a99a" stroke-width="3" stroke-linecap="round"/><path d="M12 24h36v14a16 16 0 0 1-16 16h-4a16 16 0 0 1-16-16z" fill="#fff" stroke="#5b3f7a" stroke-width="3.5" stroke-linejoin="round"/><path d="M48 28h3a7 7 0 0 1 0 14h-4" fill="none" stroke="#5b3f7a" stroke-width="3.5" stroke-linecap="round"/><path d="M30 46s-8-5-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5-8 10-8 10z" fill="#f08f7a"/></svg>
+      <div><h2 id="donateT">Buy the maker a coffee</h2><p>NEF2JPG is free, private and ad-free. A small tip keeps it that way, and you can tell us what to build next.</p></div>
+    </div>
+    <form name="feedback" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" id="dnForm" class="dn-body">
+      <input type="hidden" name="form-name" value="feedback">
+      <input type="hidden" name="site" value="NEF2JPG">
+      <input type="hidden" name="amount" id="dnAmt" value="">
+      <p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <div class="dn-amounts" role="group" aria-label="Amount">
+        <button type="button" class="chip" data-a="3">£3</button><button type="button" class="chip" data-a="5" aria-pressed="true">£5</button><button type="button" class="chip" data-a="10">£10</button>
+        <button type="button" class="chip dn-rand" id="dnRand" title="Pick a random amount">Surprise me</button>
+        <label class="dn-own">£<input type="number" id="dnOwn" min="1" max="500" step="1" inputmode="numeric" placeholder="Other" aria-label="Other amount in pounds"></label>
+      </div>
+      <label for="dnMsg" class="dn-l">A message or feature idea <span>(optional)</span></label>
+      <textarea id="dnMsg" name="message" rows="3" maxlength="2000" placeholder="It would be great if it could…"></textarea>
+      <div class="dn-row"><input type="text" name="name" placeholder="Name (optional)" aria-label="Name (optional)" autocomplete="name"><input type="email" name="email" placeholder="Email, if you’d like a reply" aria-label="Email (optional)" autocomplete="email"></div>
+      <div class="dn-actions">
+        <a class="dn-pay" id="dnPay" href="https://paypal.me/QuestLabLTD/5GBP" target="_blank" rel="noopener"><span id="dnPayL">Donate £5 with PayPal</span></a>
+        <button type="submit" class="dn-send" id="dnSend">Just send the message</button>
+      </div>
+      <p class="dn-note" id="dnNote" role="status" aria-live="polite">Payments go through PayPal. Messages come privately to the maker.</p>
+    </form>
+  </section>
+
   <input type="file" id="file" accept=".nef,.NEF,.nrw,.NRW,.zip,.ZIP,application/zip" multiple aria-label="Choose NEF or ZIP files">
   <input type="file" id="dir" webkitdirectory multiple aria-label="Choose a folder">
   <input type="file" id="zipIn" accept=".zip,.ZIP,application/zip" multiple aria-label="Choose ZIP files">

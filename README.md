@@ -45,6 +45,13 @@ so a push that only touches one site deploys (and bills) only that site.
 To add another site: create a Netlify project named `<fmt>2jpg`, link it to this repo, add its entry to
 `scripts/build-pages.py` and `scripts/make-assets.py`, and to `SITES` in `shared/analytics/index.html`.
 
+## Donations and messages
+
+Under the photo and quote is a "Buy the maker a coffee" card: £3 / £5 / £10, "Surprise me" (random £2–£20) or any amount,
+opening https://paypal.me/QuestLabLTD/<amount>GBP. The optional message / feature idea (with name and email) is sent with
+Netlify Forms as form `feedback` and appears privately in each project's **Forms** tab; turn on email notifications there.
+Donate clicks are counted in /stats and /analytics (`donate` event).
+
 ## Photo of the day
 
 Below the drop box every site shows an Unsplash "Photo of the day" and a "Quote of the week".
