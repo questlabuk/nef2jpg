@@ -72,4 +72,4 @@ The stats pages (`/stats`, `/analytics`) are open to anyone with the address; th
 ## Privacy
 
 Photos never leave the visitor's device. Visit stats are cookie-free: a salted hash of network address + browser,
-no IP addresses stored, Do Not Track / Global Privacy Control respected.
+no IP addresses stored, so every visitor is counted anonymously.

@@ -1012,13 +1012,16 @@ if (/[?&]debug\b/.test(location.search)) window.__app = {extract, items, develop
 const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
 render();
 
-/* cookie-free visit stats → /api/e (skipped off-site and for Do Not Track / GPC) */
-const canTrack = location.protocol === 'https:' && !/claude|anthropic|usercontent|localhost/.test(location.hostname) && navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl;
+/* cookie-free, anonymous visit stats → /api/e (skipped off-site). No cookies, no IP stored, so every visitor is counted. */
+const canTrack = location.protocol === 'https:' && !/claude|anthropic|usercontent|localhost/.test(location.hostname);
 function track(e, n) {
   if (!canTrack) return;
+  let body;
   try { const q = new URLSearchParams(location.search);
-    const body = JSON.stringify({e, n, p: location.pathname, r: document.referrer, l: navigator.language, s: q.get('utm_source') || q.get('ref') || '', u: q.get('utm_campaign') || ''});
-    navigator.sendBeacon ? navigator.sendBeacon('/api/e', body) : fetch('/api/e', {method: 'POST', body, keepalive: true}); } catch (err) {}
+    body = JSON.stringify({e, n, p: location.pathname, r: document.referrer, l: navigator.language, s: q.get('utm_source') || q.get('ref') || '', u: q.get('utm_campaign') || ''}); } catch (err) { return; }
+  // a plain same-site request (blockers drop "beacon" requests far more often); beacon only as a fallback
+  const beacon = () => { try { navigator.sendBeacon && navigator.sendBeacon('/api/e', body); } catch (err) {} };
+  try { fetch('/api/e', {method: 'POST', body, keepalive: true, credentials: 'omit', headers: {'content-type': 'text/plain'}}).catch(beacon); } catch (err) { beacon(); }
 }
 track('pv');
 /* hide the floating bottom bar's shadow once the guide is reached (keeps headings clear) */

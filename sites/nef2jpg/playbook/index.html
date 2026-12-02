@@ -288,13 +288,13 @@ td:first-child{font-weight:600;color:var(--deep)}
 </table></div>
 <p><strong>Weekly (10 minutes):</strong> check visitors and "Came from"; note which posts worked; reply in any thread that sent traffic.</p>
 <p><strong>Monthly (30 minutes):</strong> in Search Console, open Performance → Queries. Find searches with many impressions but a position of 8–20, and improve or create the page that best matches each one. Compare with /stats to see conversions per source.</p>
-<p><strong>Limits to know:</strong> a visitor is counted from a hashed network address plus browser, so the same person on home Wi-Fi and mobile data counts twice. Visitors with Do Not Track or Global Privacy Control turned on aren't counted. Location is approximate. Search Console is the source of truth for Google search terms, which /stats can't see.</p>
+<p><strong>Limits to know:</strong> a visitor is counted from a hashed network address plus browser, so the same person on home Wi-Fi and mobile data counts twice. Visitors whose ad blocker blocks the stats request aren't counted. Location is approximate. Search Console is the source of truth for Google search terms, which /stats can't see.</p>
 <h2 id="privacy-and-compliance-uk">Privacy and compliance (UK)</h2>
 <p>The stats are built to need no cookie banner, but they still count as processing personal data, so keep a short privacy notice. I'm not a lawyer; check the <a href="https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guide-to-pecr/cookies-and-similar-technologies/" target="_blank" rel="noopener">ICO's guidance on cookies and analytics</a> if you add anything more.</p>
 <ul>
 <li><strong>No cookies or device storage</strong> for tracking, so the PECR consent rules for cookies don't apply to the stats.</li>
 <li><strong>Pseudonymous, not anonymous:</strong> a salted hash of IP address and browser is still personal data under UK GDPR. The legitimate-interest basis (understanding how a free tool is used) is a reasonable fit; the footer notice explains it.</li>
-<li><strong>No IP addresses are stored</strong>, and visitors with Do Not Track or Global Privacy Control are skipped.</li>
+<li><strong>No IP addresses or cookies are stored</strong>, so the stats are anonymous and every visitor is counted.</li>
 <li><strong>Photos are never uploaded</strong>, which is also your strongest selling point. Say it everywhere.</li>
 <li><strong>Change <code>STATS_SALT</code> once a year</strong> if you want older visitor hashes to become unlinkable.</li>
 <li>Keep the "Not affiliated with Nikon" line in the footer, and don't use Nikon's logo.</li>

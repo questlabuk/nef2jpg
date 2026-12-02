@@ -153,7 +153,7 @@ Open [/analytics/](/analytics/) for all three sites with a site filter, or [/sta
 
 **Monthly (30 minutes):** in Search Console, open Performance → Queries. Find searches with many impressions but a position of 8–20, and improve or create the page that best matches each one. Compare with /stats to see conversions per source.
 
-**Limits to know:** a visitor is counted from a hashed network address plus browser, so the same person on home Wi-Fi and mobile data counts twice. Visitors with Do Not Track or Global Privacy Control turned on aren't counted. Location is approximate. Search Console is the source of truth for Google search terms, which /stats can't see.
+**Limits to know:** a visitor is counted from a hashed network address plus browser, so the same person on home Wi-Fi and mobile data counts twice. Visitors whose ad blocker blocks the stats request aren't counted. Location is approximate. Search Console is the source of truth for Google search terms, which /stats can't see.
 
 ## Privacy and compliance (UK)
 
@@ -161,7 +161,7 @@ The stats are built to need no cookie banner, but they still count as processing
 
 - **No cookies or device storage** for tracking, so the PECR consent rules for cookies don't apply to the stats.
 - **Pseudonymous, not anonymous:** a salted hash of IP address and browser is still personal data under UK GDPR. The legitimate-interest basis (understanding how a free tool is used) is a reasonable fit; the footer notice explains it.
-- **No IP addresses are stored**, and visitors with Do Not Track or Global Privacy Control are skipped.
+- **No IP addresses or cookies are stored**, so the stats are anonymous and every visitor is counted.
 - **Photos are never uploaded**, which is also your strongest selling point. Say it everywhere.
 - **Change `STATS_SALT` once a year** if you want older visitor hashes to become unlinkable.
 - Keep the "Not affiliated with Nikon" line in the footer, and don't use Nikon's logo.
