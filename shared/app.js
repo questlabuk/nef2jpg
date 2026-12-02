@@ -456,7 +456,9 @@ async function walk(en, out) {
 async function ingest(files) {
   const raws = [], zips = [];
   for (const f of files) { if (!f || !f.size) continue; const path = f._path || f.webkitRelativePath || f.name; if (junk(path)) continue; if (isZip(f)) zips.push(f); else if (isRaw(f.name)) raws.push(f); }
-  if (!raws.length && !zips.length) { toast(`No ${LABEL} files found`); return; }
+  const other = files.map(f => sisterFor(f && f.name)).find(Boolean);
+  if (!raws.length && !zips.length) { if (other) suggestSister(other); else toast(`No ${LABEL} files found`); return; }
+  if (other) setTimeout(() => suggestSister(other), 400);
   if (raws.length) addFiles(raws.map(f => ({src: f, name: f.name, dir: dirOf(f._path || f.webkitRelativePath || '')})));
   for (const z of zips) {
     const ph = {id: ++seq, status: 'unzip', name: z.name}; items.push(ph); render();
@@ -469,6 +471,11 @@ async function ingest(files) {
     } catch (err) { drop(ph); render(); toast(err.message || 'Couldn’t open that ZIP'); }
   }
 }
+/* files from another camera brand: point to the sister site that converts them */
+const SISTERS = {nef: 'nef2jpg', nrw: 'nef2jpg', arw: 'arw2jpg', srf: 'arw2jpg', sr2: 'arw2jpg', crw: 'crw2jpg', cr2: 'crw2jpg', cr3: 'crw2jpg', dng: 'dng2jpg', raf: 'raf2jpg', orf: 'orf2jpg', ori: 'orf2jpg', pef: 'pef2jpg'};
+const sisterFor = n => { const x = ((n || '').match(/\.(\w+)$/) || [])[1]; if (!x) return null; const k = x.toLowerCase(), s = SISTERS[k];
+  return s && !EXT.includes(k) ? {site: s, ext: k.toUpperCase()} : null; };
+const suggestSister = o => toast(`These look like ${o.ext} files. ${o.site.toUpperCase()}.com converts them, the same way.`, {label: `Open ${o.site.toUpperCase()}`, run: () => { location.href = `https://${o.site}.com/`; }});
 const drop = it => { const i = items.indexOf(it); if (i > -1) items.splice(i, 1); };
 function addFiles(list) {
   autoOpen = !!MODE && !items.some(i => i.status === 'done');

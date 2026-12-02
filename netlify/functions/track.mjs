@@ -5,7 +5,7 @@ import { getStore } from "@netlify/blobs";
 import { createHash } from "node:crypto";
 
 const BOT = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|facebookexternalhit|embedly|monitor|curl|wget|python|axios|go-http|java\//i;
-const EVENTS = ["pv", "convert", "download"];
+const EVENTS = ["pv", "convert", "download", "view"];  // anything else is ignored, not counted as a page view
 
 function parseUA(ua) {
   const device = /iPad|Tablet|PlayBook|Silk|Android(?!.*Mobile)/i.test(ua) ? "Tablet"
@@ -25,7 +25,8 @@ export default async (req, context) => {
 
   let body = {};
   try { body = JSON.parse((await req.text()).slice(0, 2000)); } catch { /* ignore */ }
-  const e = EVENTS.includes(body.e) ? body.e : "pv";
+  if (body.e && !EVENTS.includes(body.e)) return new Response(null, { status: 204 });
+  const e = body.e || "pv";
 
   // Visitor id: salted hash of IP + browser. The IP itself is never stored.
   const salt = process.env.STATS_SALT || process.env.STATS_KEY || "nef-to-jpg";
