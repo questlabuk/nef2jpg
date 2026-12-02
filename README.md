@@ -47,7 +47,7 @@ To add another site: create a Netlify project named `<fmt>2jpg`, link it to this
 
 ## Donations and messages
 
-Under the photo and quote is a "Buy the maker a coffee" card: £3 / £5 / £10, "Surprise me" (random £2–£20) or any amount,
+Under the photo and quote is a "Buy us a coffee" card: £3 / £5 / £10 or any amount,
 opening https://paypal.me/QuestLabLTD/<amount>GBP. The optional message / feature idea (with name and email) is sent with
 Netlify Forms as form `feedback` and appears privately in each project's **Forms** tab; turn on email notifications there.
 Donate clicks are counted in /stats and /analytics (`donate` event).

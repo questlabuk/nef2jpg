@@ -982,15 +982,10 @@ const QUOTES = [
     const setAmt = (v, chip) => {
       amt = Math.max(1, Math.min(500, Math.round(+v) || 5));
       $$('.dn-amounts .chip').forEach(c => c.setAttribute('aria-pressed', c === chip));
-      if (chip !== $('#dnRand')) $('#dnRand').textContent = 'Surprise me';
       pay.href = `${PAYPAL}/${amt}GBP`; $('#dnPayL').textContent = `Donate £${amt} with PayPal`; $('#dnAmt').value = amt;
     };
     setAmt(5, form.querySelector('[data-a="5"]'));
     form.querySelectorAll('[data-a]').forEach(c => c.addEventListener('click', () => { own.value = ''; setAmt(c.dataset.a, c); }));
-    $('#dnRand').addEventListener('click', e => {
-      const b = e.currentTarget, target = 2 + Math.floor(Math.random() * 19); let n = 0; own.value = '';
-      const spin = setInterval(() => { b.textContent = `£${2 + Math.floor(Math.random() * 19)}`; if (++n > 8) { clearInterval(spin); b.textContent = `Surprise: £${target}`; b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); setAmt(target, b); } }, 60);
-    });
     own.addEventListener('input', () => { if (+own.value >= 1) setAmt(own.value, null); });
     const sendMsg = async () => {
       const body = new URLSearchParams(new FormData(form)).toString();
@@ -1004,11 +999,11 @@ const QUOTES = [
     });
     form.addEventListener('submit', async e => {
       e.preventDefault();
-      if (!$('#dnMsg').value.trim()) { note.className = 'dn-note bad'; note.textContent = 'Write a message or idea first.'; $('#dnMsg').focus(); return; }
+      if (!$('#dnMsg').value.trim()) { note.className = 'dn-note bad'; note.textContent = 'Write a message or idea first.'; $('#dnMore').open = true; $('#dnMsg').focus(); return; }
       const b = $('#dnSend'); b.disabled = true; b.textContent = 'Sending…'; $('#dnAmt').value = '';
       try { await sendMsg(); form.reset(); setAmt(amt, form.querySelector(`[data-a="${amt}"]`)); note.className = 'dn-note ok'; note.textContent = 'Thank you! Your message has been sent.'; }
       catch (err) { note.className = 'dn-note bad'; note.textContent = 'Sorry, that didn’t send. Please try again in a moment.'; }
-      b.disabled = false; b.textContent = 'Just send the message';
+      b.disabled = false; b.textContent = 'Send';
     });
   }
 }
