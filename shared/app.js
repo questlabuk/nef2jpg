@@ -977,13 +977,13 @@ if (/[?&]debug\b/.test(location.search)) window.__app = {extract, items, develop
 const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
 render();
 
-/* cookie-free visit stats → /api/track (skipped off-site and for Do Not Track / GPC) */
+/* cookie-free visit stats → /api/e (skipped off-site and for Do Not Track / GPC) */
 const canTrack = location.protocol === 'https:' && !/claude|anthropic|usercontent|localhost/.test(location.hostname) && navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl;
 function track(e, n) {
   if (!canTrack) return;
   try { const q = new URLSearchParams(location.search);
     const body = JSON.stringify({e, n, p: location.pathname, r: document.referrer, l: navigator.language, s: q.get('utm_source') || q.get('ref') || '', u: q.get('utm_campaign') || ''});
-    navigator.sendBeacon ? navigator.sendBeacon('/api/track', body) : fetch('/api/track', {method: 'POST', body, keepalive: true}); } catch (err) {}
+    navigator.sendBeacon ? navigator.sendBeacon('/api/e', body) : fetch('/api/e', {method: 'POST', body, keepalive: true}); } catch (err) {}
 }
 track('pv');
 /* hide the floating bottom bar's shadow once the guide is reached (keeps headings clear) */

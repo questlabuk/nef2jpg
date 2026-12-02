@@ -31,7 +31,7 @@ scripts/
   make-assets.py        icons, share images, manifest, robots and 404 per site (needs Playwright)
   build-playbook.py     /playbook from docs/playbook.md
   assemble.mjs          Netlify build: shared/ + sites/$SITE_NAME/ -> dist/, fills in the site address
-netlify/functions/      track.mjs (POST /api/track), stats.mjs (GET /api/stats), photo.mjs (GET /api/photo-of-the-day) — shared; each site keeps its own data
+netlify/functions/      track.mjs (POST /api/e), stats.mjs (GET /api/stats), photo.mjs (GET /api/photo-of-the-day) — shared; each site keeps its own data
 netlify.toml            build, headers, redirects (shared)
 ```
 

@@ -1,4 +1,4 @@
-// POST /api/track — records one anonymous, cookie-free event.
+// POST /api/e (formerly /api/track) — records one anonymous, cookie-free event.
 // Each event is stored as an empty blob whose KEY carries the data, so the
 // dashboard can read thousands of events with a few list() calls.
 import { getStore } from "@netlify/blobs";
@@ -59,4 +59,5 @@ export default async (req, context) => {
   return new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
 };
 
-export const config = { path: "/api/track" };
+// "/api/e" is the main address: blocker lists often block anything with "/track" in it. The old one stays for cached pages.
+export const config = { path: ["/api/e", "/api/track"] };
